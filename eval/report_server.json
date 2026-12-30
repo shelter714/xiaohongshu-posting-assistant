@@ -1,0 +1,58 @@
+{
+  "total": 10,
+  "passed": 10,
+  "failed": 0,
+  "mode": "mock-upstream (not real DeepSeek)",
+  "checks": [
+    {
+      "name": "health(有Key) 返回 ok/hasKey/model",
+      "ok": true,
+      "detail": "{'ok': True, 'hasKey': True, 'model': 'deepseek-chat'}"
+    },
+    {
+      "name": "health(无Key) hasKey=false",
+      "ok": true,
+      "detail": "{'ok': True, 'hasKey': False, 'model': 'deepseek-chat'}"
+    },
+    {
+      "name": "无Key调用返回 503 NO_API_KEY",
+      "ok": true,
+      "detail": "(503, {'ok': False, 'error': 'NO_API_KEY', 'message': '服务端未配置 DEEPSEEK_API_KEY'})"
+    },
+    {
+      "name": "有Key调用 topics 成功",
+      "ok": true,
+      "detail": "(200, \"{'ok': True, 'data': {'topics': [{'type': 'search', 'title': '模拟模型选题 1', 'why': '模拟洞察：结合岗位与素材'}, {'type': 'search', 'tit\")"
+    },
+    {
+      "name": "有Key调用 pack 成功",
+      "ok": true,
+      "detail": "(200, \"{'ok': True, 'data': {'titles': ['模拟标题 1', '模拟标题 2', '模拟标题 3'], 'covers': ['模拟封面\\\\nA', '模拟封面\\\\nB', '模拟封面\\\\nC'], 'opening': \")"
+    },
+    {
+      "name": "非法 task 返回 400",
+      "ok": true,
+      "detail": "(400, {'ok': False, 'error': 'BAD_REQUEST', 'message': 'task 必须是 topics / pack / rewrite'})"
+    },
+    {
+      "name": "前端模型模式展示模型选题",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "前端模型模式展示模型创作包",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "前端模型模式单段重写正文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "前端模型模式无 page error",
+      "ok": true,
+      "detail": "[]"
+    }
+  ]
+}

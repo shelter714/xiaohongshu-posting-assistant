@@ -3,58 +3,37 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>小红书素人发帖助手 · v0.1 低保真原型</title>
+<title>小红书素人创作助手 · v0.2 求职经验版</title>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;700&display=swap" />
 <style>
 :root{
   --bg:#fbf5ee; --paper:#fffdf9; --ink:#2d2724; --muted:#7a6f68; --line:#eadfd4;
   --accent:#e95643; --accent-soft:#fde7e1; --accent-deep:#b83b2d;
   --sage:#5f7d6a; --sage-soft:#e7f0e8; --gold:#c58a35; --gold-soft:#fbefda;
-  --shadow:0 12px 30px rgba(74,46,31,.08);
-  --radius:18px;
+  --shadow:0 12px 30px rgba(74,46,31,.08); --radius:18px;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{
-  background:radial-gradient(circle at top left,#fff8f0 0,#fbf5ee 42%,#f7efe6 100%);
-  color:var(--ink); font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
-  font-size:14px; line-height:1.65; min-height:100vh;
-}
+body{background:radial-gradient(circle at top left,#fff8f0 0,#fbf5ee 42%,#f7efe6 100%); color:var(--ink); font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif; font-size:14px; line-height:1.65; min-height:100vh}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
-
-/* ===== Header ===== */
-.topbar{
-  position:sticky; top:0; z-index:20; display:flex; align-items:center; justify-content:space-between; gap:16px;
-  padding:14px 28px; background:rgba(251,245,238,.88); backdrop-filter:blur(14px);
-  border-bottom:1px solid rgba(234,223,212,.8);
-}
+.topbar{position:sticky; top:0; z-index:20; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 28px; background:rgba(251,245,238,.9); backdrop-filter:blur(14px); border-bottom:1px solid rgba(234,223,212,.8)}
 .brand{display:flex; align-items:center; gap:12px; min-width:0}
-.brand-mark{
-  width:40px; height:40px; border-radius:13px; background:var(--accent); color:#fff;
-  display:grid; place-items:center; font-family:"Noto Serif SC",serif; font-weight:700; font-size:20px;
-  box-shadow:0 6px 14px rgba(233,86,67,.25); flex:0 0 auto;
-}
+.brand-mark{width:40px; height:40px; border-radius:13px; background:var(--accent); color:#fff; display:grid; place-items:center; font-family:"Noto Serif SC",serif; font-weight:700; font-size:20px; box-shadow:0 6px 14px rgba(233,86,67,.25); flex:0 0 auto}
 .brand-title{font-weight:900; font-size:16px; letter-spacing:.2px; white-space:nowrap}
 .brand-sub{font-size:11px; color:var(--muted); white-space:nowrap}
 .top-actions{display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:flex-end}
-.badge{
-  display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px;
-  background:var(--sage-soft); color:#3f5e4c; font-size:11px; font-weight:700; white-space:nowrap;
-}
-.btn{
-  border:1px solid var(--line); background:var(--paper); color:var(--ink); border-radius:999px;
-  padding:8px 15px; font-weight:700; font-size:13px; transition:.18s ease; white-space:nowrap;
-}
+.badge{display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; background:var(--sage-soft); color:#3f5e4c; font-size:11px; font-weight:700; white-space:nowrap}
+.mode-pill{display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:999px; background:#fff; border:1px solid var(--line); font-size:11px; font-weight:700; color:#6e5b50; white-space:nowrap}
+.mode-pill.api{background:var(--gold-soft); border-color:#edcf9e; color:#7a571f}
+.btn{border:1px solid var(--line); background:var(--paper); color:var(--ink); border-radius:999px; padding:8px 15px; font-weight:700; font-size:13px; transition:.18s ease; white-space:nowrap}
 .btn:hover{transform:translateY(-1px); box-shadow:0 5px 12px rgba(74,46,31,.08)}
 .btn-primary{background:var(--accent); border-color:var(--accent); color:#fff}
 .btn-primary:hover{background:var(--accent-deep); box-shadow:0 8px 18px rgba(233,86,67,.23)}
 .btn-ghost{background:transparent}
 .btn-sm{padding:5px 11px; font-size:12px}
 .btn:disabled{opacity:.45; cursor:not-allowed; transform:none; box-shadow:none}
-
-/* ===== Layout ===== */
 .app{display:grid; grid-template-columns:390px minmax(0,1fr); gap:22px; max-width:1320px; margin:0 auto; padding:22px 28px 46px}
 .panel{background:var(--paper); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow)}
 .setup{padding:20px; align-self:start; position:sticky; top:84px; max-height:calc(100vh - 100px); overflow:auto}
@@ -68,26 +47,20 @@ h2{margin:5px 0 4px; font-family:"Noto Serif SC",serif; font-size:22px; line-hei
 .field{margin-bottom:12px}
 .field label{display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:700; margin-bottom:5px; color:#54463e}
 .field .optional{font-weight:400; color:#a29389}
-.input,.select,.textarea{
-  width:100%; border:1px solid #e5d8cd; background:#fff; border-radius:11px; padding:9px 11px; outline:none;
-  transition:border .18s, box-shadow .18s;
-}
+.input,.select,.textarea{width:100%; border:1px solid #e5d8cd; background:#fff; border-radius:11px; padding:9px 11px; outline:none; transition:border .18s, box-shadow .18s}
 .input:focus,.select:focus,.textarea:focus{border-color:var(--accent); box-shadow:0 0 0 3px rgba(233,86,67,.11)}
-.textarea{resize:vertical; min-height:64px; line-height:1.6}
+.textarea{resize:vertical; min-height:64px; line-height:1.65}
+.two-col{display:grid; grid-template-columns:1fr 1fr; gap:8px}
 .seg{display:flex; gap:6px; flex-wrap:wrap}
-.seg button{border:1px solid #e5d8cd; background:#fff; border-radius:9px; padding:6px 10px; font-size:12px; color:#5b4d45}
+.seg button{border:1px solid #e5d8cd; background:#fff; border-radius:9px; padding:6px 9px; font-size:12px; color:#5b4d45}
 .seg button.on{background:var(--accent-soft); border-color:#f0b2a7; color:var(--accent-deep); font-weight:700}
-.note-row{display:grid; grid-template-columns:minmax(0,1fr) 80px; gap:6px; margin-bottom:6px}
-.note-row .input{padding:7px 9px; font-size:12px}
-.note-row .select{padding:7px 5px; font-size:12px}
+.field-error{font-size:11px; color:var(--accent-deep); margin-top:4px; min-height:0}
 .section-label{font-size:11px; font-weight:900; letter-spacing:.8px; color:#a08f84; margin:16px 0 7px; display:flex; align-items:center; gap:7px}
 .section-label::after{content:""; height:1px; background:var(--line); flex:1}
 .local-stats{display:flex; gap:6px; flex-wrap:wrap; margin-top:14px}
 .stat-pill{background:#f7f0e8; border-radius:9px; padding:6px 9px; font-size:11px; color:#6e5e54}
 .stat-pill b{color:var(--ink); font-size:13px; margin-left:3px}
 .fineprint{font-size:11px; color:#9b8c82; margin:12px 0 0; line-height:1.6}
-
-/* ===== Main workspace ===== */
 .workspace{min-width:0; display:flex; flex-direction:column; gap:16px}
 .progress{display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid var(--line); border-radius:14px; background:rgba(255,253,249,.75); overflow:auto}
 .progress .p-item{display:flex; align-items:center; gap:7px; color:#a09086; font-size:12px; font-weight:600; white-space:nowrap}
@@ -97,23 +70,35 @@ h2{margin:5px 0 4px; font-family:"Noto Serif SC",serif; font-size:22px; line-hei
 .progress .p-item.done{color:var(--sage)}
 .progress .p-item.done .p-num{background:var(--sage-soft); color:#41604d}
 .progress .arrow{color:#c9b8ab; font-size:12px}
-
+.restore-banner{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 12px; border-radius:12px; background:var(--gold-soft); border:1px solid #efd5a5; color:#775723; font-size:12px; flex-wrap:wrap}
+.error-banner{display:flex; align-items:flex-start; justify-content:space-between; gap:10px; padding:11px 13px; border-radius:12px; background:#fff3ef; border:1px solid #f0bcb1; color:#8f2f22; font-size:12px; flex-wrap:wrap}
+.error-banner b{display:block; margin-bottom:2px}
+.error-actions{display:flex; gap:7px; flex-wrap:wrap; align-items:center}
 .empty{min-height:480px; padding:42px 36px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; background:linear-gradient(145deg,#fffdf9 0%,#fff7ef 100%)}
 .empty-eyebrow{font-size:11px; font-weight:900; letter-spacing:1.6px; color:var(--accent); margin-bottom:8px}
-.empty h1{font-family:"Noto Serif SC",serif; font-size:32px; line-height:1.3; margin:0 0 10px; max-width:620px}
-.empty p{color:var(--muted); max-width:520px; margin:0 auto 24px}
-.empty-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; width:100%; max-width:760px; text-align:left}
+.empty h1{font-family:"Noto Serif SC",serif; font-size:32px; line-height:1.3; margin:0 0 10px; max-width:640px}
+.empty p{color:var(--muted); max-width:540px; margin:0 auto 24px}
+.empty-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; width:100%; max-width:780px; text-align:left}
 .empty-card{border:1px solid var(--line); background:#fff; border-radius:14px; padding:13px}
 .empty-card .n{font-family:"Noto Serif SC",serif; font-size:20px; color:var(--accent); font-weight:700}
 .empty-card b{display:block; font-size:13px; margin:4px 0 2px}
 .empty-card span{font-size:11px; color:var(--muted)}
-
-/* topics */
+.followup{padding:22px 24px}
+.checklist{display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 14px}
+.check-item{font-size:12px; padding:6px 10px; border-radius:999px; font-weight:700}
+.check-ok{background:var(--sage-soft); color:#3d5f49}
+.check-miss{background:var(--accent-soft); color:var(--accent-deep)}
+.followup-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px}
+.followup-card{border:1px solid var(--line); background:#fff; border-radius:12px; padding:11px}
+.followup-card label{font-size:12px; font-weight:800; display:block; margin-bottom:4px}
+.followup-card .input{font-size:12px; padding:8px 9px}
+.followup-actions{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:14px}
 .topics-wrap{padding:20px 22px}
 .result-head{display:flex; align-items:flex-start; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:14px}
 .result-head h2{margin:0; font-size:23px}
 .result-meta{color:var(--muted); font-size:12px; margin-top:3px}
 .insight-bar{background:var(--gold-soft); border:1px solid #f0d8ae; color:#7a5a26; border-radius:12px; padding:9px 12px; font-size:12px; margin:10px 0 14px}
+.warn-bar{background:#fff3ef; border:1px solid #f0bcb1; color:#8f2f22; border-radius:12px; padding:9px 12px; font-size:12px; margin:10px 0 14px}
 .filters{display:flex; gap:7px; flex-wrap:wrap; margin-bottom:14px}
 .filter-btn{border:1px solid var(--line); background:#fff; border-radius:999px; padding:6px 12px; font-size:12px; color:#65574f}
 .filter-btn.on{background:var(--ink); border-color:var(--ink); color:#fff; font-weight:700}
@@ -132,15 +117,13 @@ h2{margin:5px 0 4px; font-family:"Noto Serif SC",serif; font-size:22px; line-hei
 .topic-note{font-size:10px; color:var(--sage); font-weight:700}
 .topic-use{border:0; background:var(--accent-soft); color:var(--accent-deep); border-radius:9px; padding:6px 10px; font-size:12px; font-weight:800}
 .topic-use:hover{background:var(--accent); color:#fff}
-
-/* editor */
 .editor-wrap{padding:20px 22px}
 .editor-head{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:14px; flex-wrap:wrap}
 .editor-topic{font-size:15px; font-weight:900; line-height:1.45}
 .editor-sub{font-size:12px; color:var(--muted); margin-top:2px}
 .editor-grid{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:16px; align-items:start}
 .card-block{background:#fff; border:1px solid var(--line); border-radius:15px; padding:14px; margin-bottom:12px}
-.block-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:9px}
+.block-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:9px; flex-wrap:wrap}
 .block-title{font-size:13px; font-weight:900; display:flex; align-items:center; gap:7px}
 .block-title .dot{width:6px; height:6px; border-radius:50%; background:var(--accent)}
 .block-tip{font-size:11px; color:var(--muted); font-weight:400}
@@ -154,14 +137,15 @@ h2{margin:5px 0 4px; font-family:"Noto Serif SC",serif; font-size:22px; line-hei
 .cover-list{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px}
 .cover-option{border:1px solid var(--line); background:#fff; border-radius:11px; padding:8px 6px; text-align:center; min-height:66px; font-size:11px; font-weight:800; white-space:pre-line; display:flex; align-items:center; justify-content:center; line-height:1.45}
 .cover-option.on{border-color:var(--accent); background:var(--accent-soft); color:var(--accent-deep)}
-.draft-area{width:100%; min-height:260px; resize:vertical; border:1px solid #e5d8cd; border-radius:12px; padding:11px; line-height:1.8; font-size:13px; background:#fffdf9}
+.draft-area{width:100%; resize:vertical; border:1px solid #e5d8cd; border-radius:12px; padding:11px; line-height:1.8; font-size:13px; background:#fffdf9}
 .draft-area:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(233,86,67,.1)}
+.opening-area{min-height:124px}
+.body-area{min-height:230px}
+.inline-actions{display:flex; gap:7px; flex-wrap:wrap; align-items:center; margin-top:8px}
 .tag-cloud{display:flex; gap:6px; flex-wrap:wrap}
 .tag{display:inline-flex; padding:4px 9px; background:#f5ece4; color:#6d5749; border-radius:999px; font-size:11px; font-weight:600}
-.editor-actions{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+.editor-actions{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:9px}
 .save-status{font-size:11px; color:var(--sage); margin-left:auto; font-weight:700}
-
-/* preview card */
 .phone-card{background:#fff; border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:0 8px 24px rgba(74,46,31,.07)}
 .cover-mock{min-height:168px; padding:18px; background:linear-gradient(135deg,#f6b49f 0%,#ef7e67 56%,#d95d4b 100%); color:#fff; display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden}
 .cover-mock::after{content:""; position:absolute; width:160px; height:160px; border-radius:50%; background:rgba(255,255,255,.14); right:-46px; top:-46px}
@@ -170,9 +154,8 @@ h2{margin:5px 0 4px; font-family:"Noto Serif SC",serif; font-size:22px; line-hei
 .cover-mock .cover-foot{font-size:10px; opacity:.84}
 .note-body{padding:15px}
 .note-title{font-size:15px; font-weight:900; line-height:1.5; margin:0 0 8px}
-.note-copy{font-size:12px; line-height:1.85; color:#4b403a; white-space:pre-wrap; max-height:290px; overflow:auto; padding-right:4px}
-.note-meta{display:flex; justify-content:space-between; margin-top:10px; padding-top:9px; border-top:1px dashed var(--line); font-size:10px; color:#a29389}
-
+.note-copy{font-size:12px; line-height:1.85; color:#4b403a; white-space:pre-wrap; max-height:320px; overflow:auto; padding-right:4px}
+.note-meta{display:flex; justify-content:space-between; gap:8px; margin-top:10px; padding-top:9px; border-top:1px dashed var(--line); font-size:10px; color:#a29389}
 .risk-card{background:#fff; border:1px solid var(--line); border-radius:15px; padding:14px; margin-top:12px}
 .risk-summary{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px}
 .risk-level{font-size:11px; font-weight:900; padding:3px 8px; border-radius:999px}
@@ -184,7 +167,6 @@ h2{margin:5px 0 4px; font-family:"Noto Serif SC",serif; font-size:22px; line-hei
 .risk-item b{color:var(--accent-deep)}
 .risk-clean{font-size:11px; color:var(--sage); background:#f2f8f2; border-radius:8px; padding:7px 9px}
 .risk-note{font-size:10px; color:#a29389; margin-top:7px}
-
 .feedback-card{background:#fff; border:1px solid var(--line); border-radius:15px; padding:14px; margin-top:12px}
 .feedback-row{display:flex; gap:7px; flex-wrap:wrap}
 .feedback-btn{border:1px solid var(--line); background:#fff; border-radius:10px; padding:7px 10px; font-size:12px; font-weight:700}
@@ -192,8 +174,6 @@ h2{margin:5px 0 4px; font-family:"Noto Serif SC",serif; font-size:22px; line-hei
 .feedback-btn.reject:hover{background:#f7f2ed}
 .feedback-btn.revise:hover{background:var(--gold-soft)}
 .feedback-last{font-size:11px; color:var(--muted); margin-top:8px}
-
-/* modals */
 .modal-mask{position:fixed; inset:0; z-index:50; background:rgba(45,39,36,.36); display:flex; align-items:center; justify-content:center; padding:18px}
 .modal{width:min(620px,100%); max-height:88vh; overflow:auto; background:var(--paper); border-radius:20px; border:1px solid var(--line); box-shadow:0 24px 60px rgba(45,39,36,.24); padding:20px}
 .modal-head{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:12px}
@@ -207,12 +187,15 @@ h2{margin:5px 0 4px; font-family:"Noto Serif SC",serif; font-size:22px; line-hei
 .history-table th,.history-table td{padding:8px 6px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
 .history-table th{color:#9b8c82; font-size:11px; font-weight:700}
 .empty-history{font-size:12px; color:var(--muted); padding:18px 0; text-align:center}
-
+.settings-row{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px}
+.settings-row label{font-size:12px; font-weight:700; color:#54463e}
+.radio-chip{border:1px solid var(--line); background:#fff; border-radius:10px; padding:7px 10px; font-size:12px; font-weight:700}
+.radio-chip.on{border-color:var(--accent); background:var(--accent-soft); color:var(--accent-deep)}
+.status-line{font-size:12px; color:var(--muted); margin-top:8px; min-height:18px}
 .toast{position:fixed; left:50%; bottom:26px; transform:translate(-50%,12px); background:#2d2724; color:#fff; padding:9px 16px; border-radius:999px; font-size:12px; font-weight:600; box-shadow:0 10px 26px rgba(45,39,36,.25); opacity:0; pointer-events:none; transition:.2s ease; z-index:60; max-width:88vw; text-align:center}
 .toast.show{opacity:1; transform:translate(-50%,0)}
-
 @media (max-width:1080px){
-  .app{grid-template-columns:340px minmax(0,1fr); padding:18px}
+  .app{grid-template-columns:350px minmax(0,1fr); padding:18px}
   .editor-grid{grid-template-columns:1fr}
 }
 @media (max-width:860px){
@@ -226,9 +209,12 @@ h2{margin:5px 0 4px; font-family:"Noto Serif SC",serif; font-size:22px; line-hei
   .empty h1{font-size:25px}
   .empty-grid{grid-template-columns:1fr}
   .topics-grid{grid-template-columns:1fr}
-  .topics-wrap,.editor-wrap{padding:16px}
+  .followup-grid{grid-template-columns:1fr}
+  .topics-wrap,.editor-wrap,.followup{padding:16px}
   .cover-list{grid-template-columns:1fr}
   .cover-option{min-height:50px}
+  .two-col{grid-template-columns:1fr}
+  .opening-area{min-height:150px}
 }
 </style>
 </head>
@@ -237,82 +223,84 @@ h2{margin:5px 0 4px; font-family:"Noto Serif SC",serif; font-size:22px; line-hei
   <div class="brand">
     <div class="brand-mark">帖</div>
     <div>
-      <div class="brand-title">发帖搭子 · 小红书素人发帖助手</div>
-      <div class="brand-sub">面向 0–1000 粉博主的选题到初稿工作流 · 非官方原型</div>
+      <div class="brand-title">发帖搭子 · 小红书素人创作助手</div>
+      <div class="brand-sub">大学生求职 / 实习经验分享 · 非官方原型 · v0.2</div>
     </div>
   </div>
   <div class="top-actions">
-    <span class="badge">低保真原型 v0.1</span>
+    <span class="badge">低保真原型 v0.2</span>
+    <button class="mode-pill" id="modelPill" title="切换演示模式 / 模型服务">演示模式</button>
     <button class="btn btn-sm" id="openRiskBtn">发布前自检</button>
     <button class="btn btn-sm" id="openHistoryBtn">本地记录</button>
+    <button class="btn btn-sm" id="resetDraftBtn">清空草稿</button>
   </div>
 </header>
 
 <div class="app">
-  <!-- ===== 左栏：账号信息 ===== -->
-  <aside class="panel setup" aria-label="账号信息">
-    <div class="step-kicker">STEP 01 · 账号信息</div>
-    <h2>先让助手认识你</h2>
-    <p class="helper">不抓取账号数据，只按你填写的信息生成选题；填得越具体，选题越像你本人会发的。</p>
+  <aside class="panel setup" aria-label="本次经历">
+    <div class="step-kicker">STEP 01 · 真实经历</div>
+    <h2>这次想分享什么经历？</h2>
+    <p class="helper">先把真实发生的事写下来。助手只基于你提供的素材整理，不会替你编造经历；填得越具体，初稿越像你本人。</p>
 
-    <div class="sample-row" aria-label="示例账号">
-      <button class="chip-btn" data-preset="career">填入示例：求职面试</button>
-      <button class="chip-btn" data-preset="study">考研学习</button>
-      <button class="chip-btn" data-preset="goodstuff">宿舍好物</button>
+    <div class="sample-row" aria-label="示例经历">
+      <button class="chip-btn" data-preset="ops">产品运营一面</button>
+      <button class="chip-btn" data-preset="mkt">市场实习复盘</button>
+      <button class="chip-btn" data-preset="data">数据分析面试</button>
     </div>
 
     <div class="field">
-      <label for="track">赛道 <span class="optional">必选</span></label>
-      <select class="select" id="track">
-        <option value="career">求职 / 面试</option>
-        <option value="study">学习 / 考研</option>
-        <option value="outfit">穿搭 / 日常</option>
-        <option value="goodstuff">好物 / 生活</option>
+      <label for="account">账号定位 <span class="optional">会用于语气与标签</span></label>
+      <input class="input" id="account" maxlength="40" placeholder="例：大三实习求职记录" />
+    </div>
+
+    <div class="two-col">
+      <div class="field">
+        <label for="job">目标岗位 <span class="optional">必填</span></label>
+        <input class="input" id="job" maxlength="20" placeholder="例：产品运营" />
+      </div>
+      <div class="field">
+        <label for="company">公司 / 轮次 <span class="optional">可选</span></label>
+        <input class="input" id="company" maxlength="24" placeholder="例：京东 · 一面" />
+      </div>
+    </div>
+    <div class="field-error hidden" id="formError"></div>
+
+    <div class="field">
+      <label for="experience">本次经历一句话 <span class="optional">必填</span></label>
+      <input class="input" id="experience" maxlength="60" placeholder="例：刚面完京东产品运营一面，想记录准备过程和真实感受" />
+    </div>
+
+    <div class="field">
+      <label for="material">真实素材 <span class="optional">被问的问题 / 你的回答 / 结果或感受</span></label>
+      <textarea class="textarea" id="material" rows="4" maxlength="600" placeholder="例：一面被问到活动复盘、数据分析和 AI 工具使用。活动复盘我讲了怎么定目标、怎么拉数据，最后效果一般；AI 工具我说了平时用 AI 整理竞品信息。面试官追问得挺细，我有点紧张，结果还在等二面通知。"></textarea>
+    </div>
+
+    <div class="field">
+      <label for="audience">目标读者 <span class="optional">可选</span></label>
+      <input class="input" id="audience" maxlength="30" placeholder="例：第一次参加运营面试的学生" />
+    </div>
+
+    <div class="field">
+      <label>表达偏好</label>
+      <div class="seg" id="styleSeg" role="group" aria-label="表达偏好">
+        <button type="button" data-style="sincere" class="on">真诚口语</button>
+        <button type="button" data-style="list">干货清单</button>
+        <button type="button" data-style="fresh">轻松幽默</button>
+        <button type="button" data-style="calm">克制专业</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="goal">创作目标</label>
+      <select class="select" id="goal">
+        <option value="分享面试准备经验">分享面试准备经验</option>
+        <option value="复盘这次面试">复盘这次面试</option>
+        <option value="给学弟学妹避坑">给学弟学妹避坑</option>
+        <option value="记录自己的成长">记录自己的成长</option>
       </select>
     </div>
 
-    <div class="field">
-      <label for="persona">人设与当前阶段 <span class="optional">建议填写</span></label>
-      <textarea class="textarea" id="persona" maxlength="120" placeholder="例：大三在读，社恐，预算有限，第一次冲刺暑期实习"></textarea>
-    </div>
-
-    <div class="field">
-      <label>粉丝量</label>
-      <div class="seg" id="fansSeg" role="group" aria-label="粉丝量">
-        <button type="button" data-fans="0-100">0–100</button>
-        <button type="button" data-fans="100-500" class="on">100–500</button>
-        <button type="button" data-fans="500-1000">500–1000</button>
-      </div>
-    </div>
-
-    <div class="field">
-      <label>最近 3 篇笔记 <span class="optional">标题 + 表现，可留空</span></label>
-      <div class="note-row">
-        <input class="input note-title" data-note="0" maxlength="40" placeholder="最近一篇笔记标题" />
-        <select class="select note-perf" data-perf="0" aria-label="第一篇表现">
-          <option value="一般">一般</option><option value="较好">较好</option><option value="较低">较低</option>
-        </select>
-      </div>
-      <div class="note-row">
-        <input class="input note-title" data-note="1" maxlength="40" placeholder="第二篇笔记标题" />
-        <select class="select note-perf" data-perf="1" aria-label="第二篇表现">
-          <option value="一般">一般</option><option value="较好">较好</option><option value="较低">较低</option>
-        </select>
-      </div>
-      <div class="note-row">
-        <input class="input note-title" data-note="2" maxlength="40" placeholder="第三篇笔记标题" />
-        <select class="select note-perf" data-perf="2" aria-label="第三篇表现">
-          <option value="一般">一般</option><option value="较好">较好</option><option value="较低">较低</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="field">
-      <label for="topicHint">这次想写什么 <span class="optional">可选</span></label>
-      <input class="input" id="topicHint" maxlength="40" placeholder="例：第一次面试穿搭 / 宿舍桌面收纳" />
-    </div>
-
-    <button class="btn btn-primary" id="generateBtn" style="width:100%;padding:11px 16px;font-size:14px">生成 10 个选题 →</button>
+    <button class="btn btn-primary" id="checkBtn" style="width:100%;padding:11px 16px;font-size:14px">检查素材 → 推荐切入点</button>
 
     <div class="section-label">本地反馈记录</div>
     <div class="local-stats" id="localStats">
@@ -320,49 +308,77 @@ h2{margin:5px 0 4px; font-family:"Noto Serif SC",serif; font-size:22px; line-hei
       <span class="stat-pill">暂不采用<b id="statReject">0</b></span>
       <span class="stat-pill">修改后看<b id="statRevise">0</b></span>
     </div>
-    <p class="fineprint">所有填写与点击记录只保存在当前浏览器本地，不会上传；本原型不调用真实小红书接口，也不调用大模型 API。</p>
+    <p class="fineprint">填写和反馈只保存在当前浏览器本地。演示模式使用内置模板、不联网；模型模式需要你自行启动本地服务并配置 API Key。</p>
   </aside>
 
-  <!-- ===== 右栏：工作区 ===== -->
   <main class="workspace">
     <div class="progress" aria-label="创作流程">
-      <div class="p-item" id="prog1"><span class="p-num">1</span>填账号</div>
+      <div class="p-item" id="prog1"><span class="p-num">1</span>写经历</div>
       <span class="arrow">→</span>
-      <div class="p-item" id="prog2"><span class="p-num">2</span>选选题</div>
+      <div class="p-item" id="prog2"><span class="p-num">2</span>补素材</div>
       <span class="arrow">→</span>
-      <div class="p-item" id="prog3"><span class="p-num">3</span>改初稿</div>
+      <div class="p-item" id="prog3"><span class="p-num">3</span>选切入点</div>
       <span class="arrow">→</span>
-      <div class="p-item" id="prog4"><span class="p-num">4</span>反馈记录</div>
+      <div class="p-item" id="prog4"><span class="p-num">4</span>改初稿</div>
+      <span class="arrow">→</span>
+      <div class="p-item" id="prog5"><span class="p-num">5</span>反馈</div>
     </div>
 
-    <!-- 空状态 -->
+    <div class="restore-banner hidden" id="restoreBanner">
+      <span id="restoreText">已恢复上次未完成草稿</span>
+      <button class="btn btn-sm" id="restoreNewBtn">丢弃并重新开始</button>
+    </div>
+
+    <div class="error-banner hidden" id="errorBanner" role="alert">
+      <div>
+        <b>模型服务调用失败</b>
+        <span id="errorText">输入和当前草稿已保留。</span>
+      </div>
+      <div class="error-actions">
+        <button class="btn btn-sm" id="retryBtn">重试</button>
+        <button class="btn btn-sm btn-ghost" id="fallbackDemoBtn">切回演示模式</button>
+      </div>
+    </div>
+
     <section class="panel empty" id="emptyView">
-      <div class="empty-eyebrow">选题 → 标题 → 封面 → 正文 → 自检</div>
-      <h1>先定选题，再写初稿，<br>让素人博主也能稳定发帖</h1>
-      <p>不做通用聊天机器人，也不一键洗稿。输入账号信息，得到 10 个带类型的选题，再把选中的选题展开成一篇可修改的笔记初稿。</p>
+      <div class="empty-eyebrow">真实经历 → 补充追问 → 切入点 → 初稿 → 发布前自检</div>
+      <h1>把一次真实面试，<br>整理成一篇像你本人写的笔记</h1>
+      <p>面向大学生求职 / 实习经验分享。先写真实经历和素材，助手推荐适合分享的切入点，给出基于素材的初稿；信息不够时会先追问，不用凭空编故事。</p>
       <div class="empty-grid">
-        <div class="empty-card"><div class="n">01</div><b>先给你 10 个选题</b><span>标注搜索型 / 收藏型 / 评论型，先解决“不知道发什么”。</span></div>
-        <div class="empty-card"><div class="n">02</div><b>展开一篇完整创作包</b><span>3 个标题、封面大字、开头 3 行、正文结构与标签。</span></div>
-        <div class="empty-card"><div class="n">03</div><b>发布前自检再记录</b><span>提示违禁词和营销感，支持采用 / 不采用 / 修改反馈。</span></div>
+        <div class="empty-card"><div class="n">01</div><b>先写真实素材</b><span>岗位、被问的问题、你的回答和感受，越具体越好。</span></div>
+        <div class="empty-card"><div class="n">02</div><b>缺什么就追问</b><span>问题、回答、结果缺失时先补关键信息，也可以跳过但会提示风险。</span></div>
+        <div class="empty-card"><div class="n">03</div><b>基于事实出初稿</b><span>标题、封面、开头、正文可分开重写，保留你手动改过的内容。</span></div>
       </div>
     </section>
 
-    <!-- 选题结果 -->
+    <section class="panel followup hidden" id="followupView" aria-live="polite">
+      <div class="step-kicker">STEP 01.5 · 补充关键信息</div>
+      <h2>先补 2 个细节，初稿会具体很多</h2>
+      <p class="helper" id="followupSub">这些信息只用于本次创作，不会上传到平台；补充后会追加到你的真实素材里。</p>
+      <div class="checklist" id="checklist"></div>
+      <div class="followup-grid" id="followupFields"></div>
+      <div class="followup-actions">
+        <button class="btn btn-primary" id="fillFollowupBtn">补充并继续推荐</button>
+        <button class="btn" id="skipFollowupBtn">先跳过，直接推荐</button>
+        <span class="fineprint" style="margin:0">跳过也能生成，但初稿会偏空泛，后面仍可回来补素材。</span>
+      </div>
+    </section>
+
     <section class="panel topics-wrap hidden" id="topicsView" aria-live="polite">
       <div class="result-head">
         <div>
-          <div class="step-kicker">STEP 02 · 选题</div>
-          <h2 id="topicsHeading">10 个选题</h2>
+          <div class="step-kicker">STEP 02 · 分享切入点</div>
+          <h2 id="topicsHeading">推荐的 10 个切入点</h2>
           <div class="result-meta" id="topicsMeta"></div>
         </div>
-        <button class="btn btn-sm btn-ghost" id="backToFormBtn">修改账号信息</button>
+        <button class="btn btn-sm btn-ghost" id="backToFormBtn">修改经历</button>
       </div>
       <div class="insight-bar" id="insightBar"></div>
+      <div class="warn-bar hidden" id="topicsWarnBar"></div>
       <div class="filters" id="filters" role="group" aria-label="按选题类型筛选"></div>
       <div class="topics-grid" id="topicsGrid"></div>
     </section>
 
-    <!-- 创作包 -->
     <section class="panel editor-wrap hidden" id="editorView" aria-live="polite">
       <div class="editor-head">
         <div style="min-width:0">
@@ -371,13 +387,11 @@ h2{margin:5px 0 4px; font-family:"Noto Serif SC",serif; font-size:22px; line-hei
           <div class="editor-sub" id="editorSub"></div>
         </div>
         <div style="display:flex;gap:7px;flex-wrap:wrap">
-          <button class="btn btn-sm" id="changeTopicBtn">← 换选题</button>
-          <button class="btn btn-sm" id="rerollBtn">换一批标题</button>
+          <button class="btn btn-sm" id="changeTopicBtn">← 换切入点</button>
         </div>
       </div>
 
       <div class="editor-grid">
-        <!-- 左：可调选项 -->
         <div>
           <div class="card-block">
             <div class="block-head">
@@ -385,6 +399,7 @@ h2{margin:5px 0 4px; font-family:"Noto Serif SC",serif; font-size:22px; line-hei
               <span class="block-tip">点击选中，右侧预览同步</span>
             </div>
             <div class="option-list" id="titleOptions"></div>
+            <div class="inline-actions"><button class="btn btn-sm" id="rewriteTitlesBtn">重写标题</button><span class="block-tip">只替换标题，不动正文</span></div>
           </div>
 
           <div class="card-block">
@@ -397,27 +412,35 @@ h2{margin:5px 0 4px; font-family:"Noto Serif SC",serif; font-size:22px; line-hei
 
           <div class="card-block">
             <div class="block-head">
-              <div class="block-title"><span class="dot"></span>正文初稿</div>
-              <span class="block-tip">可直接改；改完自动更新预览和自检</span>
+              <div class="block-title"><span class="dot"></span>开头 3 行</div>
+              <button class="btn btn-sm" id="rewriteOpeningBtn">重写开头</button>
             </div>
-            <textarea class="draft-area" id="draftArea" aria-label="正文初稿"></textarea>
-            <div class="editor-actions" style="margin-top:9px">
+            <textarea class="draft-area opening-area" id="openingArea" rows="3" aria-label="开头三行"></textarea>
+            <div class="block-tip" style="margin-top:5px">只重写开头，保留你改过的正文。</div>
+          </div>
+
+          <div class="card-block">
+            <div class="block-head">
+              <div class="block-title"><span class="dot"></span>正文初稿</div>
+              <button class="btn btn-sm" id="rewriteBodyBtn">重写正文</button>
+            </div>
+            <textarea class="draft-area body-area" id="bodyArea" rows="11" aria-label="正文初稿"></textarea>
+            <div class="editor-actions">
               <button class="btn btn-sm btn-primary" id="copyBtn">复制全文</button>
               <button class="btn btn-sm" id="openRiskFromEditor">发布前自检</button>
-              <span class="save-status" id="saveStatus">初稿已生成</span>
+              <span class="save-status" id="saveStatus">草稿自动保存</span>
             </div>
           </div>
 
           <div class="card-block" style="margin-bottom:0">
             <div class="block-head">
               <div class="block-title"><span class="dot"></span>建议标签</div>
-              <span class="block-tip">来自赛道与选题</span>
+              <span class="block-tip">来自岗位与本次经历</span>
             </div>
             <div class="tag-cloud" id="tagCloud"></div>
           </div>
         </div>
 
-        <!-- 右：预览与反馈 -->
         <div>
           <div class="phone-card">
             <div class="cover-mock">
@@ -438,23 +461,22 @@ h2{margin:5px 0 4px; font-family:"Noto Serif SC",serif; font-size:22px; line-hei
               <span class="risk-level risk-low" id="riskLevel">启发式检查</span>
             </div>
             <div id="riskBox"></div>
-            <div class="risk-note">仅做关键词与营销感启发式提醒，不替代平台官方审核与人工判断。</div>
+            <div class="risk-note">只做关键词与营销感启发式提醒，不替代平台官方审核与人工判断。</div>
           </div>
 
           <div class="feedback-card">
             <div class="block-head" style="margin-bottom:7px">
               <div class="block-title"><span class="dot"></span>这篇怎么样？</div>
-              <span class="block-tip">帮助记录你的真实选择</span>
+              <span class="block-tip">记录你的真实选择</span>
             </div>
-            <div class="feedback-row">
-              <select class="select" id="feedbackReason" aria-label="可选原因" style="flex:1;min-width:140px;padding:7px 9px;font-size:12px">
-                <option value="">补充原因（可选）</option>
-                <option value="标题不够吸引">标题不够吸引</option>
-                <option value="内容不像我">内容不像我</option>
-                <option value="信息不够具体">信息不够具体</option>
-                <option value="可以直接发">可以直接发</option>
-              </select>
-            </div>
+            <select class="select" id="feedbackReason" aria-label="可选原因" style="padding:7px 9px;font-size:12px">
+              <option value="">补充原因（可选）</option>
+              <option value="内容空泛">内容空泛</option>
+              <option value="事实不符">事实不符</option>
+              <option value="语气不像我">语气不像我</option>
+              <option value="标题不够吸引">标题不够吸引</option>
+              <option value="可以直接发">可以直接发</option>
+            </select>
             <div class="feedback-row" style="margin-top:8px">
               <button class="feedback-btn adopt" data-feedback="adopted">采用这篇</button>
               <button class="feedback-btn reject" data-feedback="rejected">暂不采用</button>
@@ -468,7 +490,6 @@ h2{margin:5px 0 4px; font-family:"Noto Serif SC",serif; font-size:22px; line-hei
   </main>
 </div>
 
-<!-- ===== 自检弹窗 ===== -->
 <div class="modal-mask hidden" id="riskModal" role="dialog" aria-modal="true" aria-labelledby="riskModalTitle">
   <div class="modal">
     <div class="modal-head">
@@ -488,7 +509,6 @@ h2{margin:5px 0 4px; font-family:"Noto Serif SC",serif; font-size:22px; line-hei
   </div>
 </div>
 
-<!-- ===== 历史记录弹窗 ===== -->
 <div class="modal-mask hidden" id="historyModal" role="dialog" aria-modal="true" aria-labelledby="historyModalTitle">
   <div class="modal">
     <div class="modal-head">
@@ -506,223 +526,270 @@ h2{margin:5px 0 4px; font-family:"Noto Serif SC",serif; font-size:22px; line-hei
   </div>
 </div>
 
+<div class="modal-mask hidden" id="modelModal" role="dialog" aria-modal="true" aria-labelledby="modelModalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h3 id="modelModalTitle">模型设置</h3>
+        <div class="helper" style="margin:2px 0 0">演示模式使用内置模板、不联网；模型模式调用你本地启动的服务，API Key 只放在服务端环境变量里，不写入网页。</div>
+      </div>
+      <button class="icon-btn" data-close="modelModal" aria-label="关闭">×</button>
+    </div>
+    <div class="settings-row" role="group" aria-label="生成模式">
+      <label>生成方式</label>
+      <button class="radio-chip" data-mode="demo">演示模式（本地模板）</button>
+      <button class="radio-chip" data-mode="api">模型模式（本地服务）</button>
+    </div>
+    <div class="field">
+      <label for="apiEndpoint">本地服务地址 <span class="optional">模型模式使用</span></label>
+      <input class="input" id="apiEndpoint" placeholder="http://127.0.0.1:8787" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-sm btn-primary" id="saveModelBtn">保存设置</button>
+      <button class="btn btn-sm" id="testModelBtn">测试连接</button>
+      <span class="status-line" id="modelStatus" style="margin:0"></span>
+    </div>
+    <div class="fineprint" style="margin-top:12px">模型服务启动方式：在项目目录设置环境变量 DEEPSEEK_API_KEY 后运行 python3 server.py。没有 Key 或服务没启动时，页面会保留输入并允许重试或切回演示模式。</div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* CORE_START */
 const Core = (function(){
-  const TRACKS = {
-    career: {
-      name: '求职 / 面试', short: '求职', defaultTag: '应届生', defaultPersona: '正在准备面试的大学生',
-      tags: ['#求职干货', '#面试穿搭', '#应届生求职', '#职场新人', '#求职避坑', '#大学生求职'],
-      tips: [
-        '先定场景再选衣服：初面、复试、终面的正式程度不一样，别一套穿到底。',
-        '把全身镜放在自然光下试一次，手机拍下来的比例比镜子更接近真实效果。',
-        '全身只留一个视觉重点，其他单品走基础色，整个人会更利落。',
-        '提前一天把衣服挂起来，早上不用临时搭，也能避免坐下后褶皱翻车。'
-      ],
-      pitfalls: ['不要靠夸张配饰撑气场，容易显得不正式。', '别为了显瘦选小一码，坐下和抬手都会暴露不合身。'],
-      interaction: '你面试时踩过什么穿搭坑？评论区聊聊，我整理成下一篇避坑合集。',
-      topics: [
-        {type:'search', seed:'面试穿搭', title:'面试穿什么不显学生气？{tag}可直接照抄的搭配公式'},
-        {type:'search', seed:'面试战袍', title:'应届生第一套面试战袍：预算 300 元怎么配齐一身'},
-        {type:'search', seed:'面试鞋包', title:'面试鞋包怎么选？{tag}不出错的基础款清单'},
-        {type:'search', seed:'视频面试穿搭', title:'视频面试只拍上半身，穿什么才不像睡衣？'},
-        {type:'save', seed:'三场景面试穿搭', title:'把面试穿搭拆成 3 个场景：初面 / 复试 / 终面照着穿'},
-        {type:'save', seed:'一衣多穿', title:'一套基础款穿出 3 种面试风格，{tag}的行李精简法'},
-        {type:'save', seed:'面试避坑', title:'面试穿搭避坑清单：这 5 件衣服先别急着穿'},
-        {type:'comment', seed:'卫衣面试', title:'面试穿卫衣真的会被扣分吗？想听听大家的真实经历'},
-        {type:'comment', seed:'面试战袍值不值', title:'花大钱买面试战袍值不值？{tag}来投票'},
-        {type:'comment', seed:'线上面试翻车', title:'线上面试翻车瞬间：你穿错过什么？'}
-      ]
-    },
-    study: {
-      name: '学习 / 考研', short: '学习', defaultTag: '考研人', defaultPersona: '正在备考的学生',
-      tags: ['#学习干货', '#考研备考', '#学习方法', '#自律打卡', '#学生党', '#备考日常'],
-      tips: [
-        '先记录三天真实作息，再排计划，不要一上来就做满 13 小时。',
-        '把任务拆成输入和输出：看完一节课，必须配一次闭卷回忆。',
-        '每周留半天缓冲，用来补进度，而不是一落后就推翻整张表。',
-        '手机放远一点，比任何自律 APP 都直接。'
-      ],
-      pitfalls: ['不要只按学习时长判断效果，输出不出来就是没学会。', '别同时换三套资料，跟完一套再补才是减少焦虑的办法。'],
-      interaction: '你最近卡在哪一科？评论区说说，我按大家的问题整理下一篇。',
-      topics: [
-        {type:'search', seed:'考研背单词', title:'考研英语单词怎么背？{tag}亲测有效的 3 轮复盘法'},
-        {type:'search', seed:'期末复习计划', title:'期末复习时间表怎么排？不熬夜也能补完进度'},
-        {type:'search', seed:'四六级听力', title:'四六级听力怎么练？从听不懂到能抓关键词'},
-        {type:'search', seed:'考研择校', title:'考研择校怎么查信息？避开信息差的 5 个渠道'},
-        {type:'save', seed:'学习作息表', title:'把一天拆成 3 个学习时段：{tag}的可持续作息表'},
-        {type:'save', seed:'高效背书', title:'背书总忘？试试这套「输入—闭卷—复盘」模板'},
-        {type:'save', seed:'图书馆效率', title:'图书馆效率清单：开始学习前先做这 5 件事'},
-        {type:'comment', seed:'学习时长', title:'每天学 10 小时真的有必要吗？{tag}聊聊真实状态'},
-        {type:'comment', seed:'早起还是熬夜', title:'早起学习还是熬夜学习？你站哪一边'},
-        {type:'comment', seed:'备考社交', title:'备考期间要不要断社交？说说你的选择'}
-      ]
-    },
-    outfit: {
-      name: '穿搭 / 日常', short: '穿搭', defaultTag: '普通女生', defaultPersona: '想提升日常穿搭的女生',
-      tags: ['#穿搭分享', '#日常穿搭', '#小个子穿搭', '#一衣多穿', '#普通女生穿搭', '#穿搭思路'],
-      tips: [
-        '先定比例再选单品：上短下长、上宽下窄，至少让一个方向利落起来。',
-        '颜色控制在三种以内，用一个亮色小配件做记忆点就够了。',
-        '试穿时一定坐下来、走两步、抬一次手，静态好看不代表能出门。',
-        '先盘点衣柜里利用率高的基础款，再决定缺什么，别反过来。'
-      ],
-      pitfalls: ['不要只看模特图不看身高和版型数据，退货率会很高。', '别被“显瘦”两个字带跑，合身和舒适比紧绷更重要。'],
-      interaction: '你衣柜里利用率最高的一件是什么？评论区交出你的答案。',
-      topics: [
-        {type:'search', seed:'小个子通勤', title:'{tag}通勤穿搭怎么不显矮？3 个比例技巧直接抄'},
-        {type:'search', seed:'微胖衬衫', title:'微胖女生衬衫怎么选？避开这 3 个版型雷区'},
-        {type:'search', seed:'约会穿搭', title:'约会穿什么不刻意？{tag}的松弛感搭配公式'},
-        {type:'search', seed:'基础款T恤', title:'基础款 T 恤怎么穿出层次？一衣多穿思路'},
-        {type:'save', seed:'一衣多穿', title:'衣柜里 10 件基础款，搭出 7 天不重样通勤装'},
-        {type:'save', seed:'拍照显高', title:'拍照显高穿搭清单：站位、腰线、鞋子一次讲清'},
-        {type:'save', seed:'胶囊衣橱', title:'换季收纳 + 搭配清单：{tag}的胶囊衣橱模板'},
-        {type:'comment', seed:'小个子长裙', title:'小个子到底能不能穿长裙？想听听真实试穿体验'},
-        {type:'comment', seed:'衣服消费观', title:'衣服买贵还是买对？{tag}的消费观投票'},
-        {type:'comment', seed:'闲置单品', title:'你衣柜里利用率最低的单品是什么？'}
-      ]
-    },
-    goodstuff: {
-      name: '好物 / 生活', short: '好物', defaultTag: '学生党', defaultPersona: '预算有限的学生党',
-      tags: ['#好物分享', '#宿舍好物', '#平价好物', '#学生党好物', '#收纳整理', '#生活好物'],
-      tips: [
-        '先量尺寸再下单，尤其是桌面、床下和柜门，别只凭感觉买。',
-        '把“需要”和“想要”分开列清单，先补齐高频使用的，再考虑氛围感。',
-        '同类物品只留一个最顺手的，功能重复等于占地方。',
-        '买之前搜一次差评和尺寸实拍，比看十张精修图有用。'
-      ],
-      pitfalls: ['不要被“宿舍必备”带着走，先看自己是不是真的每天用。', '别只看单价，耗材和替换成本也要算进去。'],
-      interaction: '你买过最提升幸福感的一件小东西是什么？评论区互相种草。',
-      topics: [
-        {type:'search', seed:'宿舍收纳', title:'{tag}宿舍收纳怎么开始？500 元以内的桌面改造清单'},
-        {type:'search', seed:'平价台灯', title:'平价台灯怎么选？看这 4 个参数不踩坑'},
-        {type:'search', seed:'通勤包', title:'通勤包怎么选能装又不显重？{tag}实用清单'},
-        {type:'search', seed:'宿舍除湿', title:'宿舍除湿怎么选？回南天不踩坑的 3 个办法'},
-        {type:'save', seed:'宿舍收纳布局', title:'6 人寝也能放下的收纳布局：分区清单直接照抄'},
-        {type:'save', seed:'桌搭清单', title:'预算 500 元搞定桌搭：从插座到收纳一次配齐'},
-        {type:'save', seed:'开学好物', title:'开学好物清单：这 8 件先别急着买'},
-        {type:'comment', seed:'宿舍幸福感好物', title:'宿舍哪件好物买完最提升幸福感？来交换清单'},
-        {type:'comment', seed:'平价替代', title:'平价替代到底值不值得买？{tag}的真实使用感受'},
-        {type:'comment', seed:'后悔买的单品', title:'你买过最后悔的宿舍单品是什么？'}
-      ]
-    }
-  };
-
-  const TYPE_LABEL = { search: '搜索型', save: '收藏型', comment: '评论型' };
+  const STYLE_LABELS = { sincere:'真诚口语', list:'干货清单', fresh:'轻松幽默', calm:'克制专业' };
+  const GOAL_OPTIONS = ['分享面试准备经验','复盘这次面试','给学弟学妹避坑','记录自己的成长'];
+  const KEYWORDS = ['活动复盘','数据分析','AI工具','用户增长','竞品分析','内容运营','社群运营','项目复盘','需求分析','简历修改','群面','笔试','自我介绍','反问环节','跨专业','零实习','实习经历','沟通协作'];
+  const TYPE_LABEL = { search:'搜索型', save:'收藏型', comment:'评论型' };
   const TYPE_WHY = {
-    search: '承接“怎么做 / 买什么”的主动搜索，适合做干货和清单。',
-    save: '步骤感强、信息密度高，用户更愿意收藏备用。',
-    comment: '门槛低、有站队感，适合用提问或投票带动评论。'
+    search:'承接“怎么准备 / 怎么回答”的主动搜索，适合写真实经验。',
+    save:'清单感强、信息密度高，目标读者更愿意收藏备用。',
+    comment:'门槛低、有讨论感，适合用提问带评论。'
   };
-  const FANS_OPTIONS = ['0-100','100-500','500-1000'];
   const RISK_RULES = [
     { category:'绝对化用语', suggestion:'改成个人体验或对比描述，例如“我更喜欢”“目前用下来更顺手”。', words:['最好','最佳','最强','最低价','最便宜','最有效','最安全','最专业','第一品牌','全网第一','销量第一','绝对','100%','百分百','顶级','史上最','永久','保证','零风险','无副作用','根治','治愈'] },
     { category:'导流 / 营销', suggestion:'删掉站外导流和硬广词，改成“需要的话我可以整理清单”。', words:['加微信','私信我','点链接','左下角','点击下单','立即下单','购买链接','优惠券','限时','免费领','找我买','带货','抽奖','关注我'] },
     { category:'功效 / 敏感', suggestion:'避免承诺身体或效果改变，改成个人记录并注明因人而异。', words:['美白','祛斑','减肥','治痘','降血压','抗癌','药到病除'] }
   ];
-
-  function clean(value, max){
-    return String(value == null ? '' : value).replace(/\s+/g,' ').trim().slice(0, max || 120);
-  }
-  function extractTag(persona, trackKey){
-    const p = clean(persona, 120);
-    const rules = {
-      career: [['大二|大三|大四|在校','在校生'],['应届','应届生'],['社恐','社恐人'],['预算','预算党'],['实习','实习党']],
-      study: [['二战','二战人'],['在职','在职备考'],['零基础|基础差','零基础'],['早起','早起困难户'],['跨考','跨考人']],
-      outfit: [['小个子','小个子'],['微胖','微胖女生'],['梨形','梨形身材'],['高个','高个子'],['通勤','通勤人']],
-      goodstuff: [['宿舍|寝室','宿舍党'],['租房','租房党'],['预算','预算党'],['开学的|大一','大一新生']]
-    };
-    const list = rules[trackKey] || [];
-    for (let i=0;i<list.length;i++){ if (new RegExp(list[i][0]).test(p)) return list[i][1]; }
-    return TRACKS[trackKey] ? TRACKS[trackKey].defaultTag : '学生党';
-  }
+  function clean(v, max){ return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, max || 200); }
   function normalizeInput(raw){
-    const src = raw || {};
-    const trackKey = TRACKS[src.track] ? src.track : 'career';
-    const cfg = TRACKS[trackKey];
-    const fans = FANS_OPTIONS.indexOf(src.fans) >= 0 ? src.fans : '100-500';
-    const notes = [];
-    const rawNotes = Array.isArray(src.notes) ? src.notes : [];
-    for (let i=0;i<3;i++){
-      const n = rawNotes[i] || {};
-      notes.push({ title: clean(n.title, 40), perf: ['一般','较好','较低'].indexOf(n.perf) >= 0 ? n.perf : '一般' });
-    }
-    const persona = clean(src.persona, 120).slice(0, 120);
-    const hint = clean(src.hint, 40);
-    const warnings = [];
-    if (!persona) warnings.push('未填写人设，先按赛道通用表达生成。');
-    if (!notes.some(n => n.title)) warnings.push('未填写近期笔记，暂不参考历史表现。');
-    return { track: trackKey, config: cfg, persona, tag: extractTag(persona, trackKey), fans, notes, hint, warnings };
+    const s = raw || {};
+    const style = STYLE_LABELS[s.style] ? s.style : 'sincere';
+    return {
+      account: clean(s.account, 40) || '大三实习求职记录',
+      job: clean(s.job, 20) || '产品运营',
+      company: clean(s.company, 24),
+      experience: clean(s.experience, 60),
+      material: clean(s.material, 700),
+      audience: clean(s.audience, 30),
+      style: style,
+      goal: GOAL_OPTIONS.indexOf(s.goal) >= 0 ? s.goal : GOAL_OPTIONS[0]
+    };
   }
-  function bestNote(input){
-    const hit = input.notes.find(n => n.title && n.perf === '较好');
-    return hit || null;
+  function splitOrgRound(company){
+    const c = clean(company, 24);
+    if (!c) return { org:'目标公司', round:'' };
+    const parts = c.split(/[·•|｜\/\-—]/).map(x => x.trim()).filter(Boolean);
+    if (parts.length >= 2) return { org: parts[0], round: parts.slice(1).join(' ') };
+    return { org: c, round:'' };
   }
-  function generateTopics(raw){
+  function extractFacts(raw){
     const input = normalizeInput(raw);
-    const cfg = input.config;
-    let pool = cfg.topics.map(t => ({ type:t.type, seed:t.seed, title:t.title.replace(/\{tag\}/g, input.tag) }));
-    if (input.hint){
-      const h = input.hint.slice(0, 18);
-      pool[0] = { type:'search', seed:h, title: h + '怎么开始？' + input.tag + '可直接照抄的入门清单' };
-      pool[4] = { type:'save', seed:h, title:'关于' + h + '，我整理的 5 步清单（建议先收藏）' };
-    }
-    const best = bestNote(input);
-    const topics = pool.slice(0,10).map((t, i) => ({
-      id:'t' + (i+1), index:i, type:t.type, typeLabel:TYPE_LABEL[t.type], seed:t.seed, title:t.title,
-      why:TYPE_WHY[t.type], noteSignal: (i === 0 && best) ? '参考近期表现较好的笔记《' + best.title + '》' : ''
-    }));
-    const insight = best
-      ? '参考你近期表现较好的《' + best.title + '》：优先延续相近选题方向，评论型选题用于补充互动。'
-      : '暂无可参考的历史笔记：先按「' + cfg.name + '」的常青选题生成，发布后再用数据反推方向。';
-    return { input, topics, insight };
+    const all = input.experience + '。' + input.material;
+    const sentences = [];
+    all.split(/[。！？!?；;\n]+/).map(s => s.trim()).filter(s => s.length >= 4).forEach(s => {
+      if (sentences.indexOf(s) < 0) sentences.push(s);
+    });
+    let keywords = KEYWORDS.filter(k => all.indexOf(k) >= 0);
+    if (!keywords.length) keywords = ['项目经历'];
+    const material = input.material;
+    const hasQuestion = /被问|问我|问题|问：|Q[:：]|自我介绍|为什么|怎么|如何|能不能|说说|复盘|介绍/.test(material);
+    const hasAnswer = /我答|回答|我说|做法|我先|负责|用了|做了|思路|步骤|框架|拆解|讲了|说了/.test(material);
+    const hasResult = /结果|最后|通过|没过|offer|二面|三面|感谢信|等通知|感受|收获|反思|学到|不足|遗憾|紧张|焦虑/.test(material);
+    return { keywords: keywords, sentences: sentences.slice(0, 8), hasQuestion: hasQuestion, hasAnswer: hasAnswer, hasResult: hasResult };
   }
-  function generatePack(rawInput, topic, variant){
-    const input = normalizeInput(rawInput);
-    const cfg = input.config;
+  function analyzeCompleteness(raw){
+    const input = normalizeInput(raw);
+    const facts = extractFacts(raw);
+    const s = raw || {};
+    const items = [
+      { key:'job', label:'目标岗位', ok: clean(s.job, 20).length > 0 },
+      { key:'experience', label:'本次经历', ok: input.experience.length >= 4 },
+      { key:'question', label:'具体被问到的问题', ok: facts.hasQuestion },
+      { key:'answer', label:'你的回答或做法', ok: facts.hasAnswer },
+      { key:'result', label:'结果或感受', ok: facts.hasResult }
+    ];
+    const missing = items.filter(it => !it.ok && it.key !== 'job' && it.key !== 'experience').map(it => it.key);
+    return { input: input, facts: facts, items: items, missing: missing, complete: missing.length === 0 };
+  }
+  function mergeFollowup(raw, followup){
+    const s = Object.assign({}, raw || {});
+    const f = followup || {};
+    const lines = [];
+    if (clean(f.question, 200)) lines.push('被问到：' + clean(f.question, 200));
+    if (clean(f.answer, 200)) lines.push('我的回答：' + clean(f.answer, 200));
+    if (clean(f.result, 160)) lines.push('结果/感受：' + clean(f.result, 160));
+    if (lines.length){
+      const base = clean(s.material, 600);
+      s.material = (base ? base + ' ' : '') + lines.join('；');
+    }
+    return s;
+  }
+  function generateTopicsV2(raw){
+    const input = normalizeInput(raw);
+    const facts = extractFacts(raw);
+    const k1 = facts.keywords[0] || '项目经历';
+    const role = input.job;
+    const org = splitOrgRound(input.company).org;
+    const rnd = splitOrgRound(input.company).round || '一面';
+    const audience = input.audience || ('第一次面' + role + '的学生');
+    const expLabel = input.experience ? input.experience.slice(0, 26) : (role + '面试经历');
+    const pool = [
+      { type:'search', seed:k1, title: org + role + rnd + '复盘：被问到「' + k1 + '」，我是怎么答的' },
+      { type:'search', seed:k1, title: '第一次面' + role + '：' + rnd + '被追问的 3 个问题和回答思路' },
+      { type:'search', seed:k1, title: role + '面试准备清单：从「' + k1 + '」到反问环节' },
+      { type:'search', seed:'零实习', title: '零实习怎么面' + role + '？我的' + rnd + '真实体验' },
+      { type:'save', seed:k1, title: org + role + rnd + '面经：问题清单 + 回答框架' },
+      { type:'save', seed:'面试复盘', title: '把一次面试整理成复盘：' + role + rnd + '的 5 个要点' },
+      { type:'save', seed:'面试避坑', title: role + '面试避坑清单：我在' + rnd + '被问住的 3 个地方' },
+      { type:'comment', seed:k1, title: '面' + role + '被问「' + k1 + '」，如果是你会怎么答？' },
+      { type:'comment', seed:'等结果', title: rnd + '等结果时最焦虑什么？聊聊我的真实感受' },
+      { type:'comment', seed:'第一次面试', title: '第一次面' + role + '，哪些问题看着简单其实最难答？' }
+    ];
+    const topics = pool.map((t, i) => ({
+      id:'t' + (i + 1), index:i, type:t.type, typeLabel:TYPE_LABEL[t.type], seed:t.seed, title:t.title.slice(0, 46),
+      why: TYPE_WHY[t.type] + ' 你提到「' + facts.keywords.slice(0, 2).join('、') + '」，可直接用你的真实素材支撑；目标读者：' + audience + '。',
+      noteSignal: i === 0 ? '最贴近你这次的经历' : ''
+    }));
+    return {
+      input: input, facts: facts, topics: topics,
+      insight: '从你的素材里识别到关键词：' + facts.keywords.join('、') + '。推荐先看「' + topics[0].title + '」；它可以直接用「' + expLabel + '」这段经历展开。'
+    };
+  }
+  function toneLine(input){
+    if (input.style === 'list') return '下面按要点拆开，方便直接收藏。';
+    if (input.style === 'fresh') return '趁脑子还没把这场的细节清空，赶紧记下来。';
+    if (input.style === 'calm') return '把这次面试的过程和得失记录下来，供之后复盘。';
+    return '趁记忆还在，把过程和真实感受记下来。';
+  }
+  function generateOpeningV2(raw, topic, variant){
+    const input = normalizeInput(raw);
+    const facts = extractFacts(raw);
+    const k1 = facts.keywords[0] || '项目经历';
+    const role = input.job;
+    const org = splitOrgRound(input.company).org;
+    const rnd = splitOrgRound(input.company).round || '一面';
+    const audience = input.audience || ('第一次面' + role + '的学生');
     const v = Math.max(0, Number(variant) || 0);
-    const seed = topic.seed || '这篇笔记';
-    const tag = input.tag;
-    const n = cfg.tips.length;
-    const patterns = [
-      function(){ return topic.title; },
-      function(){ return '关于' + seed + '，' + tag + '想说几句大实话'; },
-      function(){ return '别再乱试了！' + seed + '的 ' + n + ' 个实用思路'; }
+    const sets = [
+      [
+        '刚结束' + org + role + rnd + '，' + toneLine(input),
+        '一开始我也怕自己经历不够亮眼，后来发现把真实做过的事情讲清楚，比堆术语更有用。',
+        '这篇写给' + audience + '，问题、回答思路和我踩过的坑都放在下面了。'
+      ],
+      [
+        '先给结论：' + role + rnd + '里最值得复盘的是「' + k1 + '」，' + toneLine(input),
+        '我没有把每个问题都答得完美，但把能想起来的细节和卡壳的地方都记下来了。',
+        '如果你也是' + audience + '，可以把这篇当成面试前的问题清单。'
+      ],
+      [
+        '面完' + org + role + rnd + '最大的感受是：' + toneLine(input),
+        '有些问题看着简单，真被追问到第二层才发现自己没想清楚。',
+        '这篇不讲大道理，只记录我这次被问到「' + k1 + '」时的真实反应和复盘。'
+      ]
+    ];
+    return sets[v % sets.length].slice();
+  }
+  function generateBodyV2(raw, topic, variant){
+    const input = normalizeInput(raw);
+    const facts = extractFacts(raw);
+    const kws = facts.keywords.slice(0, 3);
+    const k1 = kws[0] || '项目经历';
+    const role = input.job;
+    const org = splitOrgRound(input.company).org;
+    const rnd = splitOrgRound(input.company).round || '一面';
+    const audience = input.audience || ('第一次面' + role + '的学生');
+    const v = Math.max(0, Number(variant) || 0);
+    const tips = [
+      '不要把没准备过说成没做过，先把真实做过的一小块讲透。',
+      '回答前先过一遍「背景—任务—行动—结果—反思」，不用背整篇稿。',
+      '被追问时先停一秒，确认问题再答，比急着堆词更加分。',
+      '结果不理想也可以写，真实感受比“成功经验”更容易引起共鸣。',
+      '每段只讲一件事，长句拆短，面试官更容易跟上你的逻辑。'
+    ];
+    const rotated = [];
+    for (let i = 0; i < 3; i++) rotated.push(tips[(i + v) % tips.length]);
+    const lines = [];
+    lines.push('【面试背景】');
+    lines.push('· 目标岗位：' + org + ' ' + role + (rnd ? '（' + rnd + '）' : ''));
+    lines.push('· 本次经历：' + (input.experience || '（还没有填写本次经历）'));
+    lines.push('· 表达偏好：' + STYLE_LABELS[input.style] + '｜创作目标：' + input.goal);
+    lines.push('');
+    lines.push('【我的真实素材】');
+    if (facts.sentences.length){
+      facts.sentences.forEach(s => lines.push('· ' + s));
+    } else {
+      lines.push('· 目前素材较少，建议补充具体问题、你的回答和结果/感受。');
+    }
+    lines.push('');
+    lines.push('【高频问题与回答思路】');
+    kws.forEach((kw, i) => {
+      lines.push('Q' + (i + 1) + '：面试官问到「' + kw + '」');
+      const related = facts.sentences.find(s => s.indexOf(kw) >= 0);
+      lines.push('回答思路：先交代背景和目标，再说自己具体做了什么，最后补结果或反思。' + (related ? ' 我当时提到的内容是：' + related : ' 可以把“做了什么”换成你真实做过的一步。'));
+    });
+    lines.push('');
+    lines.push('【复盘与避坑】');
+    rotated.forEach(t => lines.push('· ' + t));
+    lines.push('');
+    lines.push('【给' + audience + '的建议】');
+    lines.push('· 面试前把「' + k1 + '」相关经历写成 3 条事实：做了什么、怎么做的、结果或反思。');
+    lines.push('· 准备 1 个反问问题：这个岗位入职后前三个月最核心的目标是什么？');
+    lines.push('');
+    lines.push('【互动】');
+    lines.push('你面' + role + '时被问到「' + k1 + '」会怎么答？评论区聊聊，我整理下一篇回答模板。');
+    return lines.join('\n');
+  }
+  function generatePackV2(raw, topic, variant){
+    const input = normalizeInput(raw);
+    const facts = extractFacts(raw);
+    const k1 = facts.keywords[0] || '项目经历';
+    const role = input.job;
+    const org = splitOrgRound(input.company).org;
+    const rnd = splitOrgRound(input.company).round || '一面';
+    const v = Math.max(0, Number(variant) || 0);
+    const baseTitles = [
+      topic.title,
+      role + rnd + '复盘｜关于「' + k1 + '」，我的真实回答思路',
+      '别只说“多准备”：' + role + rnd + '的 4 个真实细节'
     ];
     const titles = [];
-    for (let i=0;i<3;i++) titles.push(patterns[(i + v) % patterns.length]());
-    for (let i=0;i<titles.length;i++) for (let j=i+1;j<titles.length;j++){
+    for (let i = 0; i < 3; i++) titles.push(baseTitles[(i + v) % baseTitles.length]);
+    for (let i = 0; i < titles.length; i++) for (let j = i + 1; j < titles.length; j++){
       if (titles[i] === titles[j]) titles[j] = titles[j] + '（亲测版）';
     }
     const covers = [
-      tag + '必看\n' + seed,
-      '关于\n' + seed,
-      '先收藏\n再慢慢看'
-    ];
-    const opening = [
-      '先说结论：' + seed + '这件事，真的不用靠感觉硬猜。',
-      '我以前也在这里反复踩坑，后来把步骤拆开，才发现问题出在哪。',
-      '这篇把 ' + n + ' 个关键点一次讲清，建议先收藏，用的时候翻出来对照。'
-    ];
-    const tips = [];
-    for (let i=0;i<n;i++) tips.push(cfg.tips[(i + v) % n]);
-    const sections = [
-      { heading:'我的真实感受', lines:[ '关于' + seed + '，我踩过坑之后最大的感受是：方法比堆东西更重要。下面把我整理的步骤和避坑点一次说清。' ] },
-      { heading:'具体怎么做', lines: tips.map((t,i) => (i+1) + '. ' + t) },
-      { heading:'新手容易忽略的细节', lines: cfg.pitfalls.map(p => '· ' + p) },
-      { heading:'最后想说', lines:[ cfg.interaction ] }
+      role + rnd + '\n真实复盘',
+      '被问\n' + k1,
+      '先收藏\n面试复盘'
     ];
     const tags = [];
-    cfg.tags.concat(['#' + seed.replace(/[^\u4e00-\u9fa5A-Za-z0-9]/g,'')]).forEach(t => { if (t && tags.indexOf(t) < 0) tags.push(t); });
-    const lines = [];
-    opening.forEach(l => lines.push(l));
-    sections.forEach(s => { lines.push(''); lines.push('【' + s.heading + '】'); s.lines.forEach(l => lines.push(l)); });
-    lines.push('');
-    lines.push(tags.join(' '));
-    const draftBody = lines.join('\n');
-    return { topic:topic, variant:v, titles:titles, covers:covers, opening:opening, sections:sections, tags:tags, draftBody:draftBody };
+    ['#' + role + '面试', '#面试复盘', '#面经分享', '#大学生求职', '#实习生面试', '#求职干货'].forEach(t => { if (tags.indexOf(t) < 0) tags.push(t); });
+    if (org && org !== '目标公司') tags.splice(1, 0, '#' + org + '面试');
+    return {
+      topic: topic, variant: v, titles: titles, covers: covers,
+      opening: generateOpeningV2(raw, topic, v),
+      body: generateBodyV2(raw, topic, v),
+      tags: tags.slice(0, 8)
+    };
+  }
+  function rewriteLocalV2(pack, raw, topic, section){
+    const v = (pack && typeof pack.variant === 'number' ? pack.variant : 0) + 1;
+    if (section === 'titles') return generatePackV2(raw, topic, v).titles;
+    if (section === 'opening') return generateOpeningV2(raw, topic, v);
+    if (section === 'body') return generateBodyV2(raw, topic, v);
+    return null;
   }
   function checkRisk(text){
     const src = String(text == null ? '' : text);
@@ -746,249 +813,423 @@ const Core = (function(){
     let score = hard * 25 + abs * 18 + eff * 20 + Math.max(0, exclam - 4) * 4;
     score = Math.min(100, score);
     const level = score >= 55 ? '高' : (score >= 25 ? '中' : '低');
-    return { items:items, score:score, level:level, exclamation:exclam };
+    return { items: items, score: score, level: level, exclamation: exclam };
   }
-  function composeFullText(title, body){
-    return String(title || '').trim() + '\n\n' + String(body || '').trim();
+  function composeFullText(title, opening, body, tags){
+    return [String(title || '').trim(), String(opening || '').trim(), String(body || '').trim(), (tags || []).join(' ')].filter(Boolean).join('\n\n');
   }
-  return { TRACKS:TRACKS, TYPE_LABEL:TYPE_LABEL, normalizeInput:normalizeInput, generateTopics:generateTopics, generatePack:generatePack, checkRisk:checkRisk, composeFullText:composeFullText, extractTag:extractTag };
+  return {
+    STYLE_LABELS: STYLE_LABELS, GOAL_OPTIONS: GOAL_OPTIONS, TYPE_LABEL: TYPE_LABEL,
+    normalizeInput: normalizeInput, extractFacts: extractFacts, analyzeCompleteness: analyzeCompleteness,
+    mergeFollowup: mergeFollowup, generateTopicsV2: generateTopicsV2, generatePackV2: generatePackV2,
+    generateOpeningV2: generateOpeningV2, generateBodyV2: generateBodyV2, rewriteLocalV2: rewriteLocalV2,
+    checkRisk: checkRisk, composeFullText: composeFullText
+  };
 })();
 /* CORE_END */
 
 (function(){
-  const STORAGE_KEY = 'xhs_helper_v01';
+  const KEYS = {
+    feedback:'xhs_helper_v02_feedback', draft:'xhs_helper_v02_draft', model:'xhs_helper_v02_model'
+  };
   const PRESETS = {
-    career: {
-      track:'career', persona:'大三在读，社恐，预算有限，第一次冲刺暑期实习', fans:'100-500',
-      notes:[ {title:'大二期末复习时间表', perf:'一般'}, {title:'学生会面试自我介绍模板', perf:'较好'}, {title:'宿舍台式机布线', perf:'较低'} ],
-      hint:'第一次面试穿搭'
+    ops: {
+      account:'大三实习求职记录', job:'产品运营', company:'京东 · 一面',
+      experience:'刚面完京东产品运营一面，想记录准备过程和真实感受',
+      material:'一面被问到活动复盘、数据分析和 AI 工具使用。活动复盘我讲了怎么定目标、怎么拉数据，最后效果一般；数据分析我讲了怎么用表格看留存；AI 工具我说了平时用 AI 整理竞品信息。面试官追问得挺细，我有点紧张，结果还在等二面通知。',
+      audience:'第一次参加运营面试的学生', style:'sincere', goal:'分享面试准备经验'
     },
-    study: {
-      track:'study', persona:'二战考研，英语基础一般，早上起不来', fans:'0-100',
-      notes:[ {title:'考研英语单词怎么背', perf:'较好'}, {title:'早起失败复盘', perf:'一般'}, {title:'我的书桌改造', perf:'较低'} ],
-      hint:'三月复习计划'
+    mkt: {
+      account:'市场实习踩坑记录', job:'市场实习生', company:'小红书 · 一面',
+      experience:'第一次面市场实习，复盘一下被问到的问题和我的真实回答',
+      material:'面试官问我怎么做一次校园活动复盘。我说先看报名人数和到场率，再拆渠道；但我没提前准备具体数据，答得有点慌。面试官还问为什么想做市场，我讲了之前在社团做宣传的经历。最后没进二面，收获是以后要提前把数据记下来。',
+      audience:'想投市场实习的大学生', style:'list', goal:'给学弟学妹避坑'
     },
-    goodstuff: {
-      track:'goodstuff', persona:'大二女生，6 人寝，预算 500 以内', fans:'100-500',
-      notes:[ {title:'宿舍收纳第一轮', perf:'较好'}, {title:'平价台灯测评', perf:'一般'}, {title:'军训好物清单', perf:'较低'} ],
-      hint:'宿舍桌面收纳'
+    data: {
+      account:'统计学求职记录', job:'数据分析师', company:'美团 · 一面',
+      experience:'美团数据分析师一面，被 SQL 和业务指标追问了',
+      material:'一面问了 SQL 窗口函数、怎么定义留存指标、如果转化率下降怎么排查。SQL 我写出来了但解释得不够清楚；指标题我先说拆渠道再看新老用户，面试官追问了一个具体场景我有点卡住。结果第二天收到二面邀请，整体比想象中顺利。',
+      audience:'准备数据分析面试的应届生', style:'calm', goal:'复盘这次面试'
     }
   };
   const state = {
-    input:null, topics:[], filteredType:'all', selectedTopic:null, pack:null,
-    titleIdx:0, coverIdx:0, draftBody:'', feedback:loadFeedback(), lastFeedback:null, view:'empty'
+    model: loadModel(), topicsResult:null, topics:[], filteredType:'all', selectedTopic:null, pack:null,
+    titleIdx:0, coverIdx:0, opening:'', body:'', lastFeedback:null, feedback:loadFeedback(),
+    stage:'empty', followup:null, pendingRaw:null, pendingAction:null, busy:false, topicsWarn:''
   };
   let toastTimer = null;
   const $ = id => document.getElementById(id);
 
-  function loadFeedback(){
-    try{ const raw = localStorage.getItem(STORAGE_KEY); const arr = raw ? JSON.parse(raw) : []; return Array.isArray(arr) ? arr.slice(-60) : []; }
-    catch(e){ return []; }
+  function loadModel(){
+    try{
+      const raw = localStorage.getItem(KEYS.model); const m = raw ? JSON.parse(raw) : {};
+      return { mode:m.mode === 'api' ? 'api' : 'demo', endpoint:String(m.endpoint || 'http://127.0.0.1:8787').replace(/\/+$/,'') };
+    }catch(e){ return { mode:'demo', endpoint:'http://127.0.0.1:8787' }; }
   }
-  function saveFeedback(){
-    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state.feedback.slice(-60))); }catch(e){}
-  }
-  function toast(msg){
-    const el = $('toast'); el.textContent = msg; el.classList.add('show');
-    clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
-  }
-  function escapeHtml(s){
-    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function saveModel(){ try{ localStorage.setItem(KEYS.model, JSON.stringify(state.model)); }catch(e){} updateModelPill(); }
+  function loadFeedback(){ try{ const raw = localStorage.getItem(KEYS.feedback); return raw ? JSON.parse(raw) : []; }catch(e){ return []; } }
+  function saveFeedback(){ try{ localStorage.setItem(KEYS.feedback, JSON.stringify(state.feedback.slice(-60))); }catch(e){} }
+  function toast(msg){ const el = $('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2200); }
+  function escapeHtml(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  function updateModelPill(){
+    const el = $('modelPill');
+    el.textContent = state.model.mode === 'api' ? '模型模式' : '演示模式';
+    el.classList.toggle('api', state.model.mode === 'api');
   }
   function setProgress(step){
-    for (let i=1;i<=4;i++){
-      const el = $('prog' + i); el.classList.remove('active','done');
+    for (let i = 1; i <= 5; i++){
+      const el = $('prog' + i); if (!el) continue;
+      el.classList.remove('active','done');
       if (i < step) el.classList.add('done');
       if (i === step) el.classList.add('active');
     }
   }
   function switchView(view){
-    state.view = view;
-    $('emptyView').classList.toggle('hidden', view !== 'empty');
-    $('topicsView').classList.toggle('hidden', view !== 'topics');
-    $('editorView').classList.toggle('hidden', view !== 'editor');
-    if (view === 'empty') setProgress(1);
-    if (view === 'topics') setProgress(2);
-    if (view === 'editor') setProgress(3);
+    state.stage = view;
+    ['empty','followup','topics','editor'].forEach(v => $(v + 'View').classList.toggle('hidden', v !== view));
+    const map = { empty:1, followup:2, topics:3, editor:4 };
+    setProgress(map[view] || 1);
   }
 
   /* ---- form ---- */
   function readForm(){
-    const notes = [];
-    for (let i=0;i<3;i++){
-      notes.push({ title:document.querySelector('.note-title[data-note="' + i + '"]').value, perf:document.querySelector('.note-perf[data-perf="' + i + '"]').value });
-    }
-    return { track:$('track').value, persona:$('persona').value, fans:document.querySelector('#fansSeg button.on').dataset.fans, notes:notes, hint:$('topicHint').value };
+    const styleBtn = document.querySelector('#styleSeg button.on');
+    return {
+      account:$('account').value, job:$('job').value, company:$('company').value,
+      experience:$('experience').value, material:$('material').value, audience:$('audience').value,
+      style:styleBtn ? styleBtn.dataset.style : 'sincere', goal:$('goal').value
+    };
   }
   function fillForm(data){
-    $('track').value = data.track || 'career';
-    $('persona').value = data.persona || '';
-    $('topicHint').value = data.hint || '';
-    document.querySelectorAll('#fansSeg button').forEach(b => b.classList.toggle('on', b.dataset.fans === (data.fans || '100-500')));
-    for (let i=0;i<3;i++){
-      const n = (data.notes && data.notes[i]) || {title:'',perf:'一般'};
-      document.querySelector('.note-title[data-note="' + i + '"]').value = n.title || '';
-      document.querySelector('.note-perf[data-perf="' + i + '"]').value = n.perf || '一般';
+    const d = data || {};
+    $('account').value = d.account || '';
+    $('job').value = d.job || '';
+    $('company').value = d.company || '';
+    $('experience').value = d.experience || '';
+    $('material').value = d.material || '';
+    $('audience').value = d.audience || '';
+    $('goal').value = Core.GOAL_OPTIONS.indexOf(d.goal) >= 0 ? d.goal : Core.GOAL_OPTIONS[0];
+    document.querySelectorAll('#styleSeg button').forEach(b => b.classList.toggle('on', b.dataset.style === (d.style || 'sincere')));
+  }
+  function showFormError(msg){ const el = $('formError'); el.textContent = msg || ''; el.classList.toggle('hidden', !msg); }
+
+  /* ---- autosave ---- */
+  function saveDraftState(statusHint){
+    if (!state.topicsResult){
+      try{ localStorage.setItem(KEYS.draft, JSON.stringify({ raw:readForm(), stage:'form', savedAt:Date.now() })); }catch(e){}
+      return;
     }
+    const data = {
+      raw:readForm(), stage:state.stage, topicsResult:state.topicsResult, filteredType:state.filteredType,
+      selectedTopic:state.selectedTopic, pack:state.pack, titleIdx:state.titleIdx, coverIdx:state.coverIdx,
+      opening:state.opening, body:state.body, topicsWarn:state.topicsWarn || '', savedAt:Date.now()
+    };
+    try{ localStorage.setItem(KEYS.draft, JSON.stringify(data)); }catch(e){}
+    if (statusHint) $('saveStatus').textContent = statusHint;
+  }
+  function restoreDraft(){
+    let data = null;
+    try{ const raw = localStorage.getItem(KEYS.draft); data = raw ? JSON.parse(raw) : null; }catch(e){ data = null; }
+    if (!data){ updateLocalStats(); setProgress(1); return; }
+    fillForm(data.raw || {});
+    if (!data.topicsResult){ updateLocalStats(); setProgress(1); return; }
+    state.topicsResult = data.topicsResult;
+    state.topics = data.topicsResult.topics || [];
+    state.filteredType = data.filteredType || 'all';
+    state.topicsWarn = data.topicsWarn || '';
+    state.selectedTopic = data.selectedTopic || null;
+    state.pack = data.pack || null;
+    state.titleIdx = data.titleIdx || 0;
+    state.coverIdx = data.coverIdx || 0;
+    state.opening = typeof data.opening === 'string' ? data.opening : '';
+    state.body = typeof data.body === 'string' ? data.body : '';
+    if (data.stage === 'editor' && state.pack && state.selectedTopic){
+      renderEditor(true);
+      switchView('editor');
+      showRestoreBanner('已恢复上次未完成的创作草稿');
+    } else {
+      renderTopics();
+      showRestoreBanner('已恢复上次的选题结果');
+    }
+    updateLocalStats();
+  }
+  function showRestoreBanner(text){ $('restoreText').textContent = text; $('restoreBanner').classList.remove('hidden'); }
+  function resetAllState(reason){
+    try{ localStorage.removeItem(KEYS.draft); }catch(e){}
+    state.topicsResult = null; state.topics = []; state.filteredType = 'all'; state.selectedTopic = null; state.pack = null;
+    state.titleIdx = 0; state.coverIdx = 0; state.opening = ''; state.body = ''; state.lastFeedback = null;
+    state.followup = null; state.pendingRaw = null; state.pendingAction = null; state.topicsWarn = '';
+    $('restoreBanner').classList.add('hidden'); $('errorBanner').classList.add('hidden');
+    fillForm({});
+    switchView('empty');
+    if (reason) saveDraftState();
+  }
+
+  /* ---- follow-up ---- */
+  function handleCheck(){
+    showFormError('');
+    const raw = readForm();
+    if (!raw.job.trim()){ showFormError('先填写目标岗位，例：产品运营'); $('job').focus(); return; }
+    if (!raw.experience.trim()){ showFormError('先用一句话写下本次经历，例：刚面完京东产品运营一面'); $('experience').focus(); return; }
+    state.pendingRaw = raw;
+    const analysis = Core.analyzeCompleteness(raw);
+    if (analysis.missing.length){ showFollowup(analysis); return; }
+    state.topicsWarn = '';
+    runTopics(raw);
+  }
+  function showFollowup(analysis){
+    state.followup = analysis;
+    const labels = { question:'具体被问到的问题', answer:'你的回答或做法', result:'结果或感受' };
+    const prompts = {
+      question:'例：被问到活动复盘、数据分析和 AI 工具使用',
+      answer:'例：我讲了怎么定目标、怎么拉数据，也说了没答好的地方',
+      result:'例：还在等二面通知，整体有点紧张'
+    };
+    $('checklist').innerHTML = analysis.items.map(it => '<span class="check-item ' + (it.ok ? 'check-ok' : 'check-miss') + '">' + (it.ok ? '✓ ' : '待补 ') + it.label + '</span>').join('');
+    const missing = analysis.missing.slice();
+    $('followupSub').textContent = '还差 ' + missing.length + ' 个细节。补充后会追加到你的真实素材里，也可以跳过直接看选题。';
+    $('followupFields').innerHTML = missing.map(key => (
+      '<div class="followup-card"><label for="fu_' + key + '">' + labels[key] + '</label>' +
+      '<textarea class="textarea" id="fu_' + key + '" rows="2" placeholder="' + prompts[key] + '"></textarea></div>'
+    )).join('');
+    switchView('followup');
+    window.scrollTo({ top:0, behavior:'smooth' });
+  }
+  function collectFollowup(){
+    const out = {};
+    ['question','answer','result'].forEach(key => { const el = $('fu_' + key); if (el && el.value.trim()) out[key] = el.value.trim(); });
+    return out;
+  }
+  function handleFillFollowup(){
+    const f = collectFollowup();
+    if (!Object.keys(f).length){ toast('至少填一个细节，或者点“先跳过”'); return; }
+    const merged = Core.mergeFollowup(state.pendingRaw, f);
+    fillForm(merged); state.pendingRaw = merged; state.topicsWarn = '';
+    const still = Core.analyzeCompleteness(merged);
+    if (still.missing.length){ showFollowup(still); toast('已补进素材，但还有细节没填完'); return; }
+    runTopics(merged);
+  }
+  function handleSkipFollowup(){
+    state.topicsWarn = '你跳过了“具体问题 / 回答 / 结果感受”的补充：初稿可能会偏空泛，发布前建议再补一两句真实细节。';
+    runTopics(state.pendingRaw);
   }
 
   /* ---- topics ---- */
   function renderTopics(){
-    const data = state.topicResult;
-    $('topicsHeading').textContent = '为「' + data.input.config.name + '」生成 10 个选题';
-    $('topicsMeta').textContent = '人设标签：' + data.input.tag + ' · 粉丝量 ' + data.input.fans + ' · 可先按类型筛选，再选一个展开创作包';
-    $('insightBar').textContent = data.insight + (data.input.warnings.length ? ' ' + data.input.warnings.join(' ') : '');
+    const data = state.topicsResult;
+    $('topicsHeading').textContent = '为「' + data.input.job + '」推荐的 10 个切入点';
+    $('topicsMeta').textContent = '账号定位：' + data.input.account + ' · 表达偏好：' + Core.STYLE_LABELS[data.input.style] + ' · 目标：' + data.input.goal;
+    $('insightBar').textContent = data.insight;
+    const warn = $('topicsWarnBar');
+    if (state.topicsWarn){ warn.textContent = state.topicsWarn; warn.classList.remove('hidden'); } else { warn.classList.add('hidden'); }
     const counts = { all:data.topics.length, search:0, save:0, comment:0 };
     data.topics.forEach(t => counts[t.type]++);
-    const filters = [
-      ['all','全部 ' + counts.all], ['search','搜索型 ' + counts.search], ['save','收藏型 ' + counts.save], ['comment','评论型 ' + counts.comment]
-    ];
+    const filters = [['all','全部 ' + counts.all], ['search','搜索型 ' + counts.search], ['save','收藏型 ' + counts.save], ['comment','评论型 ' + counts.comment]];
     $('filters').innerHTML = filters.map(f => '<button class="filter-btn' + (state.filteredType === f[0] ? ' on' : '') + '" data-filter="' + f[0] + '">' + f[1] + '</button>').join('');
     const list = state.topics.filter(t => state.filteredType === 'all' || t.type === state.filteredType);
     $('topicsGrid').innerHTML = list.map(t => (
-      '<article class="topic-card">' +
-        '<div class="topic-top"><span class="topic-type type-' + t.type + '">' + t.typeLabel + '</span><span class="topic-no">#' + String(t.index + 1).padStart(2,'0') + '</span></div>' +
-        '<h3 class="topic-title">' + escapeHtml(t.title) + '</h3>' +
-        '<p class="topic-why">' + escapeHtml(t.why) + '</p>' +
-        '<div class="topic-foot"><span class="topic-note">' + escapeHtml(t.noteSignal || '') + '</span><button class="topic-use" data-use-topic="' + t.id + '">用这个选题 →</button></div>' +
-      '</article>'
+      '<article class="topic-card"><div class="topic-top"><span class="topic-type type-' + t.type + '">' + t.typeLabel + '</span><span class="topic-no">#' + String(t.index + 1).padStart(2,'0') + '</span></div>' +
+      '<h3 class="topic-title">' + escapeHtml(t.title) + '</h3><p class="topic-why">' + escapeHtml(t.why) + '</p>' +
+      '<div class="topic-foot"><span class="topic-note">' + escapeHtml(t.noteSignal || '') + '</span><button class="topic-use" data-use-topic="' + t.id + '">用这个切入点 →</button></div></article>'
     )).join('');
     switchView('topics');
   }
-  function handleGenerate(){
-    const raw = readForm();
-    state.topicResult = Core.generateTopics(raw);
-    state.input = state.topicResult.input;
-    state.topics = state.topicResult.topics;
-    state.filteredType = 'all';
-    saveDraftInput(raw);
-    renderTopics();
-    if (state.topicResult.input.warnings.length) toast('已生成选题，补充账号信息会更贴你');
-  }
-  function saveDraftInput(raw){
-    try{ localStorage.setItem(STORAGE_KEY + '_form', JSON.stringify(raw)); }catch(e){}
-  }
-  function restoreForm(){
+
+  /* ---- API ---- */
+  async function callGenerate(task, payload){
+    const url = state.model.endpoint + '/api/generate';
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 30000);
     try{
-      const raw = localStorage.getItem(STORAGE_KEY + '_form');
-      if (raw) fillForm(JSON.parse(raw));
-    }catch(e){}
+      const res = await fetch(url, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(Object.assign({task:task}, payload)), signal:ctrl.signal });
+      let data = null;
+      try{ data = await res.json(); }catch(e){ throw new Error('服务返回的不是 JSON'); }
+      if (!res.ok || !data || !data.ok) throw new Error((data && (data.message || data.error)) || ('服务返回 HTTP ' + res.status));
+      return data.data;
+    } catch(e){
+      if (e.name === 'AbortError') throw new Error('请求超时（30 秒）');
+      if (e instanceof TypeError) throw new Error('无法连接本地服务，请确认 server.py 已启动且地址正确');
+      throw e;
+    } finally { clearTimeout(timer); }
+  }
+  function setBusy(busy, btn, text){
+    state.busy = busy;
+    if (btn){ btn.disabled = busy; if (busy){ btn.dataset.oldText = btn.textContent; btn.textContent = text || '生成中…'; } else if (btn.dataset.oldText){ btn.textContent = btn.dataset.oldText; delete btn.dataset.oldText; } }
+  }
+  function showError(message){
+    $('errorText').textContent = message + ' 已保留你填写的内容和当前草稿，可重试或切回演示模式。';
+    $('errorBanner').classList.remove('hidden');
+    window.scrollTo({ top:0, behavior:'smooth' });
+  }
+  function hideError(){ $('errorBanner').classList.add('hidden'); }
+
+  async function runTopics(raw){
+    hideError();
+    state.pendingAction = { type:'topics', raw:raw };
+    const btn = $('checkBtn');
+    setBusy(true, btn, '正在推荐切入点…');
+    try{
+      let data;
+      if (state.model.mode === 'api'){
+        const res = await callGenerate('topics', { input:raw });
+        if (!res || !Array.isArray(res.topics) || res.topics.length < 10) throw new Error('模型返回的选题数量不足 10 个');
+        const input = Core.normalizeInput(raw);
+        const topics = res.topics.slice(0, 10).map((t, i) => {
+          const type = ['search','save','comment'].indexOf(t.type) >= 0 ? t.type : (i < 4 ? 'search' : (i < 7 ? 'save' : 'comment'));
+          return { id:'t' + (i + 1), index:i, type:type, typeLabel:Core.TYPE_LABEL[type], seed:'', title:String(t.title || '').slice(0, 60), why:String(t.why || '模型结合你的素材推荐。'), noteSignal:i === 0 ? '模型首推' : '' };
+        });
+        const facts = Core.extractFacts(raw);
+        data = { input:input, facts:facts, topics:topics, insight: res.insight || ('结合你提供的经历与素材，推荐先看「' + topics[0].title + '」；真实素材越具体，展开越贴合你。') };
+      } else {
+        data = Core.generateTopicsV2(raw);
+      }
+      state.topicsResult = data; state.topics = data.topics; state.filteredType = 'all';
+      state.selectedTopic = null; state.pack = null; state.lastFeedback = null;
+      renderTopics(); saveDraftState();
+      $('errorBanner').classList.add('hidden');
+    } catch(e){
+      showError(e.message || String(e));
+    } finally { setBusy(false, btn); }
+  }
+  function selectTopic(id){
+    const topic = state.topics.find(t => t.id === id); if (!topic) return;
+    state.selectedTopic = topic; runPack(topic);
+  }
+  async function runPack(topic){
+    hideError();
+    state.pendingAction = { type:'pack', topic:topic };
+    try{
+      let pack;
+      if (state.model.mode === 'api'){
+        const res = await callGenerate('pack', { input:state.topicsResult.input, topic:topic, style:state.topicsResult.input.style, goal:state.topicsResult.input.goal });
+        if (!res || !Array.isArray(res.titles) || res.titles.length < 3 || !Array.isArray(res.covers) || res.covers.length < 3 || !Array.isArray(res.opening) || res.opening.length < 3 || !res.body) throw new Error('模型返回的创作包字段不完整');
+        pack = { topic:topic, variant:0, titles:res.titles.slice(0,3).map(String), covers:res.covers.slice(0,3).map(String), opening:res.opening.slice(0,3).map(String), body:String(res.body), tags:Array.isArray(res.tags) ? res.tags.map(String).slice(0,8) : [] };
+      } else {
+        pack = Core.generatePackV2(state.topicsResult.input, topic, 0);
+      }
+      state.pack = pack; state.titleIdx = 0; state.coverIdx = 0;
+      state.opening = pack.opening.join('\n'); state.body = pack.body; state.lastFeedback = null;
+      renderEditor(false); switchView('editor'); saveDraftState(); window.scrollTo({ top:0, behavior:'smooth' });
+    } catch(e){ showError(e.message || String(e)); }
   }
 
   /* ---- editor ---- */
-  function selectTopic(id){
-    const topic = state.topics.find(t => t.id === id);
-    if (!topic) return;
-    state.selectedTopic = topic;
-    state.pack = Core.generatePack(state.input, topic, 0);
-    state.titleIdx = 0; state.coverIdx = 0; state.draftBody = state.pack.draftBody;
-    state.lastFeedback = null;
-    renderEditor();
-    switchView('editor');
-    window.scrollTo({ top:0, behavior:'smooth' });
-  }
-  function renderEditor(){
-    const p = state.pack;
+  function renderEditor(fromDraft){
+    const p = state.pack; if (!p) return;
     $('editorTopic').textContent = p.topic.title;
-    $('editorSub').textContent = '选题类型：' + p.topic.typeLabel + ' · 人设标签：' + state.input.tag + ' · 这是第 ' + (p.variant + 1) + ' 版标题组合';
-    $('titleOptions').innerHTML = p.titles.map((t,i) => (
+    $('editorSub').textContent = '切入点类型：' + p.topic.typeLabel + ' · 岗位：' + state.topicsResult.input.job + ' · 表达偏好：' + Core.STYLE_LABELS[state.topicsResult.input.style] + ' · 第 ' + (p.variant + 1) + ' 版';
+    $('titleOptions').innerHTML = p.titles.map((t, i) => (
       '<button class="title-option' + (i === state.titleIdx ? ' on' : '') + '" data-title-idx="' + i + '"><span class="radio">✓</span><span class="t-text">' + escapeHtml(t) + '</span></button>'
     )).join('');
-    $('coverOptions').innerHTML = p.covers.map((c,i) => (
+    $('coverOptions').innerHTML = p.covers.map((c, i) => (
       '<button class="cover-option' + (i === state.coverIdx ? ' on' : '') + '" data-cover-idx="' + i + '">' + escapeHtml(c) + '</button>'
     )).join('');
-    $('draftArea').value = state.draftBody;
+    if (typeof state.opening !== 'string') state.opening = p.opening.join('\n');
+    if (typeof state.body !== 'string') state.body = p.body;
+    $('openingArea').value = state.opening;
+    $('bodyArea').value = state.body;
     $('tagCloud').innerHTML = p.tags.map(t => '<span class="tag">' + escapeHtml(t) + '</span>').join('');
     $('feedbackLast').textContent = state.lastFeedback ? ('本篇已记录：' + state.lastFeedback.label + (state.lastFeedback.reason ? '（' + state.lastFeedback.reason + '）' : '')) : '还没有记录本篇反馈。';
     $('feedbackReason').value = '';
-    updatePreview();
-    updateLocalStats();
+    $('saveStatus').textContent = '草稿自动保存';
+    updatePreview(); updateLocalStats();
   }
   function currentTitle(){ return state.pack ? state.pack.titles[state.titleIdx] : ''; }
+  function fullDraftText(){ return Core.composeFullText(currentTitle(), state.opening, state.body, state.pack ? state.pack.tags : []); }
   function updatePreview(){
     if (!state.pack) return;
     $('previewCoverText').textContent = state.pack.covers[state.coverIdx];
-    $('previewCoverTag').textContent = state.input.tag + ' · ' + state.pack.topic.typeLabel;
+    $('previewCoverTag').textContent = state.topicsResult.input.job + ' · ' + state.pack.topic.typeLabel;
     $('previewTitle').textContent = currentTitle();
-    $('previewBody').textContent = state.draftBody;
-    $('previewWordCount').textContent = (currentTitle() + state.draftBody).replace(/\s/g,'').length + ' 字';
-    const risk = Core.checkRisk(currentTitle() + '\n' + state.draftBody);
-    renderRiskBox($('riskLevel'), $('riskBox'), risk);
+    $('previewBody').textContent = state.opening + '\n\n' + state.body + '\n\n' + state.pack.tags.join(' ');
+    const text = currentTitle() + '\n' + state.opening + '\n' + state.body;
+    $('previewWordCount').textContent = text.replace(/\s/g,'').length + ' 字';
+    renderRiskBox($('riskLevel'), $('riskBox'), Core.checkRisk(text));
   }
   function renderRiskBox(levelEl, boxEl, risk){
     levelEl.textContent = '营销感：' + risk.level + (risk.items.length ? ' · 发现 ' + risk.items.length + ' 项' : ' · 未发现明显风险词');
     levelEl.className = 'risk-level ' + (risk.level === '高' ? 'risk-high' : (risk.level === '中' ? 'risk-mid' : 'risk-low'));
-    if (!risk.items.length){
-      boxEl.innerHTML = '<div class="risk-clean">未见明显绝对化、导流或功效类风险词，可以进入人工通读。</div>';
-      return;
-    }
-    boxEl.innerHTML = '<ul class="risk-list">' + risk.items.map(it => (
-      '<li class="risk-item"><b>' + escapeHtml(it.category) + ' · ' + escapeHtml(it.word) + '</b><br>' + escapeHtml(it.suggestion) + '</li>'
-    )).join('') + '</ul>';
+    if (!risk.items.length){ boxEl.innerHTML = '<div class="risk-clean">未见明显绝对化、导流或功效类风险词，可以进入人工通读。</div>'; return; }
+    boxEl.innerHTML = '<ul class="risk-list">' + risk.items.map(it => '<li class="risk-item"><b>' + escapeHtml(it.category) + ' · ' + escapeHtml(it.word) + '</b><br>' + escapeHtml(it.suggestion) + '</li>').join('') + '</ul>';
   }
-  function selectTitle(idx){
-    if (!state.pack || !state.pack.titles[idx]) return;
-    state.titleIdx = idx; renderEditor();
-  }
-  function selectCover(idx){
-    if (!state.pack || !state.pack.covers[idx]) return;
-    state.coverIdx = idx; renderEditor();
-  }
-  function reroll(){
-    if (!state.selectedTopic) return;
-    const v = state.pack ? state.pack.variant + 1 : 0;
-    state.pack = Core.generatePack(state.input, state.selectedTopic, v);
-    state.titleIdx = 0; state.coverIdx = 0; state.draftBody = state.pack.draftBody;
-    state.lastFeedback = null;
-    renderEditor();
-    toast('已换一批标题和要点顺序，正文已重置');
+  function selectTitle(idx){ if (!state.pack || !state.pack.titles[idx]) return; state.titleIdx = idx; renderEditor(false); saveDraftState('草稿自动保存'); }
+  function selectCover(idx){ if (!state.pack || !state.pack.covers[idx]) return; state.coverIdx = idx; renderEditor(false); saveDraftState('草稿自动保存'); }
+  async function rewriteSection(section){
+    if (!state.pack) return;
+    hideError();
+    const topic = state.selectedTopic;
+    state.pendingAction = { type:'rewrite', section:section, topic:topic };
+    const btn = $(section === 'titles' ? 'rewriteTitlesBtn' : (section === 'opening' ? 'rewriteOpeningBtn' : 'rewriteBodyBtn'));
+    setBusy(true, btn, section === 'titles' ? '重写中…' : (section === 'opening' ? '重写开头…' : '重写正文…'));
+    try{
+      if (state.model.mode === 'api'){
+        const res = await callGenerate('rewrite', { input:state.topicsResult.input, topic:topic, section:section, current:{ titles:state.pack.titles, opening:state.opening, body:state.body, variant:state.pack.variant } });
+        if (section === 'titles'){
+          if (!res || !Array.isArray(res.titles) || res.titles.length < 3) throw new Error('模型返回的标题不足 3 个');
+          state.pack.titles = res.titles.slice(0,3).map(String); state.titleIdx = 0;
+        } else if (section === 'opening'){
+          const lines = Array.isArray(res && res.opening) ? res.opening.slice(0,3).map(String) : [];
+          if (lines.length < 3) throw new Error('模型返回的开头不足 3 行');
+          state.opening = lines.join('\n');
+        } else {
+          if (!res || !res.body) throw new Error('模型返回的正文为空');
+          state.body = String(res.body);
+        }
+        state.pack.variant = (state.pack.variant || 0) + 1;
+      } else {
+        const next = Core.rewriteLocalV2(state.pack, state.topicsResult.input, topic, section);
+        state.pack.variant = (state.pack.variant || 0) + 1;
+        if (section === 'titles'){ state.pack.titles = next; state.titleIdx = 0; }
+        else if (section === 'opening') state.opening = next.join('\n');
+        else state.body = next;
+      }
+      renderEditor(false);
+      $('saveStatus').textContent = '已重写并自动保存';
+      saveDraftState();
+      toast(section === 'titles' ? '已重写标题，正文保持不变' : (section === 'opening' ? '已重写开头，正文保持不变' : '已重写正文，开头保持不变'));
+    } catch(e){ showError(e.message || String(e)); }
+    finally { setBusy(false, btn); }
   }
   function copyDraft(){
     if (!state.pack) return;
-    const full = Core.composeFullText(currentTitle(), state.draftBody);
-    const done = () => toast('已复制标题 + 正文，可直接粘贴到备忘录修改');
-    if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(full).then(done).catch(() => fallbackCopy(full, done));
-    } else fallbackCopy(full, done);
+    const full = fullDraftText();
+    const done = () => toast('已复制标题 + 开头 + 正文 + 标签');
+    if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(full).then(done).catch(() => fallbackCopy(full, done)); }
+    else fallbackCopy(full, done);
   }
   function fallbackCopy(text, done){
-    try{
-      const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done();
-    }catch(e){ toast('复制失败，请手动选中正文复制'); }
+    try{ const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done(); }catch(e){ toast('复制失败，请手动选中正文复制'); }
   }
   function feedbackLabel(code){ return code === 'adopted' ? '采用这篇' : (code === 'rejected' ? '暂不采用' : '修改后再看'); }
   function recordFeedback(code){
     if (!state.pack) return;
     const rec = {
-      id: Date.now() + '-' + Math.floor(Math.random()*1000),
-      time: new Date().toLocaleString('zh-CN', {hour12:false}),
-      decision: code, label: feedbackLabel(code), reason: $('feedbackReason').value || '',
-      track: state.input.config.name, topic: state.selectedTopic.title, topicType: state.selectedTopic.typeLabel,
-      title: currentTitle(), wordCount: state.draftBody.replace(/\s/g,'').length
+      id:Date.now() + '-' + Math.floor(Math.random() * 1000), time:new Date().toLocaleString('zh-CN', {hour12:false}),
+      decision:code, label:feedbackLabel(code), reason:$('feedbackReason').value || '',
+      job:state.topicsResult.input.job, company:state.topicsResult.input.company || '',
+      topic:state.selectedTopic.title, topicType:state.selectedTopic.typeLabel, title:currentTitle(),
+      wordCount:(state.opening + state.body).replace(/\s/g,'').length
     };
     state.feedback.push(rec); state.feedback = state.feedback.slice(-60); saveFeedback();
     state.lastFeedback = rec;
     $('feedbackLast').textContent = '本篇已记录：' + rec.label + (rec.reason ? '（' + rec.reason + '）' : '');
-    updateLocalStats();
+    updateLocalStats(); setProgress(5); saveDraftState();
     toast('已记录：' + rec.label + '（仅保存在本机）');
   }
   function updateLocalStats(){
     const count = code => state.feedback.filter(f => f.decision === code).length;
-    $('statAdopt').textContent = count('adopted');
-    $('statReject').textContent = count('rejected');
-    $('statRevise').textContent = count('revised');
-    if (state.view === 'editor') setProgress(state.lastFeedback ? 4 : 3);
+    $('statAdopt').textContent = count('adopted'); $('statReject').textContent = count('rejected'); $('statRevise').textContent = count('revised');
   }
 
   /* ---- modals ---- */
   function openModal(id){
     $(id).classList.remove('hidden');
     if (id === 'riskModal'){
-      if (state.pack && !$('riskInput').value.trim()) $('riskInput').value = Core.composeFullText(currentTitle(), state.draftBody);
+      if (state.pack && !$('riskInput').value.trim()) $('riskInput').value = fullDraftText();
       $('riskModalResult').innerHTML = '';
     }
     if (id === 'historyModal') renderHistory();
+    if (id === 'modelModal') renderModelModal();
   }
   function closeModal(id){ $(id).classList.add('hidden'); }
   function runModalRisk(){
@@ -998,80 +1239,108 @@ const Core = (function(){
     if (!risk.items.length){
       $('riskModalResult').innerHTML = '<div class="risk-clean">未发现明显绝对化、导流或功效类风险词。营销感评分：' + risk.score + ' / 100（' + risk.level + '）。仍建议发布前人工通读一遍。</div>';
     } else {
-      $('riskModalResult').innerHTML = '<div class="risk-summary"><span class="block-title">检查结果</span><span class="risk-level ' + (risk.level === '高' ? 'risk-high' : (risk.level === '中' ? 'risk-mid' : 'risk-low')) + '">营销感：' + risk.level + '（' + risk.score + '）</span></div>' +
-        '<div>' + risk.items.map(it => '<span class="flag-pill">' + escapeHtml(it.word) + ' · ' + escapeHtml(it.category) + '</span>').join('') + '</div>' +
+      $('riskModalResult').innerHTML = '<div class="risk-summary"><span class="block-title">检查结果</span><span class="risk-level ' + (risk.level === '高' ? 'risk-high' : (risk.level === '中' ? 'risk-mid' : 'risk-low')) + '">营销感：' + risk.level + '（' + risk.score + '）</span></div><div>' +
+        risk.items.map(it => '<span class="flag-pill">' + escapeHtml(it.word) + ' · ' + escapeHtml(it.category) + '</span>').join('') + '</div>' +
         '<ul class="risk-list" style="margin-top:9px">' + risk.items.map(it => '<li class="risk-item"><b>' + escapeHtml(it.category) + '</b>：' + escapeHtml(it.suggestion) + '</li>').join('') + '</ul>';
     }
   }
   function renderHistory(){
     const list = state.feedback.slice().reverse();
-    if (!list.length){
-      $('historyBox').innerHTML = '<div class="empty-history">还没有本地记录。生成初稿后点击“采用这篇 / 暂不采用 / 修改后再看”，这里就会出现记录。</div>';
-      return;
-    }
-    $('historyBox').innerHTML = '<table class="history-table"><thead><tr><th>时间</th><th>反馈</th><th>选题 / 标题</th><th>原因</th></tr></thead><tbody>' +
-      list.map(f => '<tr><td>' + escapeHtml(f.time) + '</td><td><b>' + escapeHtml(f.label) + '</b></td><td>' + escapeHtml(f.track || '') + ' · ' + escapeHtml(f.topicType || '') + '<br>' + escapeHtml(f.topic) + '<br><span style="color:#9b8c82">' + escapeHtml(f.title) + '</span></td><td>' + escapeHtml(f.reason || '—') + '</td></tr>').join('') +
-      '</tbody></table>';
+    if (!list.length){ $('historyBox').innerHTML = '<div class="empty-history">还没有本地记录。生成初稿后点击“采用这篇 / 暂不采用 / 修改后再看”，这里就会出现记录。</div>'; return; }
+    $('historyBox').innerHTML = '<table class="history-table"><thead><tr><th>时间</th><th>反馈</th><th>岗位 / 选题 / 标题</th><th>原因</th></tr></thead><tbody>' +
+      list.map(f => '<tr><td>' + escapeHtml(f.time) + '</td><td><b>' + escapeHtml(f.label) + '</b></td><td>' + escapeHtml(f.job) + ' · ' + escapeHtml(f.topicType || '') + '<br>' + escapeHtml(f.topic) + '<br><span style="color:#9b8c82">' + escapeHtml(f.title) + '</span></td><td>' + escapeHtml(f.reason || '—') + '</td></tr>').join('') + '</tbody></table>';
+  }
+  function renderModelModal(){
+    document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === state.model.mode));
+    $('apiEndpoint').value = state.model.endpoint;
+    $('modelStatus').textContent = '';
+  }
+  async function testModel(){
+    const endpoint = $('apiEndpoint').value.trim().replace(/\/+$/,'') || state.model.endpoint;
+    $('modelStatus').textContent = '正在连接…';
+    try{
+      const res = await fetch(endpoint + '/api/health');
+      const data = await res.json();
+      if (data && data.ok) $('modelStatus').textContent = data.hasKey ? '服务在线，已配置 API Key，模型：' + data.model : '服务在线，但未配置 DEEPSEEK_API_KEY，调用生成会失败';
+      else $('modelStatus').textContent = '服务返回异常';
+    }catch(e){ $('modelStatus').textContent = '连接失败：请确认本地服务已启动，地址正确'; }
   }
 
   /* ---- events ---- */
   document.querySelectorAll('.chip-btn[data-preset]').forEach(btn => btn.addEventListener('click', () => {
     const preset = PRESETS[btn.dataset.preset]; if (!preset) return;
-    fillForm(preset); state.topicResult = Core.generateTopics(preset); state.input = state.topicResult.input; state.topics = state.topicResult.topics; state.filteredType = 'all';
-    saveDraftInput(preset); renderTopics(); toast('已填入「' + state.input.config.name + '」示例并生成选题');
+    fillForm(preset); showFormError('');
+    state.pendingRaw = preset; state.selectedTopic = null; state.pack = null; state.topicsResult = null;
+    $('restoreBanner').classList.add('hidden'); hideError();
+    saveDraftState(); toast('已填入示例，点“检查素材”开始推荐');
   }));
-  document.querySelectorAll('#fansSeg button').forEach(btn => btn.addEventListener('click', () => {
-    document.querySelectorAll('#fansSeg button').forEach(b => b.classList.remove('on'));
-    btn.classList.add('on');
+  document.querySelectorAll('#styleSeg button').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('#styleSeg button').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on'); saveDraftState();
   }));
-  $('generateBtn').addEventListener('click', handleGenerate);
+  ['account','job','company','experience','material','audience','goal'].forEach(id => {
+    $(id).addEventListener('input', () => { showFormError(''); saveDraftState(); });
+    $(id).addEventListener('change', () => saveDraftState());
+  });
+  $('checkBtn').addEventListener('click', handleCheck);
   $('backToFormBtn').addEventListener('click', () => switchView('empty'));
-  $('filters').addEventListener('click', e => {
-    const btn = e.target.closest('[data-filter]'); if (!btn) return;
-    state.filteredType = btn.dataset.filter; renderTopics();
-  });
-  $('topicsGrid').addEventListener('click', e => {
-    const btn = e.target.closest('[data-use-topic]'); if (!btn) return;
-    selectTopic(btn.dataset.useTopic);
-  });
-  $('titleOptions').addEventListener('click', e => {
-    const btn = e.target.closest('[data-title-idx]'); if (!btn) return;
-    selectTitle(Number(btn.dataset.titleIdx));
-  });
-  $('coverOptions').addEventListener('click', e => {
-    const btn = e.target.closest('[data-cover-idx]'); if (!btn) return;
-    selectCover(Number(btn.dataset.coverIdx));
-  });
-  $('draftArea').addEventListener('input', e => {
-    state.draftBody = e.target.value;
-    $('saveStatus').textContent = '已手动修改';
-    updatePreview();
-  });
+  $('fillFollowupBtn').addEventListener('click', handleFillFollowup);
+  $('skipFollowupBtn').addEventListener('click', handleSkipFollowup);
+  $('filters').addEventListener('click', e => { const btn = e.target.closest('[data-filter]'); if (!btn) return; state.filteredType = btn.dataset.filter; renderTopics(); saveDraftState(); });
+  $('topicsGrid').addEventListener('click', e => { const btn = e.target.closest('[data-use-topic]'); if (btn) selectTopic(btn.dataset.useTopic); });
+  $('titleOptions').addEventListener('click', e => { const btn = e.target.closest('[data-title-idx]'); if (btn) selectTitle(Number(btn.dataset.titleIdx)); });
+  $('coverOptions').addEventListener('click', e => { const btn = e.target.closest('[data-cover-idx]'); if (btn) selectCover(Number(btn.dataset.coverIdx)); });
+  $('openingArea').addEventListener('input', e => { state.opening = e.target.value; $('saveStatus').textContent = '已手动修改 · 自动保存'; updatePreview(); saveDraftState(); });
+  $('bodyArea').addEventListener('input', e => { state.body = e.target.value; $('saveStatus').textContent = '已手动修改 · 自动保存'; updatePreview(); saveDraftState(); });
   $('changeTopicBtn').addEventListener('click', () => switchView('topics'));
-  $('rerollBtn').addEventListener('click', reroll);
+  $('rewriteTitlesBtn').addEventListener('click', () => rewriteSection('titles'));
+  $('rewriteOpeningBtn').addEventListener('click', () => rewriteSection('opening'));
+  $('rewriteBodyBtn').addEventListener('click', () => rewriteSection('body'));
   $('copyBtn').addEventListener('click', copyDraft);
   $('openRiskFromEditor').addEventListener('click', () => openModal('riskModal'));
   document.querySelectorAll('[data-feedback]').forEach(btn => btn.addEventListener('click', () => recordFeedback(btn.dataset.feedback)));
   $('openRiskBtn').addEventListener('click', () => openModal('riskModal'));
   $('openHistoryBtn').addEventListener('click', () => openModal('historyModal'));
+  $('modelPill').addEventListener('click', () => openModal('modelModal'));
   $('runRiskCheckBtn').addEventListener('click', runModalRisk);
   $('fillRiskDemoBtn').addEventListener('click', () => { $('riskInput').value = '全网最好用！100%有效，私信我领优惠券，最近最后 3 天限时免费领。'; $('riskModalResult').innerHTML = ''; });
-  $('useCurrentDraftBtn').addEventListener('click', () => {
-    if (!state.pack){ toast('先生成一篇初稿'); return; }
-    $('riskInput').value = Core.composeFullText(currentTitle(), state.draftBody);
-    $('riskModalResult').innerHTML = '';
-  });
+  $('useCurrentDraftBtn').addEventListener('click', () => { if (!state.pack){ toast('先生成一篇初稿'); return; } $('riskInput').value = fullDraftText(); $('riskModalResult').innerHTML = ''; });
   document.querySelectorAll('[data-close]').forEach(btn => btn.addEventListener('click', () => closeModal(btn.dataset.close)));
   document.querySelectorAll('.modal-mask').forEach(mask => mask.addEventListener('click', e => { if (e.target === mask) closeModal(mask.id); }));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape'){ document.querySelectorAll('.modal-mask').forEach(m => m.classList.add('hidden')); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal-mask').forEach(m => m.classList.add('hidden')); });
   $('clearHistoryBtn').addEventListener('click', () => {
     state.feedback = []; state.lastFeedback = null; saveFeedback(); updateLocalStats(); renderHistory();
     if (state.pack) $('feedbackLast').textContent = '还没有记录本篇反馈。';
     toast('本地记录已清空');
   });
+  $('resetDraftBtn').addEventListener('click', () => { resetAllState(true); toast('已清空当前草稿，从头开始'); });
+  $('restoreNewBtn').addEventListener('click', () => { resetAllState(true); toast('已丢弃上次草稿'); });
+  document.querySelectorAll('[data-mode]').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-mode]').forEach(b => b.classList.remove('on')); btn.classList.add('on');
+  }));
+  $('saveModelBtn').addEventListener('click', () => {
+    const modeBtn = document.querySelector('[data-mode].on');
+    state.model.mode = modeBtn ? modeBtn.dataset.mode : 'demo';
+    state.model.endpoint = ($('apiEndpoint').value.trim().replace(/\/+$/,'') || 'http://127.0.0.1:8787');
+    saveModel(); closeModal('modelModal'); hideError();
+    toast(state.model.mode === 'api' ? '已切换到模型模式，生成时会调用本地服务' : '已切换到演示模式（本地模板）');
+  });
+  $('testModelBtn').addEventListener('click', testModel);
+  $('retryBtn').addEventListener('click', () => { if (!state.pendingAction) return; hideError(); retryPending(); });
+  $('fallbackDemoBtn').addEventListener('click', () => {
+    state.model.mode = 'demo'; saveModel(); closeModal('modelModal');
+    toast('已切回演示模式，继续当前操作');
+    if (state.pendingAction){ hideError(); retryPending(); }
+  });
+  async function retryPending(){
+    const act = state.pendingAction; if (!act) return;
+    if (act.type === 'topics') await runTopics(act.raw);
+    else if (act.type === 'pack') await runPack(act.topic);
+    else if (act.type === 'rewrite') await rewriteSection(act.section);
+  }
 
-  restoreForm();
-  const saved = loadFeedback(); state.feedback = saved; updateLocalStats(); setProgress(1);
+  updateModelPill();
+  restoreDraft();
 })();
 </script>
 </body>

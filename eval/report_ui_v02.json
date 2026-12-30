@@ -1,0 +1,261 @@
+{
+  "total": 49,
+  "passed": 49,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "初始显示空状态",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "初始进度在第1步",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "未填岗位时提示错误",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "未填经历时提示错误",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "示例填入岗位",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "完整素材直接进入选题页",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "生成10个选题",
+      "ok": true,
+      "detail": "10"
+    },
+    {
+      "name": "选题类型为4搜索/3收藏/3评论",
+      "ok": true,
+      "detail": "['topic-type type-search', 'topic-type type-search', 'topic-type type-search', 'topic-type type-search', 'topic-type type-save', 'topic-type type-save', 'topic-type type-save', 'topic-type type-comment', 'topic-type type-comment', 'topic-type type-comment']"
+    },
+    {
+      "name": "推荐理由来自真实素材",
+      "ok": true,
+      "detail": "承接“怎么准备 / 怎么回答”的主动搜索，适合写真实经验。 你提到「活动复盘、数据分析」，可直接用你的真实素材支撑；目标读者：第一次参加运营面试的学生。"
+    },
+    {
+      "name": "洞察条包含素材关键词",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "筛选搜索型得到4条",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "筛选评论型得到3条",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "选切入点后进入编辑器",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "3个标题选项",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "3个封面选项",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "开头为3行",
+      "ok": true,
+      "detail": "刚结束京东产品运营一面，趁记忆还在，把过程和真实感受记下来。\n一开始我也怕自己经历不够亮眼，后来发现把真实做过的事情讲清楚，比堆术语更有用。\n这篇写给第一次参加运营面试的学生，问题、回答思路和我踩过的坑都放在下面了。"
+    },
+    {
+      "name": "正文非空",
+      "ok": true,
+      "detail": "666"
+    },
+    {
+      "name": "正文包含真实素材",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "预览标题与标题1一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "切换标题后手改正文保留",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重写开头生成新开头",
+      "ok": true,
+      "detail": "先给结论：产品运营一面里最值得复盘的是「活动复盘」，趁记忆还在，把过程和真实感受记下来。\n我没有把每个问题都答得完美，但"
+    },
+    {
+      "name": "重写开头后正文手改保留",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重写标题后开头与正文保留",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "切换封面后预览同步",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "刷新后恢复草稿到编辑器",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "刷新后保留手改正文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "恢复提示可见",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "采用反馈计数+1",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "反馈状态显示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "历史记录出现1条",
+      "ok": true,
+      "detail": "时间\t反馈\t岗位 / 选题 / 标题\t原因\n2026/12/30 14:43:05\t采用这篇\t产品运营 · 搜索型\n京东产品运营一面复盘：被问到「活动复盘」，我"
+    },
+    {
+      "name": "自检弹窗打开",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "风险词示例被检出",
+      "ok": true,
+      "detail": "检查结果\n营销感：高（100）\n最好 · 绝对化用语100% · 绝对化用语私信我 · 导流 / 营销优惠券 · 导流 / 营销限时 · 导流 / 营销免费领 · 导流 / 营销\n绝对化用语：改成个人"
+    },
+    {
+      "name": "清空草稿回到空状态",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "素材缺失进入追问视图",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "追问清单标出3项缺失",
+      "ok": true,
+      "detail": "3"
+    },
+    {
+      "name": "补全素材后进入选题页",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "追问内容并入素材",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "跳过追问仍可生成选题",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "跳过追问显示警告条",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "模型设置弹窗打开",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "切到模型模式标签更新",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "接口失败显示错误条",
+      "ok": true,
+      "detail": "无法连接本地服务，请确认 server.py 已启动且地址正确 已保留你填写的内容和当前草稿，可重试或切回演示模式。"
+    },
+    {
+      "name": "接口失败保留表单",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重试仍失败但保留表单",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "切回演示模式自动继续生成",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "移动端首页无横向溢出",
+      "ok": true,
+      "detail": "[390, 390]"
+    },
+    {
+      "name": "移动端选题页无横向溢出",
+      "ok": true,
+      "detail": "[390, 390]"
+    },
+    {
+      "name": "移动端编辑页无横向溢出",
+      "ok": true,
+      "detail": "[390, 390]"
+    },
+    {
+      "name": "无意外 console / page error",
+      "ok": true,
+      "detail": "{'unexpected': [], 'expectedNetwork': ['Failed to load resource: net::ERR_CONNECTION_REFUSED', 'Failed to load resource: net::ERR_CONNECTION_REFUSED']}"
+    }
+  ],
+  "consoleErrors": [
+    "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  ],
+  "unexpectedConsoleErrors": [],
+  "expectedNetworkErrors": [
+    "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  ]
+}
