@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>小红书素人发帖助手 · v0.1 低保真原型</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;700&display=swap" />
+<style>
+:root{
+  --bg:#fbf5ee; --paper:#fffdf9; --ink:#2d2724; --muted:#7a6f68; --line:#eadfd4;
+  --accent:#e95643; --accent-soft:#fde7e1; --accent-deep:#b83b2d;
+  --sage:#5f7d6a; --sage-soft:#e7f0e8; --gold:#c58a35; --gold-soft:#fbefda;
+  --shadow:0 12px 30px rgba(74,46,31,.08);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(circle at top left,#fff8f0 0,#fbf5ee 42%,#f7efe6 100%);
+  color:var(--ink); font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  font-size:14px; line-height:1.65; min-height:100vh;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+/* ===== Header ===== */
+.topbar{
+  position:sticky; top:0; z-index:20; display:flex; align-items:center; justify-content:space-between; gap:16px;
+  padding:14px 28px; background:rgba(251,245,238,.88); backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(234,223,212,.8);
+}
+.brand{display:flex; align-items:center; gap:12px; min-width:0}
+.brand-mark{
+  width:40px; height:40px; border-radius:13px; background:var(--accent); color:#fff;
+  display:grid; place-items:center; font-family:"Noto Serif SC",serif; font-weight:700; font-size:20px;
+  box-shadow:0 6px 14px rgba(233,86,67,.25); flex:0 0 auto;
+}
+.brand-title{font-weight:900; font-size:16px; letter-spacing:.2px; white-space:nowrap}
+.brand-sub{font-size:11px; color:var(--muted); white-space:nowrap}
+.top-actions{display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:flex-end}
+.badge{
+  display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px;
+  background:var(--sage-soft); color:#3f5e4c; font-size:11px; font-weight:700; white-space:nowrap;
+}
+.btn{
+  border:1px solid var(--line); background:var(--paper); color:var(--ink); border-radius:999px;
+  padding:8px 15px; font-weight:700; font-size:13px; transition:.18s ease; white-space:nowrap;
+}
+.btn:hover{transform:translateY(-1px); box-shadow:0 5px 12px rgba(74,46,31,.08)}
+.btn-primary{background:var(--accent); border-color:var(--accent); color:#fff}
+.btn-primary:hover{background:var(--accent-deep); box-shadow:0 8px 18px rgba(233,86,67,.23)}
+.btn-ghost{background:transparent}
+.btn-sm{padding:5px 11px; font-size:12px}
+.btn:disabled{opacity:.45; cursor:not-allowed; transform:none; box-shadow:none}
+
+/* ===== Layout ===== */
+.app{display:grid; grid-template-columns:390px minmax(0,1fr); gap:22px; max-width:1320px; margin:0 auto; padding:22px 28px 46px}
+.panel{background:var(--paper); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow)}
+.setup{padding:20px; align-self:start; position:sticky; top:84px; max-height:calc(100vh - 100px); overflow:auto}
+.step-kicker{display:flex; align-items:center; gap:8px; font-size:11px; font-weight:900; letter-spacing:1.4px; color:var(--accent); text-transform:uppercase}
+.step-kicker::before{content:""; width:18px; height:2px; background:var(--accent); border-radius:2px}
+h2{margin:5px 0 4px; font-family:"Noto Serif SC",serif; font-size:22px; line-height:1.35}
+.helper{color:var(--muted); font-size:12px; margin:0 0 14px}
+.sample-row{display:flex; gap:7px; flex-wrap:wrap; margin-bottom:16px}
+.chip-btn{border:1px solid var(--line); background:#fff; border-radius:999px; padding:5px 10px; font-size:12px; font-weight:600; color:#5a4d46}
+.chip-btn:hover{border-color:#d8b8ad; background:#fff8f3}
+.field{margin-bottom:12px}
+.field label{display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:700; margin-bottom:5px; color:#54463e}
+.field .optional{font-weight:400; color:#a29389}
+.input,.select,.textarea{
+  width:100%; border:1px solid #e5d8cd; background:#fff; border-radius:11px; padding:9px 11px; outline:none;
+  transition:border .18s, box-shadow .18s;
+}
+.input:focus,.select:focus,.textarea:focus{border-color:var(--accent); box-shadow:0 0 0 3px rgba(233,86,67,.11)}
+.textarea{resize:vertical; min-height:64px; line-height:1.6}
+.seg{display:flex; gap:6px; flex-wrap:wrap}
+.seg button{border:1px solid #e5d8cd; background:#fff; border-radius:9px; padding:6px 10px; font-size:12px; color:#5b4d45}
+.seg button.on{background:var(--accent-soft); border-color:#f0b2a7; color:var(--accent-deep); font-weight:700}
+.note-row{display:grid; grid-template-columns:minmax(0,1fr) 80px; gap:6px; margin-bottom:6px}
+.note-row .input{padding:7px 9px; font-size:12px}
+.note-row .select{padding:7px 5px; font-size:12px}
+.section-label{font-size:11px; font-weight:900; letter-spacing:.8px; color:#a08f84; margin:16px 0 7px; display:flex; align-items:center; gap:7px}
+.section-label::after{content:""; height:1px; background:var(--line); flex:1}
+.local-stats{display:flex; gap:6px; flex-wrap:wrap; margin-top:14px}
+.stat-pill{background:#f7f0e8; border-radius:9px; padding:6px 9px; font-size:11px; color:#6e5e54}
+.stat-pill b{color:var(--ink); font-size:13px; margin-left:3px}
+.fineprint{font-size:11px; color:#9b8c82; margin:12px 0 0; line-height:1.6}
+
+/* ===== Main workspace ===== */
+.workspace{min-width:0; display:flex; flex-direction:column; gap:16px}
+.progress{display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid var(--line); border-radius:14px; background:rgba(255,253,249,.75); overflow:auto}
+.progress .p-item{display:flex; align-items:center; gap:7px; color:#a09086; font-size:12px; font-weight:600; white-space:nowrap}
+.progress .p-num{width:22px; height:22px; border-radius:50%; display:grid; place-items:center; background:#f0e5db; font-size:11px; font-weight:900}
+.progress .p-item.active{color:var(--accent-deep)}
+.progress .p-item.active .p-num{background:var(--accent); color:#fff}
+.progress .p-item.done{color:var(--sage)}
+.progress .p-item.done .p-num{background:var(--sage-soft); color:#41604d}
+.progress .arrow{color:#c9b8ab; font-size:12px}
+
+.empty{min-height:480px; padding:42px 36px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; background:linear-gradient(145deg,#fffdf9 0%,#fff7ef 100%)}
+.empty-eyebrow{font-size:11px; font-weight:900; letter-spacing:1.6px; color:var(--accent); margin-bottom:8px}
+.empty h1{font-family:"Noto Serif SC",serif; font-size:32px; line-height:1.3; margin:0 0 10px; max-width:620px}
+.empty p{color:var(--muted); max-width:520px; margin:0 auto 24px}
+.empty-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; width:100%; max-width:760px; text-align:left}
+.empty-card{border:1px solid var(--line); background:#fff; border-radius:14px; padding:13px}
+.empty-card .n{font-family:"Noto Serif SC",serif; font-size:20px; color:var(--accent); font-weight:700}
+.empty-card b{display:block; font-size:13px; margin:4px 0 2px}
+.empty-card span{font-size:11px; color:var(--muted)}
+
+/* topics */
+.topics-wrap{padding:20px 22px}
+.result-head{display:flex; align-items:flex-start; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:14px}
+.result-head h2{margin:0; font-size:23px}
+.result-meta{color:var(--muted); font-size:12px; margin-top:3px}
+.insight-bar{background:var(--gold-soft); border:1px solid #f0d8ae; color:#7a5a26; border-radius:12px; padding:9px 12px; font-size:12px; margin:10px 0 14px}
+.filters{display:flex; gap:7px; flex-wrap:wrap; margin-bottom:14px}
+.filter-btn{border:1px solid var(--line); background:#fff; border-radius:999px; padding:6px 12px; font-size:12px; color:#65574f}
+.filter-btn.on{background:var(--ink); border-color:var(--ink); color:#fff; font-weight:700}
+.topics-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+.topic-card{border:1px solid var(--line); background:#fff; border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:8px; transition:.18s; position:relative}
+.topic-card:hover{border-color:#e7b8ab; transform:translateY(-2px); box-shadow:0 9px 20px rgba(74,46,31,.07)}
+.topic-top{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.topic-type{font-size:10px; font-weight:900; padding:3px 8px; border-radius:999px; letter-spacing:.2px}
+.type-search{background:#e9f1fb; color:#38618f}
+.type-save{background:#fbefda; color:#8a5e1f}
+.type-comment{background:#fbe8ee; color:#9a3d59}
+.topic-no{font-size:10px; color:#b3a399; font-weight:700}
+.topic-title{font-size:15px; font-weight:800; line-height:1.5; margin:0; flex:1}
+.topic-why{font-size:11px; color:var(--muted); margin:0}
+.topic-foot{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:2px}
+.topic-note{font-size:10px; color:var(--sage); font-weight:700}
+.topic-use{border:0; background:var(--accent-soft); color:var(--accent-deep); border-radius:9px; padding:6px 10px; font-size:12px; font-weight:800}
+.topic-use:hover{background:var(--accent); color:#fff}
+
+/* editor */
+.editor-wrap{padding:20px 22px}
+.editor-head{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:14px; flex-wrap:wrap}
+.editor-topic{font-size:15px; font-weight:900; line-height:1.45}
+.editor-sub{font-size:12px; color:var(--muted); margin-top:2px}
+.editor-grid{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:16px; align-items:start}
+.card-block{background:#fff; border:1px solid var(--line); border-radius:15px; padding:14px; margin-bottom:12px}
+.block-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:9px}
+.block-title{font-size:13px; font-weight:900; display:flex; align-items:center; gap:7px}
+.block-title .dot{width:6px; height:6px; border-radius:50%; background:var(--accent)}
+.block-tip{font-size:11px; color:var(--muted); font-weight:400}
+.option-list{display:flex; flex-direction:column; gap:7px}
+.title-option{display:flex; align-items:flex-start; gap:9px; border:1px solid var(--line); background:#fff; border-radius:11px; padding:9px 10px; text-align:left; width:100%; transition:.15s}
+.title-option:hover{border-color:#e1ab9f}
+.title-option.on{border-color:var(--accent); background:#fff6f3; box-shadow:0 0 0 2px rgba(233,86,67,.08)}
+.title-option .radio{width:17px; height:17px; border:1.5px solid #cfbeb2; border-radius:50%; flex:0 0 auto; margin-top:2px; display:grid; place-items:center; font-size:10px; color:transparent}
+.title-option.on .radio{background:var(--accent); border-color:var(--accent); color:#fff}
+.title-option .t-text{font-size:13px; font-weight:700; line-height:1.55}
+.cover-list{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px}
+.cover-option{border:1px solid var(--line); background:#fff; border-radius:11px; padding:8px 6px; text-align:center; min-height:66px; font-size:11px; font-weight:800; white-space:pre-line; display:flex; align-items:center; justify-content:center; line-height:1.45}
+.cover-option.on{border-color:var(--accent); background:var(--accent-soft); color:var(--accent-deep)}
+.draft-area{width:100%; min-height:260px; resize:vertical; border:1px solid #e5d8cd; border-radius:12px; padding:11px; line-height:1.8; font-size:13px; background:#fffdf9}
+.draft-area:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(233,86,67,.1)}
+.tag-cloud{display:flex; gap:6px; flex-wrap:wrap}
+.tag{display:inline-flex; padding:4px 9px; background:#f5ece4; color:#6d5749; border-radius:999px; font-size:11px; font-weight:600}
+.editor-actions{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+.save-status{font-size:11px; color:var(--sage); margin-left:auto; font-weight:700}
+
+/* preview card */
+.phone-card{background:#fff; border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:0 8px 24px rgba(74,46,31,.07)}
+.cover-mock{min-height:168px; padding:18px; background:linear-gradient(135deg,#f6b49f 0%,#ef7e67 56%,#d95d4b 100%); color:#fff; display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden}
+.cover-mock::after{content:""; position:absolute; width:160px; height:160px; border-radius:50%; background:rgba(255,255,255,.14); right:-46px; top:-46px}
+.cover-mock .cover-tag{font-size:10px; font-weight:900; letter-spacing:1px; background:rgba(255,255,255,.2); width:max-content; padding:3px 7px; border-radius:999px}
+.cover-mock .cover-text{font-family:"Noto Serif SC",serif; font-size:27px; font-weight:700; line-height:1.34; white-space:pre-line; position:relative; z-index:1; text-shadow:0 2px 8px rgba(100,25,15,.15)}
+.cover-mock .cover-foot{font-size:10px; opacity:.84}
+.note-body{padding:15px}
+.note-title{font-size:15px; font-weight:900; line-height:1.5; margin:0 0 8px}
+.note-copy{font-size:12px; line-height:1.85; color:#4b403a; white-space:pre-wrap; max-height:290px; overflow:auto; padding-right:4px}
+.note-meta{display:flex; justify-content:space-between; margin-top:10px; padding-top:9px; border-top:1px dashed var(--line); font-size:10px; color:#a29389}
+
+.risk-card{background:#fff; border:1px solid var(--line); border-radius:15px; padding:14px; margin-top:12px}
+.risk-summary{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px}
+.risk-level{font-size:11px; font-weight:900; padding:3px 8px; border-radius:999px}
+.risk-low{background:var(--sage-soft); color:#3f604b}
+.risk-mid{background:var(--gold-soft); color:#825b21}
+.risk-high{background:var(--accent-soft); color:var(--accent-deep)}
+.risk-list{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:6px}
+.risk-item{font-size:11px; background:#fff8f2; border-radius:8px; padding:7px 9px; border-left:3px solid var(--accent)}
+.risk-item b{color:var(--accent-deep)}
+.risk-clean{font-size:11px; color:var(--sage); background:#f2f8f2; border-radius:8px; padding:7px 9px}
+.risk-note{font-size:10px; color:#a29389; margin-top:7px}
+
+.feedback-card{background:#fff; border:1px solid var(--line); border-radius:15px; padding:14px; margin-top:12px}
+.feedback-row{display:flex; gap:7px; flex-wrap:wrap}
+.feedback-btn{border:1px solid var(--line); background:#fff; border-radius:10px; padding:7px 10px; font-size:12px; font-weight:700}
+.feedback-btn.adopt{border-color:#b7d2be; background:var(--sage-soft); color:#365744}
+.feedback-btn.reject:hover{background:#f7f2ed}
+.feedback-btn.revise:hover{background:var(--gold-soft)}
+.feedback-last{font-size:11px; color:var(--muted); margin-top:8px}
+
+/* modals */
+.modal-mask{position:fixed; inset:0; z-index:50; background:rgba(45,39,36,.36); display:flex; align-items:center; justify-content:center; padding:18px}
+.modal{width:min(620px,100%); max-height:88vh; overflow:auto; background:var(--paper); border-radius:20px; border:1px solid var(--line); box-shadow:0 24px 60px rgba(45,39,36,.24); padding:20px}
+.modal-head{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:12px}
+.modal-head h3{margin:0; font-family:"Noto Serif SC",serif; font-size:21px}
+.icon-btn{border:0; background:#f2e9e1; width:30px; height:30px; border-radius:50%; font-size:16px; line-height:1; color:#6e5f55}
+.modal textarea{min-height:130px}
+.modal-actions{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:10px}
+.check-result{margin-top:12px}
+.flag-pill{display:inline-block; margin:2px 4px 2px 0; padding:3px 8px; border-radius:999px; background:var(--accent-soft); color:var(--accent-deep); font-size:11px; font-weight:700}
+.history-table{width:100%; border-collapse:collapse; font-size:12px}
+.history-table th,.history-table td{padding:8px 6px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+.history-table th{color:#9b8c82; font-size:11px; font-weight:700}
+.empty-history{font-size:12px; color:var(--muted); padding:18px 0; text-align:center}
+
+.toast{position:fixed; left:50%; bottom:26px; transform:translate(-50%,12px); background:#2d2724; color:#fff; padding:9px 16px; border-radius:999px; font-size:12px; font-weight:600; box-shadow:0 10px 26px rgba(45,39,36,.25); opacity:0; pointer-events:none; transition:.2s ease; z-index:60; max-width:88vw; text-align:center}
+.toast.show{opacity:1; transform:translate(-50%,0)}
+
+@media (max-width:1080px){
+  .app{grid-template-columns:340px minmax(0,1fr); padding:18px}
+  .editor-grid{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .app{grid-template-columns:1fr; padding:14px}
+  .setup{position:static; max-height:none}
+  .topbar{padding:12px 16px; align-items:flex-start; flex-wrap:wrap}
+  .brand-sub{display:none}
+  .brand-title{font-size:14px; white-space:normal}
+  .top-actions{width:100%; justify-content:flex-start}
+  .empty{padding:30px 18px}
+  .empty h1{font-size:25px}
+  .empty-grid{grid-template-columns:1fr}
+  .topics-grid{grid-template-columns:1fr}
+  .topics-wrap,.editor-wrap{padding:16px}
+  .cover-list{grid-template-columns:1fr}
+  .cover-option{min-height:50px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">帖</div>
+    <div>
+      <div class="brand-title">发帖搭子 · 小红书素人发帖助手</div>
+      <div class="brand-sub">面向 0–1000 粉博主的选题到初稿工作流 · 非官方原型</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span class="badge">低保真原型 v0.1</span>
+    <button class="btn btn-sm" id="openRiskBtn">发布前自检</button>
+    <button class="btn btn-sm" id="openHistoryBtn">本地记录</button>
+  </div>
+</header>
+
+<div class="app">
+  <!-- ===== 左栏：账号信息 ===== -->
+  <aside class="panel setup" aria-label="账号信息">
+    <div class="step-kicker">STEP 01 · 账号信息</div>
+    <h2>先让助手认识你</h2>
+    <p class="helper">不抓取账号数据，只按你填写的信息生成选题；填得越具体，选题越像你本人会发的。</p>
+
+    <div class="sample-row" aria-label="示例账号">
+      <button class="chip-btn" data-preset="career">填入示例：求职面试</button>
+      <button class="chip-btn" data-preset="study">考研学习</button>
+      <button class="chip-btn" data-preset="goodstuff">宿舍好物</button>
+    </div>
+
+    <div class="field">
+      <label for="track">赛道 <span class="optional">必选</span></label>
+      <select class="select" id="track">
+        <option value="career">求职 / 面试</option>
+        <option value="study">学习 / 考研</option>
+        <option value="outfit">穿搭 / 日常</option>
+        <option value="goodstuff">好物 / 生活</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="persona">人设与当前阶段 <span class="optional">建议填写</span></label>
+      <textarea class="textarea" id="persona" maxlength="120" placeholder="例：大三在读，社恐，预算有限，第一次冲刺暑期实习"></textarea>
+    </div>
+
+    <div class="field">
+      <label>粉丝量</label>
+      <div class="seg" id="fansSeg" role="group" aria-label="粉丝量">
+        <button type="button" data-fans="0-100">0–100</button>
+        <button type="button" data-fans="100-500" class="on">100–500</button>
+        <button type="button" data-fans="500-1000">500–1000</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>最近 3 篇笔记 <span class="optional">标题 + 表现，可留空</span></label>
+      <div class="note-row">
+        <input class="input note-title" data-note="0" maxlength="40" placeholder="最近一篇笔记标题" />
+        <select class="select note-perf" data-perf="0" aria-label="第一篇表现">
+          <option value="一般">一般</option><option value="较好">较好</option><option value="较低">较低</option>
+        </select>
+      </div>
+      <div class="note-row">
+        <input class="input note-title" data-note="1" maxlength="40" placeholder="第二篇笔记标题" />
+        <select class="select note-perf" data-perf="1" aria-label="第二篇表现">
+          <option value="一般">一般</option><option value="较好">较好</option><option value="较低">较低</option>
+        </select>
+      </div>
+      <div class="note-row">
+        <input class="input note-title" data-note="2" maxlength="40" placeholder="第三篇笔记标题" />
+        <select class="select note-perf" data-perf="2" aria-label="第三篇表现">
+          <option value="一般">一般</option><option value="较好">较好</option><option value="较低">较低</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="topicHint">这次想写什么 <span class="optional">可选</span></label>
+      <input class="input" id="topicHint" maxlength="40" placeholder="例：第一次面试穿搭 / 宿舍桌面收纳" />
+    </div>
+
+    <button class="btn btn-primary" id="generateBtn" style="width:100%;padding:11px 16px;font-size:14px">生成 10 个选题 →</button>
+
+    <div class="section-label">本地反馈记录</div>
+    <div class="local-stats" id="localStats">
+      <span class="stat-pill">采用<b id="statAdopt">0</b></span>
+      <span class="stat-pill">暂不采用<b id="statReject">0</b></span>
+      <span class="stat-pill">修改后看<b id="statRevise">0</b></span>
+    </div>
+    <p class="fineprint">所有填写与点击记录只保存在当前浏览器本地，不会上传；本原型不调用真实小红书接口，也不调用大模型 API。</p>
+  </aside>
+
+  <!-- ===== 右栏：工作区 ===== -->
+  <main class="workspace">
+    <div class="progress" aria-label="创作流程">
+      <div class="p-item" id="prog1"><span class="p-num">1</span>填账号</div>
+      <span class="arrow">→</span>
+      <div class="p-item" id="prog2"><span class="p-num">2</span>选选题</div>
+      <span class="arrow">→</span>
+      <div class="p-item" id="prog3"><span class="p-num">3</span>改初稿</div>
+      <span class="arrow">→</span>
+      <div class="p-item" id="prog4"><span class="p-num">4</span>反馈记录</div>
+    </div>
+
+    <!-- 空状态 -->
+    <section class="panel empty" id="emptyView">
+      <div class="empty-eyebrow">选题 → 标题 → 封面 → 正文 → 自检</div>
+      <h1>先定选题，再写初稿，<br>让素人博主也能稳定发帖</h1>
+      <p>不做通用聊天机器人，也不一键洗稿。输入账号信息，得到 10 个带类型的选题，再把选中的选题展开成一篇可修改的笔记初稿。</p>
+      <div class="empty-grid">
+        <div class="empty-card"><div class="n">01</div><b>先给你 10 个选题</b><span>标注搜索型 / 收藏型 / 评论型，先解决“不知道发什么”。</span></div>
+        <div class="empty-card"><div class="n">02</div><b>展开一篇完整创作包</b><span>3 个标题、封面大字、开头 3 行、正文结构与标签。</span></div>
+        <div class="empty-card"><div class="n">03</div><b>发布前自检再记录</b><span>提示违禁词和营销感，支持采用 / 不采用 / 修改反馈。</span></div>
+      </div>
+    </section>
+
+    <!-- 选题结果 -->
+    <section class="panel topics-wrap hidden" id="topicsView" aria-live="polite">
+      <div class="result-head">
+        <div>
+          <div class="step-kicker">STEP 02 · 选题</div>
+          <h2 id="topicsHeading">10 个选题</h2>
+          <div class="result-meta" id="topicsMeta"></div>
+        </div>
+        <button class="btn btn-sm btn-ghost" id="backToFormBtn">修改账号信息</button>
+      </div>
+      <div class="insight-bar" id="insightBar"></div>
+      <div class="filters" id="filters" role="group" aria-label="按选题类型筛选"></div>
+      <div class="topics-grid" id="topicsGrid"></div>
+    </section>
+
+    <!-- 创作包 -->
+    <section class="panel editor-wrap hidden" id="editorView" aria-live="polite">
+      <div class="editor-head">
+        <div style="min-width:0">
+          <div class="step-kicker">STEP 03 · 创作包</div>
+          <div class="editor-topic" id="editorTopic"></div>
+          <div class="editor-sub" id="editorSub"></div>
+        </div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap">
+          <button class="btn btn-sm" id="changeTopicBtn">← 换选题</button>
+          <button class="btn btn-sm" id="rerollBtn">换一批标题</button>
+        </div>
+      </div>
+
+      <div class="editor-grid">
+        <!-- 左：可调选项 -->
+        <div>
+          <div class="card-block">
+            <div class="block-head">
+              <div class="block-title"><span class="dot"></span>选一个标题</div>
+              <span class="block-tip">点击选中，右侧预览同步</span>
+            </div>
+            <div class="option-list" id="titleOptions"></div>
+          </div>
+
+          <div class="card-block">
+            <div class="block-head">
+              <div class="block-title"><span class="dot"></span>封面大字</div>
+              <span class="block-tip">三选一，保持一行能读完</span>
+            </div>
+            <div class="cover-list" id="coverOptions"></div>
+          </div>
+
+          <div class="card-block">
+            <div class="block-head">
+              <div class="block-title"><span class="dot"></span>正文初稿</div>
+              <span class="block-tip">可直接改；改完自动更新预览和自检</span>
+            </div>
+            <textarea class="draft-area" id="draftArea" aria-label="正文初稿"></textarea>
+            <div class="editor-actions" style="margin-top:9px">
+              <button class="btn btn-sm btn-primary" id="copyBtn">复制全文</button>
+              <button class="btn btn-sm" id="openRiskFromEditor">发布前自检</button>
+              <span class="save-status" id="saveStatus">初稿已生成</span>
+            </div>
+          </div>
+
+          <div class="card-block" style="margin-bottom:0">
+            <div class="block-head">
+              <div class="block-title"><span class="dot"></span>建议标签</div>
+              <span class="block-tip">来自赛道与选题</span>
+            </div>
+            <div class="tag-cloud" id="tagCloud"></div>
+          </div>
+        </div>
+
+        <!-- 右：预览与反馈 -->
+        <div>
+          <div class="phone-card">
+            <div class="cover-mock">
+              <div class="cover-tag" id="previewCoverTag">封面预览</div>
+              <div class="cover-text" id="previewCoverText"></div>
+              <div class="cover-foot">笔记封面 · 大字示意</div>
+            </div>
+            <div class="note-body">
+              <h3 class="note-title" id="previewTitle"></h3>
+              <div class="note-copy" id="previewBody"></div>
+              <div class="note-meta"><span id="previewWordCount">0 字</span><span>仅本地预览，不代表平台实际效果</span></div>
+            </div>
+          </div>
+
+          <div class="risk-card">
+            <div class="risk-summary">
+              <div class="block-title"><span class="dot"></span>发布前自检</div>
+              <span class="risk-level risk-low" id="riskLevel">启发式检查</span>
+            </div>
+            <div id="riskBox"></div>
+            <div class="risk-note">仅做关键词与营销感启发式提醒，不替代平台官方审核与人工判断。</div>
+          </div>
+
+          <div class="feedback-card">
+            <div class="block-head" style="margin-bottom:7px">
+              <div class="block-title"><span class="dot"></span>这篇怎么样？</div>
+              <span class="block-tip">帮助记录你的真实选择</span>
+            </div>
+            <div class="feedback-row">
+              <select class="select" id="feedbackReason" aria-label="可选原因" style="flex:1;min-width:140px;padding:7px 9px;font-size:12px">
+                <option value="">补充原因（可选）</option>
+                <option value="标题不够吸引">标题不够吸引</option>
+                <option value="内容不像我">内容不像我</option>
+                <option value="信息不够具体">信息不够具体</option>
+                <option value="可以直接发">可以直接发</option>
+              </select>
+            </div>
+            <div class="feedback-row" style="margin-top:8px">
+              <button class="feedback-btn adopt" data-feedback="adopted">采用这篇</button>
+              <button class="feedback-btn reject" data-feedback="rejected">暂不采用</button>
+              <button class="feedback-btn revise" data-feedback="revised">修改后再看</button>
+            </div>
+            <div class="feedback-last" id="feedbackLast">还没有记录本篇反馈。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ===== 自检弹窗 ===== -->
+<div class="modal-mask hidden" id="riskModal" role="dialog" aria-modal="true" aria-labelledby="riskModalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h3 id="riskModalTitle">发布前自检</h3>
+        <div class="helper" style="margin:2px 0 0">检查绝对化用语、导流营销词与常见功效表述；启发式规则，不等于平台官方审核。</div>
+      </div>
+      <button class="icon-btn" data-close="riskModal" aria-label="关闭">×</button>
+    </div>
+    <textarea class="textarea" id="riskInput" placeholder="粘贴笔记标题或正文，检查是否有高风险用词"></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-sm btn-primary" id="runRiskCheckBtn">检查这段文案</button>
+      <button class="btn btn-sm" id="fillRiskDemoBtn">填入示例</button>
+      <button class="btn btn-sm" id="useCurrentDraftBtn">代入当前初稿</button>
+    </div>
+    <div class="check-result" id="riskModalResult"></div>
+  </div>
+</div>
+
+<!-- ===== 历史记录弹窗 ===== -->
+<div class="modal-mask hidden" id="historyModal" role="dialog" aria-modal="true" aria-labelledby="historyModalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h3 id="historyModalTitle">本地反馈记录</h3>
+        <div class="helper" style="margin:2px 0 0">记录你点过的“采用 / 暂不采用 / 修改后再看”，只保存在当前浏览器。</div>
+      </div>
+      <button class="icon-btn" data-close="historyModal" aria-label="关闭">×</button>
+    </div>
+    <div id="historyBox"></div>
+    <div class="modal-actions">
+      <button class="btn btn-sm" id="clearHistoryBtn">清空本地记录</button>
+      <button class="btn btn-sm" data-close="historyModal">关闭</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* CORE_START */
+const Core = (function(){
+  const TRACKS = {
+    career: {
+      name: '求职 / 面试', short: '求职', defaultTag: '应届生', defaultPersona: '正在准备面试的大学生',
+      tags: ['#求职干货', '#面试穿搭', '#应届生求职', '#职场新人', '#求职避坑', '#大学生求职'],
+      tips: [
+        '先定场景再选衣服：初面、复试、终面的正式程度不一样，别一套穿到底。',
+        '把全身镜放在自然光下试一次，手机拍下来的比例比镜子更接近真实效果。',
+        '全身只留一个视觉重点，其他单品走基础色，整个人会更利落。',
+        '提前一天把衣服挂起来，早上不用临时搭，也能避免坐下后褶皱翻车。'
+      ],
+      pitfalls: ['不要靠夸张配饰撑气场，容易显得不正式。', '别为了显瘦选小一码，坐下和抬手都会暴露不合身。'],
+      interaction: '你面试时踩过什么穿搭坑？评论区聊聊，我整理成下一篇避坑合集。',
+      topics: [
+        {type:'search', seed:'面试穿搭', title:'面试穿什么不显学生气？{tag}可直接照抄的搭配公式'},
+        {type:'search', seed:'面试战袍', title:'应届生第一套面试战袍：预算 300 元怎么配齐一身'},
+        {type:'search', seed:'面试鞋包', title:'面试鞋包怎么选？{tag}不出错的基础款清单'},
+        {type:'search', seed:'视频面试穿搭', title:'视频面试只拍上半身，穿什么才不像睡衣？'},
+        {type:'save', seed:'三场景面试穿搭', title:'把面试穿搭拆成 3 个场景：初面 / 复试 / 终面照着穿'},
+        {type:'save', seed:'一衣多穿', title:'一套基础款穿出 3 种面试风格，{tag}的行李精简法'},
+        {type:'save', seed:'面试避坑', title:'面试穿搭避坑清单：这 5 件衣服先别急着穿'},
+        {type:'comment', seed:'卫衣面试', title:'面试穿卫衣真的会被扣分吗？想听听大家的真实经历'},
+        {type:'comment', seed:'面试战袍值不值', title:'花大钱买面试战袍值不值？{tag}来投票'},
+        {type:'comment', seed:'线上面试翻车', title:'线上面试翻车瞬间：你穿错过什么？'}
+      ]
+    },
+    study: {
+      name: '学习 / 考研', short: '学习', defaultTag: '考研人', defaultPersona: '正在备考的学生',
+      tags: ['#学习干货', '#考研备考', '#学习方法', '#自律打卡', '#学生党', '#备考日常'],
+      tips: [
+        '先记录三天真实作息，再排计划，不要一上来就做满 13 小时。',
+        '把任务拆成输入和输出：看完一节课，必须配一次闭卷回忆。',
+        '每周留半天缓冲，用来补进度，而不是一落后就推翻整张表。',
+        '手机放远一点，比任何自律 APP 都直接。'
+      ],
+      pitfalls: ['不要只按学习时长判断效果，输出不出来就是没学会。', '别同时换三套资料，跟完一套再补才是减少焦虑的办法。'],
+      interaction: '你最近卡在哪一科？评论区说说，我按大家的问题整理下一篇。',
+      topics: [
+        {type:'search', seed:'考研背单词', title:'考研英语单词怎么背？{tag}亲测有效的 3 轮复盘法'},
+        {type:'search', seed:'期末复习计划', title:'期末复习时间表怎么排？不熬夜也能补完进度'},
+        {type:'search', seed:'四六级听力', title:'四六级听力怎么练？从听不懂到能抓关键词'},
+        {type:'search', seed:'考研择校', title:'考研择校怎么查信息？避开信息差的 5 个渠道'},
+        {type:'save', seed:'学习作息表', title:'把一天拆成 3 个学习时段：{tag}的可持续作息表'},
+        {type:'save', seed:'高效背书', title:'背书总忘？试试这套「输入—闭卷—复盘」模板'},
+        {type:'save', seed:'图书馆效率', title:'图书馆效率清单：开始学习前先做这 5 件事'},
+        {type:'comment', seed:'学习时长', title:'每天学 10 小时真的有必要吗？{tag}聊聊真实状态'},
+        {type:'comment', seed:'早起还是熬夜', title:'早起学习还是熬夜学习？你站哪一边'},
+        {type:'comment', seed:'备考社交', title:'备考期间要不要断社交？说说你的选择'}
+      ]
+    },
+    outfit: {
+      name: '穿搭 / 日常', short: '穿搭', defaultTag: '普通女生', defaultPersona: '想提升日常穿搭的女生',
+      tags: ['#穿搭分享', '#日常穿搭', '#小个子穿搭', '#一衣多穿', '#普通女生穿搭', '#穿搭思路'],
+      tips: [
+        '先定比例再选单品：上短下长、上宽下窄，至少让一个方向利落起来。',
+        '颜色控制在三种以内，用一个亮色小配件做记忆点就够了。',
+        '试穿时一定坐下来、走两步、抬一次手，静态好看不代表能出门。',
+        '先盘点衣柜里利用率高的基础款，再决定缺什么，别反过来。'
+      ],
+      pitfalls: ['不要只看模特图不看身高和版型数据，退货率会很高。', '别被“显瘦”两个字带跑，合身和舒适比紧绷更重要。'],
+      interaction: '你衣柜里利用率最高的一件是什么？评论区交出你的答案。',
+      topics: [
+        {type:'search', seed:'小个子通勤', title:'{tag}通勤穿搭怎么不显矮？3 个比例技巧直接抄'},
+        {type:'search', seed:'微胖衬衫', title:'微胖女生衬衫怎么选？避开这 3 个版型雷区'},
+        {type:'search', seed:'约会穿搭', title:'约会穿什么不刻意？{tag}的松弛感搭配公式'},
+        {type:'search', seed:'基础款T恤', title:'基础款 T 恤怎么穿出层次？一衣多穿思路'},
+        {type:'save', seed:'一衣多穿', title:'衣柜里 10 件基础款，搭出 7 天不重样通勤装'},
+        {type:'save', seed:'拍照显高', title:'拍照显高穿搭清单：站位、腰线、鞋子一次讲清'},
+        {type:'save', seed:'胶囊衣橱', title:'换季收纳 + 搭配清单：{tag}的胶囊衣橱模板'},
+        {type:'comment', seed:'小个子长裙', title:'小个子到底能不能穿长裙？想听听真实试穿体验'},
+        {type:'comment', seed:'衣服消费观', title:'衣服买贵还是买对？{tag}的消费观投票'},
+        {type:'comment', seed:'闲置单品', title:'你衣柜里利用率最低的单品是什么？'}
+      ]
+    },
+    goodstuff: {
+      name: '好物 / 生活', short: '好物', defaultTag: '学生党', defaultPersona: '预算有限的学生党',
+      tags: ['#好物分享', '#宿舍好物', '#平价好物', '#学生党好物', '#收纳整理', '#生活好物'],
+      tips: [
+        '先量尺寸再下单，尤其是桌面、床下和柜门，别只凭感觉买。',
+        '把“需要”和“想要”分开列清单，先补齐高频使用的，再考虑氛围感。',
+        '同类物品只留一个最顺手的，功能重复等于占地方。',
+        '买之前搜一次差评和尺寸实拍，比看十张精修图有用。'
+      ],
+      pitfalls: ['不要被“宿舍必备”带着走，先看自己是不是真的每天用。', '别只看单价，耗材和替换成本也要算进去。'],
+      interaction: '你买过最提升幸福感的一件小东西是什么？评论区互相种草。',
+      topics: [
+        {type:'search', seed:'宿舍收纳', title:'{tag}宿舍收纳怎么开始？500 元以内的桌面改造清单'},
+        {type:'search', seed:'平价台灯', title:'平价台灯怎么选？看这 4 个参数不踩坑'},
+        {type:'search', seed:'通勤包', title:'通勤包怎么选能装又不显重？{tag}实用清单'},
+        {type:'search', seed:'宿舍除湿', title:'宿舍除湿怎么选？回南天不踩坑的 3 个办法'},
+        {type:'save', seed:'宿舍收纳布局', title:'6 人寝也能放下的收纳布局：分区清单直接照抄'},
+        {type:'save', seed:'桌搭清单', title:'预算 500 元搞定桌搭：从插座到收纳一次配齐'},
+        {type:'save', seed:'开学好物', title:'开学好物清单：这 8 件先别急着买'},
+        {type:'comment', seed:'宿舍幸福感好物', title:'宿舍哪件好物买完最提升幸福感？来交换清单'},
+        {type:'comment', seed:'平价替代', title:'平价替代到底值不值得买？{tag}的真实使用感受'},
+        {type:'comment', seed:'后悔买的单品', title:'你买过最后悔的宿舍单品是什么？'}
+      ]
+    }
+  };
+
+  const TYPE_LABEL = { search: '搜索型', save: '收藏型', comment: '评论型' };
+  const TYPE_WHY = {
+    search: '承接“怎么做 / 买什么”的主动搜索，适合做干货和清单。',
+    save: '步骤感强、信息密度高，用户更愿意收藏备用。',
+    comment: '门槛低、有站队感，适合用提问或投票带动评论。'
+  };
+  const FANS_OPTIONS = ['0-100','100-500','500-1000'];
+  const RISK_RULES = [
+    { category:'绝对化用语', suggestion:'改成个人体验或对比描述，例如“我更喜欢”“目前用下来更顺手”。', words:['最好','最佳','最强','最低价','最便宜','最有效','最安全','最专业','第一品牌','全网第一','销量第一','绝对','100%','百分百','顶级','史上最','永久','保证','零风险','无副作用','根治','治愈'] },
+    { category:'导流 / 营销', suggestion:'删掉站外导流和硬广词，改成“需要的话我可以整理清单”。', words:['加微信','私信我','点链接','左下角','点击下单','立即下单','购买链接','优惠券','限时','免费领','找我买','带货','抽奖','关注我'] },
+    { category:'功效 / 敏感', suggestion:'避免承诺身体或效果改变，改成个人记录并注明因人而异。', words:['美白','祛斑','减肥','治痘','降血压','抗癌','药到病除'] }
+  ];
+
+  function clean(value, max){
+    return String(value == null ? '' : value).replace(/\s+/g,' ').trim().slice(0, max || 120);
+  }
+  function extractTag(persona, trackKey){
+    const p = clean(persona, 120);
+    const rules = {
+      career: [['大二|大三|大四|在校','在校生'],['应届','应届生'],['社恐','社恐人'],['预算','预算党'],['实习','实习党']],
+      study: [['二战','二战人'],['在职','在职备考'],['零基础|基础差','零基础'],['早起','早起困难户'],['跨考','跨考人']],
+      outfit: [['小个子','小个子'],['微胖','微胖女生'],['梨形','梨形身材'],['高个','高个子'],['通勤','通勤人']],
+      goodstuff: [['宿舍|寝室','宿舍党'],['租房','租房党'],['预算','预算党'],['开学的|大一','大一新生']]
+    };
+    const list = rules[trackKey] || [];
+    for (let i=0;i<list.length;i++){ if (new RegExp(list[i][0]).test(p)) return list[i][1]; }
+    return TRACKS[trackKey] ? TRACKS[trackKey].defaultTag : '学生党';
+  }
+  function normalizeInput(raw){
+    const src = raw || {};
+    const trackKey = TRACKS[src.track] ? src.track : 'career';
+    const cfg = TRACKS[trackKey];
+    const fans = FANS_OPTIONS.indexOf(src.fans) >= 0 ? src.fans : '100-500';
+    const notes = [];
+    const rawNotes = Array.isArray(src.notes) ? src.notes : [];
+    for (let i=0;i<3;i++){
+      const n = rawNotes[i] || {};
+      notes.push({ title: clean(n.title, 40), perf: ['一般','较好','较低'].indexOf(n.perf) >= 0 ? n.perf : '一般' });
+    }
+    const persona = clean(src.persona, 120).slice(0, 120);
+    const hint = clean(src.hint, 40);
+    const warnings = [];
+    if (!persona) warnings.push('未填写人设，先按赛道通用表达生成。');
+    if (!notes.some(n => n.title)) warnings.push('未填写近期笔记，暂不参考历史表现。');
+    return { track: trackKey, config: cfg, persona, tag: extractTag(persona, trackKey), fans, notes, hint, warnings };
+  }
+  function bestNote(input){
+    const hit = input.notes.find(n => n.title && n.perf === '较好');
+    return hit || null;
+  }
+  function generateTopics(raw){
+    const input = normalizeInput(raw);
+    const cfg = input.config;
+    let pool = cfg.topics.map(t => ({ type:t.type, seed:t.seed, title:t.title.replace(/\{tag\}/g, input.tag) }));
+    if (input.hint){
+      const h = input.hint.slice(0, 18);
+      pool[0] = { type:'search', seed:h, title: h + '怎么开始？' + input.tag + '可直接照抄的入门清单' };
+      pool[4] = { type:'save', seed:h, title:'关于' + h + '，我整理的 5 步清单（建议先收藏）' };
+    }
+    const best = bestNote(input);
+    const topics = pool.slice(0,10).map((t, i) => ({
+      id:'t' + (i+1), index:i, type:t.type, typeLabel:TYPE_LABEL[t.type], seed:t.seed, title:t.title,
+      why:TYPE_WHY[t.type], noteSignal: (i === 0 && best) ? '参考近期表现较好的笔记《' + best.title + '》' : ''
+    }));
+    const insight = best
+      ? '参考你近期表现较好的《' + best.title + '》：优先延续相近选题方向，评论型选题用于补充互动。'
+      : '暂无可参考的历史笔记：先按「' + cfg.name + '」的常青选题生成，发布后再用数据反推方向。';
+    return { input, topics, insight };
+  }
+  function generatePack(rawInput, topic, variant){
+    const input = normalizeInput(rawInput);
+    const cfg = input.config;
+    const v = Math.max(0, Number(variant) || 0);
+    const seed = topic.seed || '这篇笔记';
+    const tag = input.tag;
+    const n = cfg.tips.length;
+    const patterns = [
+      function(){ return topic.title; },
+      function(){ return '关于' + seed + '，' + tag + '想说几句大实话'; },
+      function(){ return '别再乱试了！' + seed + '的 ' + n + ' 个实用思路'; }
+    ];
+    const titles = [];
+    for (let i=0;i<3;i++) titles.push(patterns[(i + v) % patterns.length]());
+    for (let i=0;i<titles.length;i++) for (let j=i+1;j<titles.length;j++){
+      if (titles[i] === titles[j]) titles[j] = titles[j] + '（亲测版）';
+    }
+    const covers = [
+      tag + '必看\n' + seed,
+      '关于\n' + seed,
+      '先收藏\n再慢慢看'
+    ];
+    const opening = [
+      '先说结论：' + seed + '这件事，真的不用靠感觉硬猜。',
+      '我以前也在这里反复踩坑，后来把步骤拆开，才发现问题出在哪。',
+      '这篇把 ' + n + ' 个关键点一次讲清，建议先收藏，用的时候翻出来对照。'
+    ];
+    const tips = [];
+    for (let i=0;i<n;i++) tips.push(cfg.tips[(i + v) % n]);
+    const sections = [
+      { heading:'我的真实感受', lines:[ '关于' + seed + '，我踩过坑之后最大的感受是：方法比堆东西更重要。下面把我整理的步骤和避坑点一次说清。' ] },
+      { heading:'具体怎么做', lines: tips.map((t,i) => (i+1) + '. ' + t) },
+      { heading:'新手容易忽略的细节', lines: cfg.pitfalls.map(p => '· ' + p) },
+      { heading:'最后想说', lines:[ cfg.interaction ] }
+    ];
+    const tags = [];
+    cfg.tags.concat(['#' + seed.replace(/[^\u4e00-\u9fa5A-Za-z0-9]/g,'')]).forEach(t => { if (t && tags.indexOf(t) < 0) tags.push(t); });
+    const lines = [];
+    opening.forEach(l => lines.push(l));
+    sections.forEach(s => { lines.push(''); lines.push('【' + s.heading + '】'); s.lines.forEach(l => lines.push(l)); });
+    lines.push('');
+    lines.push(tags.join(' '));
+    const draftBody = lines.join('\n');
+    return { topic:topic, variant:v, titles:titles, covers:covers, opening:opening, sections:sections, tags:tags, draftBody:draftBody };
+  }
+  function checkRisk(text){
+    const src = String(text == null ? '' : text);
+    const items = [];
+    const seen = {};
+    RISK_RULES.forEach(rule => {
+      rule.words.forEach(word => {
+        if (src.indexOf(word) >= 0){
+          const key = rule.category + '|' + word;
+          if (!seen[key]){
+            seen[key] = true;
+            items.push({ word:word, category:rule.category, suggestion:rule.suggestion });
+          }
+        }
+      });
+    });
+    const exclam = (src.match(/[!！]/g) || []).length;
+    const hard = items.filter(x => x.category === '导流 / 营销').length;
+    const abs = items.filter(x => x.category === '绝对化用语').length;
+    const eff = items.filter(x => x.category === '功效 / 敏感').length;
+    let score = hard * 25 + abs * 18 + eff * 20 + Math.max(0, exclam - 4) * 4;
+    score = Math.min(100, score);
+    const level = score >= 55 ? '高' : (score >= 25 ? '中' : '低');
+    return { items:items, score:score, level:level, exclamation:exclam };
+  }
+  function composeFullText(title, body){
+    return String(title || '').trim() + '\n\n' + String(body || '').trim();
+  }
+  return { TRACKS:TRACKS, TYPE_LABEL:TYPE_LABEL, normalizeInput:normalizeInput, generateTopics:generateTopics, generatePack:generatePack, checkRisk:checkRisk, composeFullText:composeFullText, extractTag:extractTag };
+})();
+/* CORE_END */
+
+(function(){
+  const STORAGE_KEY = 'xhs_helper_v01';
+  const PRESETS = {
+    career: {
+      track:'career', persona:'大三在读，社恐，预算有限，第一次冲刺暑期实习', fans:'100-500',
+      notes:[ {title:'大二期末复习时间表', perf:'一般'}, {title:'学生会面试自我介绍模板', perf:'较好'}, {title:'宿舍台式机布线', perf:'较低'} ],
+      hint:'第一次面试穿搭'
+    },
+    study: {
+      track:'study', persona:'二战考研，英语基础一般，早上起不来', fans:'0-100',
+      notes:[ {title:'考研英语单词怎么背', perf:'较好'}, {title:'早起失败复盘', perf:'一般'}, {title:'我的书桌改造', perf:'较低'} ],
+      hint:'三月复习计划'
+    },
+    goodstuff: {
+      track:'goodstuff', persona:'大二女生，6 人寝，预算 500 以内', fans:'100-500',
+      notes:[ {title:'宿舍收纳第一轮', perf:'较好'}, {title:'平价台灯测评', perf:'一般'}, {title:'军训好物清单', perf:'较低'} ],
+      hint:'宿舍桌面收纳'
+    }
+  };
+  const state = {
+    input:null, topics:[], filteredType:'all', selectedTopic:null, pack:null,
+    titleIdx:0, coverIdx:0, draftBody:'', feedback:loadFeedback(), lastFeedback:null, view:'empty'
+  };
+  let toastTimer = null;
+  const $ = id => document.getElementById(id);
+
+  function loadFeedback(){
+    try{ const raw = localStorage.getItem(STORAGE_KEY); const arr = raw ? JSON.parse(raw) : []; return Array.isArray(arr) ? arr.slice(-60) : []; }
+    catch(e){ return []; }
+  }
+  function saveFeedback(){
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state.feedback.slice(-60))); }catch(e){}
+  }
+  function toast(msg){
+    const el = $('toast'); el.textContent = msg; el.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+  function escapeHtml(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+  function setProgress(step){
+    for (let i=1;i<=4;i++){
+      const el = $('prog' + i); el.classList.remove('active','done');
+      if (i < step) el.classList.add('done');
+      if (i === step) el.classList.add('active');
+    }
+  }
+  function switchView(view){
+    state.view = view;
+    $('emptyView').classList.toggle('hidden', view !== 'empty');
+    $('topicsView').classList.toggle('hidden', view !== 'topics');
+    $('editorView').classList.toggle('hidden', view !== 'editor');
+    if (view === 'empty') setProgress(1);
+    if (view === 'topics') setProgress(2);
+    if (view === 'editor') setProgress(3);
+  }
+
+  /* ---- form ---- */
+  function readForm(){
+    const notes = [];
+    for (let i=0;i<3;i++){
+      notes.push({ title:document.querySelector('.note-title[data-note="' + i + '"]').value, perf:document.querySelector('.note-perf[data-perf="' + i + '"]').value });
+    }
+    return { track:$('track').value, persona:$('persona').value, fans:document.querySelector('#fansSeg button.on').dataset.fans, notes:notes, hint:$('topicHint').value };
+  }
+  function fillForm(data){
+    $('track').value = data.track || 'career';
+    $('persona').value = data.persona || '';
+    $('topicHint').value = data.hint || '';
+    document.querySelectorAll('#fansSeg button').forEach(b => b.classList.toggle('on', b.dataset.fans === (data.fans || '100-500')));
+    for (let i=0;i<3;i++){
+      const n = (data.notes && data.notes[i]) || {title:'',perf:'一般'};
+      document.querySelector('.note-title[data-note="' + i + '"]').value = n.title || '';
+      document.querySelector('.note-perf[data-perf="' + i + '"]').value = n.perf || '一般';
+    }
+  }
+
+  /* ---- topics ---- */
+  function renderTopics(){
+    const data = state.topicResult;
+    $('topicsHeading').textContent = '为「' + data.input.config.name + '」生成 10 个选题';
+    $('topicsMeta').textContent = '人设标签：' + data.input.tag + ' · 粉丝量 ' + data.input.fans + ' · 可先按类型筛选，再选一个展开创作包';
+    $('insightBar').textContent = data.insight + (data.input.warnings.length ? ' ' + data.input.warnings.join(' ') : '');
+    const counts = { all:data.topics.length, search:0, save:0, comment:0 };
+    data.topics.forEach(t => counts[t.type]++);
+    const filters = [
+      ['all','全部 ' + counts.all], ['search','搜索型 ' + counts.search], ['save','收藏型 ' + counts.save], ['comment','评论型 ' + counts.comment]
+    ];
+    $('filters').innerHTML = filters.map(f => '<button class="filter-btn' + (state.filteredType === f[0] ? ' on' : '') + '" data-filter="' + f[0] + '">' + f[1] + '</button>').join('');
+    const list = state.topics.filter(t => state.filteredType === 'all' || t.type === state.filteredType);
+    $('topicsGrid').innerHTML = list.map(t => (
+      '<article class="topic-card">' +
+        '<div class="topic-top"><span class="topic-type type-' + t.type + '">' + t.typeLabel + '</span><span class="topic-no">#' + String(t.index + 1).padStart(2,'0') + '</span></div>' +
+        '<h3 class="topic-title">' + escapeHtml(t.title) + '</h3>' +
+        '<p class="topic-why">' + escapeHtml(t.why) + '</p>' +
+        '<div class="topic-foot"><span class="topic-note">' + escapeHtml(t.noteSignal || '') + '</span><button class="topic-use" data-use-topic="' + t.id + '">用这个选题 →</button></div>' +
+      '</article>'
+    )).join('');
+    switchView('topics');
+  }
+  function handleGenerate(){
+    const raw = readForm();
+    state.topicResult = Core.generateTopics(raw);
+    state.input = state.topicResult.input;
+    state.topics = state.topicResult.topics;
+    state.filteredType = 'all';
+    saveDraftInput(raw);
+    renderTopics();
+    if (state.topicResult.input.warnings.length) toast('已生成选题，补充账号信息会更贴你');
+  }
+  function saveDraftInput(raw){
+    try{ localStorage.setItem(STORAGE_KEY + '_form', JSON.stringify(raw)); }catch(e){}
+  }
+  function restoreForm(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY + '_form');
+      if (raw) fillForm(JSON.parse(raw));
+    }catch(e){}
+  }
+
+  /* ---- editor ---- */
+  function selectTopic(id){
+    const topic = state.topics.find(t => t.id === id);
+    if (!topic) return;
+    state.selectedTopic = topic;
+    state.pack = Core.generatePack(state.input, topic, 0);
+    state.titleIdx = 0; state.coverIdx = 0; state.draftBody = state.pack.draftBody;
+    state.lastFeedback = null;
+    renderEditor();
+    switchView('editor');
+    window.scrollTo({ top:0, behavior:'smooth' });
+  }
+  function renderEditor(){
+    const p = state.pack;
+    $('editorTopic').textContent = p.topic.title;
+    $('editorSub').textContent = '选题类型：' + p.topic.typeLabel + ' · 人设标签：' + state.input.tag + ' · 这是第 ' + (p.variant + 1) + ' 版标题组合';
+    $('titleOptions').innerHTML = p.titles.map((t,i) => (
+      '<button class="title-option' + (i === state.titleIdx ? ' on' : '') + '" data-title-idx="' + i + '"><span class="radio">✓</span><span class="t-text">' + escapeHtml(t) + '</span></button>'
+    )).join('');
+    $('coverOptions').innerHTML = p.covers.map((c,i) => (
+      '<button class="cover-option' + (i === state.coverIdx ? ' on' : '') + '" data-cover-idx="' + i + '">' + escapeHtml(c) + '</button>'
+    )).join('');
+    $('draftArea').value = state.draftBody;
+    $('tagCloud').innerHTML = p.tags.map(t => '<span class="tag">' + escapeHtml(t) + '</span>').join('');
+    $('feedbackLast').textContent = state.lastFeedback ? ('本篇已记录：' + state.lastFeedback.label + (state.lastFeedback.reason ? '（' + state.lastFeedback.reason + '）' : '')) : '还没有记录本篇反馈。';
+    $('feedbackReason').value = '';
+    updatePreview();
+    updateLocalStats();
+  }
+  function currentTitle(){ return state.pack ? state.pack.titles[state.titleIdx] : ''; }
+  function updatePreview(){
+    if (!state.pack) return;
+    $('previewCoverText').textContent = state.pack.covers[state.coverIdx];
+    $('previewCoverTag').textContent = state.input.tag + ' · ' + state.pack.topic.typeLabel;
+    $('previewTitle').textContent = currentTitle();
+    $('previewBody').textContent = state.draftBody;
+    $('previewWordCount').textContent = (currentTitle() + state.draftBody).replace(/\s/g,'').length + ' 字';
+    const risk = Core.checkRisk(currentTitle() + '\n' + state.draftBody);
+    renderRiskBox($('riskLevel'), $('riskBox'), risk);
+  }
+  function renderRiskBox(levelEl, boxEl, risk){
+    levelEl.textContent = '营销感：' + risk.level + (risk.items.length ? ' · 发现 ' + risk.items.length + ' 项' : ' · 未发现明显风险词');
+    levelEl.className = 'risk-level ' + (risk.level === '高' ? 'risk-high' : (risk.level === '中' ? 'risk-mid' : 'risk-low'));
+    if (!risk.items.length){
+      boxEl.innerHTML = '<div class="risk-clean">未见明显绝对化、导流或功效类风险词，可以进入人工通读。</div>';
+      return;
+    }
+    boxEl.innerHTML = '<ul class="risk-list">' + risk.items.map(it => (
+      '<li class="risk-item"><b>' + escapeHtml(it.category) + ' · ' + escapeHtml(it.word) + '</b><br>' + escapeHtml(it.suggestion) + '</li>'
+    )).join('') + '</ul>';
+  }
+  function selectTitle(idx){
+    if (!state.pack || !state.pack.titles[idx]) return;
+    state.titleIdx = idx; renderEditor();
+  }
+  function selectCover(idx){
+    if (!state.pack || !state.pack.covers[idx]) return;
+    state.coverIdx = idx; renderEditor();
+  }
+  function reroll(){
+    if (!state.selectedTopic) return;
+    const v = state.pack ? state.pack.variant + 1 : 0;
+    state.pack = Core.generatePack(state.input, state.selectedTopic, v);
+    state.titleIdx = 0; state.coverIdx = 0; state.draftBody = state.pack.draftBody;
+    state.lastFeedback = null;
+    renderEditor();
+    toast('已换一批标题和要点顺序，正文已重置');
+  }
+  function copyDraft(){
+    if (!state.pack) return;
+    const full = Core.composeFullText(currentTitle(), state.draftBody);
+    const done = () => toast('已复制标题 + 正文，可直接粘贴到备忘录修改');
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(full).then(done).catch(() => fallbackCopy(full, done));
+    } else fallbackCopy(full, done);
+  }
+  function fallbackCopy(text, done){
+    try{
+      const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done();
+    }catch(e){ toast('复制失败，请手动选中正文复制'); }
+  }
+  function feedbackLabel(code){ return code === 'adopted' ? '采用这篇' : (code === 'rejected' ? '暂不采用' : '修改后再看'); }
+  function recordFeedback(code){
+    if (!state.pack) return;
+    const rec = {
+      id: Date.now() + '-' + Math.floor(Math.random()*1000),
+      time: new Date().toLocaleString('zh-CN', {hour12:false}),
+      decision: code, label: feedbackLabel(code), reason: $('feedbackReason').value || '',
+      track: state.input.config.name, topic: state.selectedTopic.title, topicType: state.selectedTopic.typeLabel,
+      title: currentTitle(), wordCount: state.draftBody.replace(/\s/g,'').length
+    };
+    state.feedback.push(rec); state.feedback = state.feedback.slice(-60); saveFeedback();
+    state.lastFeedback = rec;
+    $('feedbackLast').textContent = '本篇已记录：' + rec.label + (rec.reason ? '（' + rec.reason + '）' : '');
+    updateLocalStats();
+    toast('已记录：' + rec.label + '（仅保存在本机）');
+  }
+  function updateLocalStats(){
+    const count = code => state.feedback.filter(f => f.decision === code).length;
+    $('statAdopt').textContent = count('adopted');
+    $('statReject').textContent = count('rejected');
+    $('statRevise').textContent = count('revised');
+    if (state.view === 'editor') setProgress(state.lastFeedback ? 4 : 3);
+  }
+
+  /* ---- modals ---- */
+  function openModal(id){
+    $(id).classList.remove('hidden');
+    if (id === 'riskModal'){
+      if (state.pack && !$('riskInput').value.trim()) $('riskInput').value = Core.composeFullText(currentTitle(), state.draftBody);
+      $('riskModalResult').innerHTML = '';
+    }
+    if (id === 'historyModal') renderHistory();
+  }
+  function closeModal(id){ $(id).classList.add('hidden'); }
+  function runModalRisk(){
+    const text = $('riskInput').value;
+    if (!text.trim()){ $('riskModalResult').innerHTML = '<div class="risk-note">先粘贴一段文案再检查。</div>'; return; }
+    const risk = Core.checkRisk(text);
+    if (!risk.items.length){
+      $('riskModalResult').innerHTML = '<div class="risk-clean">未发现明显绝对化、导流或功效类风险词。营销感评分：' + risk.score + ' / 100（' + risk.level + '）。仍建议发布前人工通读一遍。</div>';
+    } else {
+      $('riskModalResult').innerHTML = '<div class="risk-summary"><span class="block-title">检查结果</span><span class="risk-level ' + (risk.level === '高' ? 'risk-high' : (risk.level === '中' ? 'risk-mid' : 'risk-low')) + '">营销感：' + risk.level + '（' + risk.score + '）</span></div>' +
+        '<div>' + risk.items.map(it => '<span class="flag-pill">' + escapeHtml(it.word) + ' · ' + escapeHtml(it.category) + '</span>').join('') + '</div>' +
+        '<ul class="risk-list" style="margin-top:9px">' + risk.items.map(it => '<li class="risk-item"><b>' + escapeHtml(it.category) + '</b>：' + escapeHtml(it.suggestion) + '</li>').join('') + '</ul>';
+    }
+  }
+  function renderHistory(){
+    const list = state.feedback.slice().reverse();
+    if (!list.length){
+      $('historyBox').innerHTML = '<div class="empty-history">还没有本地记录。生成初稿后点击“采用这篇 / 暂不采用 / 修改后再看”，这里就会出现记录。</div>';
+      return;
+    }
+    $('historyBox').innerHTML = '<table class="history-table"><thead><tr><th>时间</th><th>反馈</th><th>选题 / 标题</th><th>原因</th></tr></thead><tbody>' +
+      list.map(f => '<tr><td>' + escapeHtml(f.time) + '</td><td><b>' + escapeHtml(f.label) + '</b></td><td>' + escapeHtml(f.track || '') + ' · ' + escapeHtml(f.topicType || '') + '<br>' + escapeHtml(f.topic) + '<br><span style="color:#9b8c82">' + escapeHtml(f.title) + '</span></td><td>' + escapeHtml(f.reason || '—') + '</td></tr>').join('') +
+      '</tbody></table>';
+  }
+
+  /* ---- events ---- */
+  document.querySelectorAll('.chip-btn[data-preset]').forEach(btn => btn.addEventListener('click', () => {
+    const preset = PRESETS[btn.dataset.preset]; if (!preset) return;
+    fillForm(preset); state.topicResult = Core.generateTopics(preset); state.input = state.topicResult.input; state.topics = state.topicResult.topics; state.filteredType = 'all';
+    saveDraftInput(preset); renderTopics(); toast('已填入「' + state.input.config.name + '」示例并生成选题');
+  }));
+  document.querySelectorAll('#fansSeg button').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('#fansSeg button').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+  }));
+  $('generateBtn').addEventListener('click', handleGenerate);
+  $('backToFormBtn').addEventListener('click', () => switchView('empty'));
+  $('filters').addEventListener('click', e => {
+    const btn = e.target.closest('[data-filter]'); if (!btn) return;
+    state.filteredType = btn.dataset.filter; renderTopics();
+  });
+  $('topicsGrid').addEventListener('click', e => {
+    const btn = e.target.closest('[data-use-topic]'); if (!btn) return;
+    selectTopic(btn.dataset.useTopic);
+  });
+  $('titleOptions').addEventListener('click', e => {
+    const btn = e.target.closest('[data-title-idx]'); if (!btn) return;
+    selectTitle(Number(btn.dataset.titleIdx));
+  });
+  $('coverOptions').addEventListener('click', e => {
+    const btn = e.target.closest('[data-cover-idx]'); if (!btn) return;
+    selectCover(Number(btn.dataset.coverIdx));
+  });
+  $('draftArea').addEventListener('input', e => {
+    state.draftBody = e.target.value;
+    $('saveStatus').textContent = '已手动修改';
+    updatePreview();
+  });
+  $('changeTopicBtn').addEventListener('click', () => switchView('topics'));
+  $('rerollBtn').addEventListener('click', reroll);
+  $('copyBtn').addEventListener('click', copyDraft);
+  $('openRiskFromEditor').addEventListener('click', () => openModal('riskModal'));
+  document.querySelectorAll('[data-feedback]').forEach(btn => btn.addEventListener('click', () => recordFeedback(btn.dataset.feedback)));
+  $('openRiskBtn').addEventListener('click', () => openModal('riskModal'));
+  $('openHistoryBtn').addEventListener('click', () => openModal('historyModal'));
+  $('runRiskCheckBtn').addEventListener('click', runModalRisk);
+  $('fillRiskDemoBtn').addEventListener('click', () => { $('riskInput').value = '全网最好用！100%有效，私信我领优惠券，最近最后 3 天限时免费领。'; $('riskModalResult').innerHTML = ''; });
+  $('useCurrentDraftBtn').addEventListener('click', () => {
+    if (!state.pack){ toast('先生成一篇初稿'); return; }
+    $('riskInput').value = Core.composeFullText(currentTitle(), state.draftBody);
+    $('riskModalResult').innerHTML = '';
+  });
+  document.querySelectorAll('[data-close]').forEach(btn => btn.addEventListener('click', () => closeModal(btn.dataset.close)));
+  document.querySelectorAll('.modal-mask').forEach(mask => mask.addEventListener('click', e => { if (e.target === mask) closeModal(mask.id); }));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape'){ document.querySelectorAll('.modal-mask').forEach(m => m.classList.add('hidden')); } });
+  $('clearHistoryBtn').addEventListener('click', () => {
+    state.feedback = []; state.lastFeedback = null; saveFeedback(); updateLocalStats(); renderHistory();
+    if (state.pack) $('feedbackLast').textContent = '还没有记录本篇反馈。';
+    toast('本地记录已清空');
+  });
+
+  restoreForm();
+  const saved = loadFeedback(); state.feedback = saved; updateLocalStats(); setProgress(1);
+})();
+</script>
+</body>
+</html>

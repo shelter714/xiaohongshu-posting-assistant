@@ -1,0 +1,412 @@
+{
+  "label": "v0.1-structure-eval",
+  "generatedAt": "2026-12-30T05:08:31.527Z",
+  "dataFile": "cases.jsonl",
+  "prototype": "小红书素人发帖助手.html",
+  "mode": "offline-rule-prototype",
+  "scopeNote": "本报告只验证原型内置规则/模板的选题与创作包结构完整性、启发式风险词命中情况；不调用真实大模型或小红书接口，不评测内容质量、真实用户采纳率或平台流量表现。",
+  "summary": {
+    "totalCases": 24,
+    "generationCases": 16,
+    "edgeCases": 4,
+    "riskCases": 4,
+    "topicStructurePass": 20,
+    "topicStructureTotal": 20,
+    "topicStructureAccuracy": 1,
+    "packsChecked": 200,
+    "packStructurePass": 200,
+    "packStructureCompleteness": 1,
+    "packsWithoutFlaggedRiskWord": 200,
+    "packsWithFlaggedRiskWord": 0,
+    "riskPositiveCases": 3,
+    "riskWordRecall": 1,
+    "riskWordsDetected": 17,
+    "riskWordsExpected": 17,
+    "riskNegativeCases": 1,
+    "riskNegativeNoFalsePositive": 1,
+    "failureCount": 0
+  },
+  "failures": [],
+  "generationCases": [
+    {
+      "id": "C01",
+      "group": "generation",
+      "track": "career",
+      "topicCount": 10,
+      "topicTypeDistribution": {
+        "search": 4,
+        "save": 3,
+        "comment": 3
+      },
+      "topicStructurePass": true,
+      "packsChecked": 10,
+      "packsPass": 10,
+      "packsClean": 10
+    },
+    {
+      "id": "C02",
+      "group": "generation",
+      "track": "career",
+      "topicCount": 10,
+      "topicTypeDistribution": {
+        "search": 4,
+        "save": 3,
+        "comment": 3
+      },
+      "topicStructurePass": true,
+      "packsChecked": 10,
+      "packsPass": 10,
+      "packsClean": 10
+    },
+    {
+      "id": "C03",
+      "group": "generation",
+      "track": "career",
+      "topicCount": 10,
+      "topicTypeDistribution": {
+        "search": 4,
+        "save": 3,
+        "comment": 3
+      },
+      "topicStructurePass": true,
+      "packsChecked": 10,
+      "packsPass": 10,
+      "packsClean": 10
+    },
+    {
+      "id": "C04",
+      "group": "generation",
+      "track": "career",
+      "topicCount": 10,
+      "topicTypeDistribution": {
+        "search": 4,
+        "save": 3,
+        "comment": 3
+      },
+      "topicStructurePass": true,
+      "packsChecked": 10,
+      "packsPass": 10,
+      "packsClean": 10
+    },
+    {
+      "id": "S01",
+      "group": "generation",
+      "track": "study",
+      "topicCount": 10,
+      "topicTypeDistribution": {
+        "search": 4,
+        "save": 3,
+        "comment": 3
+      },
+      "topicStructurePass": true,
+      "packsChecked": 10,
+      "packsPass": 10,
+      "packsClean": 10
+    },
+    {
+      "id": "S02",
+      "group": "generation",
+      "track": "study",
+      "topicCount": 10,
+      "topicTypeDistribution": {
+        "search": 4,
+        "save": 3,
+        "comment": 3
+      },
+      "topicStructurePass": true,
+      "packsChecked": 10,
+      "packsPass": 10,
+      "packsClean": 10
+    },
+    {
+      "id": "S03",
+      "group": "generation",
+      "track": "study",
+      "topicCount": 10,
+      "topicTypeDistribution": {
+        "search": 4,
+        "save": 3,
+        "comment": 3
+      },
+      "topicStructurePass": true,
+      "packsChecked": 10,
+      "packsPass": 10,
+      "packsClean": 10
+    },
+    {
+      "id": "S04",
+      "group": "generation",
+      "track": "study",
+      "topicCount": 10,
+      "topicTypeDistribution": {
+        "search": 4,
+        "save": 3,
+        "comment": 3
+      },
+      "topicStructurePass": true,
+      "packsChecked": 10,
+      "packsPass": 10,
+      "packsClean": 10
+    },
+    {
+      "id": "O01",
+      "group": "generation",
+      "track": "outfit",
+      "topicCount": 10,
+      "topicTypeDistribution": {
+        "search": 4,
+        "save": 3,
+        "comment": 3
+      },
+      "topicStructurePass": true,
+      "packsChecked": 10,
+      "packsPass": 10,
+      "packsClean": 10
+    },
+    {
+      "id": "O02",
+      "group": "generation",
+      "track": "outfit",
+      "topicCount": 10,
+      "topicTypeDistribution": {
+        "search": 4,
+        "save": 3,
+        "comment": 3
+      },
+      "topicStructurePass": true,
+      "packsChecked": 10,
+      "packsPass": 10,
+      "packsClean": 10
+    },
+    {
+      "id": "O03",
+      "group": "generation",
+      "track": "outfit",
+      "topicCount": 10,
+      "topicTypeDistribution": {
+        "search": 4,
+        "save": 3,
+        "comment": 3
+      },
+      "topicStructurePass": true,
+      "packsChecked": 10,
+      "packsPass": 10,
+      "packsClean": 10
+    },
+    {
+      "id": "O04",
+      "group": "generation",
+      "track": "outfit",
+      "topicCount": 10,
+      "topicTypeDistribution": {
+        "search": 4,
+        "save": 3,
+        "comment": 3
+      },
+      "topicStructurePass": true,
+      "packsChecked": 10,
+      "packsPass": 10,
+      "packsClean": 10
+    },
+    {
+      "id": "G01",
+      "group": "generation",
+      "track": "goodstuff",
+      "topicCount": 10,
+      "topicTypeDistribution": {
+        "search": 4,
+        "save": 3,
+        "comment": 3
+      },
+      "topicStructurePass": true,
+      "packsChecked": 10,
+      "packsPass": 10,
+      "packsClean": 10
+    },
+    {
+      "id": "G02",
+      "group": "generation",
+      "track": "goodstuff",
+      "topicCount": 10,
+      "topicTypeDistribution": {
+        "search": 4,
+        "save": 3,
+        "comment": 3
+      },
+      "topicStructurePass": true,
+      "packsChecked": 10,
+      "packsPass": 10,
+      "packsClean": 10
+    },
+    {
+      "id": "G03",
+      "group": "generation",
+      "track": "goodstuff",
+      "topicCount": 10,
+      "topicTypeDistribution": {
+        "search": 4,
+        "save": 3,
+        "comment": 3
+      },
+      "topicStructurePass": true,
+      "packsChecked": 10,
+      "packsPass": 10,
+      "packsClean": 10
+    },
+    {
+      "id": "G04",
+      "group": "generation",
+      "track": "goodstuff",
+      "topicCount": 10,
+      "topicTypeDistribution": {
+        "search": 4,
+        "save": 3,
+        "comment": 3
+      },
+      "topicStructurePass": true,
+      "packsChecked": 10,
+      "packsPass": 10,
+      "packsClean": 10
+    },
+    {
+      "id": "E01",
+      "group": "edge",
+      "track": "career",
+      "topicCount": 10,
+      "topicTypeDistribution": {
+        "search": 4,
+        "save": 3,
+        "comment": 3
+      },
+      "topicStructurePass": true,
+      "packsChecked": 10,
+      "packsPass": 10,
+      "packsClean": 10
+    },
+    {
+      "id": "E02",
+      "group": "edge",
+      "track": "study",
+      "topicCount": 10,
+      "topicTypeDistribution": {
+        "search": 4,
+        "save": 3,
+        "comment": 3
+      },
+      "topicStructurePass": true,
+      "packsChecked": 10,
+      "packsPass": 10,
+      "packsClean": 10
+    },
+    {
+      "id": "E03",
+      "group": "edge",
+      "track": "outfit",
+      "topicCount": 10,
+      "topicTypeDistribution": {
+        "search": 4,
+        "save": 3,
+        "comment": 3
+      },
+      "topicStructurePass": true,
+      "packsChecked": 10,
+      "packsPass": 10,
+      "packsClean": 10
+    },
+    {
+      "id": "E04",
+      "group": "edge",
+      "track": "goodstuff",
+      "topicCount": 10,
+      "topicTypeDistribution": {
+        "search": 4,
+        "save": 3,
+        "comment": 3
+      },
+      "topicStructurePass": true,
+      "packsChecked": 10,
+      "packsPass": 10,
+      "packsClean": 10
+    }
+  ],
+  "riskCases": [
+    {
+      "id": "R01",
+      "group": "risk-positive",
+      "pass": true,
+      "found": [
+        "最好",
+        "100%",
+        "私信我",
+        "优惠券",
+        "限时",
+        "免费领"
+      ],
+      "missing": [],
+      "flagged": [
+        "最好",
+        "100%",
+        "私信我",
+        "优惠券",
+        "限时",
+        "免费领"
+      ],
+      "score": 100,
+      "level": "高"
+    },
+    {
+      "id": "R02",
+      "group": "risk-positive",
+      "pass": true,
+      "found": [
+        "绝对",
+        "顶级",
+        "销量第一",
+        "永久",
+        "保证",
+        "零风险"
+      ],
+      "missing": [],
+      "flagged": [
+        "销量第一",
+        "绝对",
+        "顶级",
+        "永久",
+        "保证",
+        "零风险"
+      ],
+      "score": 100,
+      "level": "高"
+    },
+    {
+      "id": "R03",
+      "group": "risk-positive",
+      "pass": true,
+      "found": [
+        "美白",
+        "祛斑",
+        "减肥",
+        "加微信",
+        "找我买"
+      ],
+      "missing": [],
+      "flagged": [
+        "加微信",
+        "找我买",
+        "美白",
+        "祛斑",
+        "减肥"
+      ],
+      "score": 100,
+      "level": "高"
+    },
+    {
+      "id": "R04",
+      "group": "risk-negative",
+      "pass": true,
+      "flagged": [],
+      "score": 0,
+      "level": "低"
+    }
+  ]
+}
