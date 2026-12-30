@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>小红书素人创作助手 · v0.2 求职经验版</title>
+<title>小红书素人创作助手 · v0.2 校园经历版</title>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;700&display=swap" />
 <style>
 :root{
@@ -223,8 +223,8 @@ h2{margin:5px 0 4px; font-family:"Noto Serif SC",serif; font-size:22px; line-hei
   <div class="brand">
     <div class="brand-mark">帖</div>
     <div>
-      <div class="brand-title">发帖搭子 · 小红书素人创作助手</div>
-      <div class="brand-sub">大学生求职 / 实习经验分享 · 非官方原型 · v0.2</div>
+      <div class="brand-title">发帖搭子 · 大学生校园经历创作助手</div>
+      <div class="brand-sub">帮大学生把校园经历写成小红书 · 非官方原型 · v0.2</div>
     </div>
   </div>
   <div class="top-actions">
@@ -238,41 +238,53 @@ h2{margin:5px 0 4px; font-family:"Noto Serif SC",serif; font-size:22px; line-hei
 
 <div class="app">
   <aside class="panel setup" aria-label="本次经历">
-    <div class="step-kicker">STEP 01 · 真实经历</div>
-    <h2>这次想分享什么经历？</h2>
+    <div class="step-kicker">STEP 01 · 校园经历</div>
+    <h2>这次想分享什么校园经历？</h2>
     <p class="helper">先把真实发生的事写下来。助手只基于你提供的素材整理，不会替你编造经历；填得越具体，初稿越像你本人。</p>
 
     <div class="sample-row" aria-label="示例经历">
       <button class="chip-btn" data-preset="ops">产品运营一面</button>
-      <button class="chip-btn" data-preset="mkt">市场实习复盘</button>
-      <button class="chip-btn" data-preset="data">数据分析面试</button>
+      <button class="chip-btn" data-preset="study">保研夏令营</button>
+      <button class="chip-btn" data-preset="contest">竞赛项目复盘</button>
+      <button class="chip-btn" data-preset="campus">社团学生工作</button>
+    </div>
+
+    <div class="field">
+      <label for="scene">分享场景 <span class="optional">决定字段提示与内容模板</span></label>
+      <select class="select" id="scene">
+        <option value="job">求职 / 实习</option>
+        <option value="study">考研 / 保研</option>
+        <option value="contest">竞赛 / 科研 / 项目</option>
+        <option value="campus">社团 / 学生工作</option>
+        <option value="other">其他校园经历</option>
+      </select>
     </div>
 
     <div class="field">
       <label for="account">账号定位 <span class="optional">会用于语气与标签</span></label>
-      <input class="input" id="account" maxlength="40" placeholder="例：大三实习求职记录" />
+      <input class="input" id="account" maxlength="40" placeholder="例：大三校园经历记录" />
     </div>
 
     <div class="two-col">
       <div class="field">
-        <label for="job">目标岗位 <span class="optional">必填</span></label>
-        <input class="input" id="job" maxlength="20" placeholder="例：产品运营" />
+        <label for="job"><span id="jobLabel">目标岗位</span> <span class="optional">必填</span></label>
+        <input class="input" id="job" maxlength="40" placeholder="例：产品运营" />
       </div>
       <div class="field">
-        <label for="company">公司 / 轮次 <span class="optional">可选</span></label>
-        <input class="input" id="company" maxlength="24" placeholder="例：京东 · 一面" />
+        <label for="company"><span id="companyLabel">公司 / 轮次</span> <span class="optional">可选</span></label>
+        <input class="input" id="company" maxlength="30" placeholder="例：京东 · 一面" />
       </div>
     </div>
     <div class="field-error hidden" id="formError"></div>
 
     <div class="field">
       <label for="experience">本次经历一句话 <span class="optional">必填</span></label>
-      <input class="input" id="experience" maxlength="60" placeholder="例：刚面完京东产品运营一面，想记录准备过程和真实感受" />
+      <input class="input" id="experience" maxlength="80" placeholder="例：刚面完京东产品运营一面，想记录准备过程和真实感受" />
     </div>
 
     <div class="field">
-      <label for="material">真实素材 <span class="optional">被问的问题 / 你的回答 / 结果或感受</span></label>
-      <textarea class="textarea" id="material" rows="4" maxlength="600" placeholder="例：一面被问到活动复盘、数据分析和 AI 工具使用。活动复盘我讲了怎么定目标、怎么拉数据，最后效果一般；AI 工具我说了平时用 AI 整理竞品信息。面试官追问得挺细，我有点紧张，结果还在等二面通知。"></textarea>
+      <label for="material">真实素材 <span class="optional" id="materialHint">被问的问题 / 你的回答 / 结果或感受</span></label>
+      <textarea class="textarea" id="material" rows="4" maxlength="700" placeholder="例：一面被问到活动复盘、数据分析和 AI 工具使用。活动复盘我讲了怎么定目标、怎么拉数据，最后效果一般；AI 工具我说了平时用 AI 整理竞品信息。面试官追问得挺细，我有点紧张，结果还在等二面通知。"></textarea>
     </div>
 
     <div class="field">
@@ -293,8 +305,8 @@ h2{margin:5px 0 4px; font-family:"Noto Serif SC",serif; font-size:22px; line-hei
     <div class="field">
       <label for="goal">创作目标</label>
       <select class="select" id="goal">
-        <option value="分享面试准备经验">分享面试准备经验</option>
-        <option value="复盘这次面试">复盘这次面试</option>
+        <option value="分享经验干货">分享经验干货</option>
+        <option value="复盘这段经历">复盘这段经历</option>
         <option value="给学弟学妹避坑">给学弟学妹避坑</option>
         <option value="记录自己的成长">记录自己的成长</option>
       </select>
@@ -342,11 +354,11 @@ h2{margin:5px 0 4px; font-family:"Noto Serif SC",serif; font-size:22px; line-hei
 
     <section class="panel empty" id="emptyView">
       <div class="empty-eyebrow">真实经历 → 补充追问 → 切入点 → 初稿 → 发布前自检</div>
-      <h1>把一次真实面试，<br>整理成一篇像你本人写的笔记</h1>
-      <p>面向大学生求职 / 实习经验分享。先写真实经历和素材，助手推荐适合分享的切入点，给出基于素材的初稿；信息不够时会先追问，不用凭空编故事。</p>
+      <h1>把一段校园经历，<br>整理成一篇像你本人写的小红书</h1>
+      <p>面向大学生：求职实习、考研保研、竞赛科研、社团学生工作都能写。先写真实经历和素材，助手推荐适合分享的切入点，给出基于素材的初稿；信息不够时会先追问，不用凭空编故事。</p>
       <div class="empty-grid">
-        <div class="empty-card"><div class="n">01</div><b>先写真实素材</b><span>岗位、被问的问题、你的回答和感受，越具体越好。</span></div>
-        <div class="empty-card"><div class="n">02</div><b>缺什么就追问</b><span>问题、回答、结果缺失时先补关键信息，也可以跳过但会提示风险。</span></div>
+        <div class="empty-card"><div class="n">01</div><b>先写真实素材</b><span>面试、保研、竞赛、社团里发生的事和你的做法，越具体越好。</span></div>
+        <div class="empty-card"><div class="n">02</div><b>缺什么就追问</b><span>关键细节、你的做法、结果或感受缺失时先补，也可以跳过但会提示风险。</span></div>
         <div class="empty-card"><div class="n">03</div><b>基于事实出初稿</b><span>标题、封面、开头、正文可分开重写，保留你手动改过的内容。</span></div>
       </div>
     </section>
@@ -559,14 +571,77 @@ h2{margin:5px 0 4px; font-family:"Noto Serif SC",serif; font-size:22px; line-hei
 /* CORE_START */
 const Core = (function(){
   const STYLE_LABELS = { sincere:'真诚口语', list:'干货清单', fresh:'轻松幽默', calm:'克制专业' };
-  const GOAL_OPTIONS = ['分享面试准备经验','复盘这次面试','给学弟学妹避坑','记录自己的成长'];
-  const KEYWORDS = ['活动复盘','数据分析','AI工具','用户增长','竞品分析','内容运营','社群运营','项目复盘','需求分析','简历修改','群面','笔试','自我介绍','反问环节','跨专业','零实习','实习经历','沟通协作'];
+  const GOAL_OPTIONS = ['分享经验干货','复盘这段经历','给学弟学妹避坑','记录自己的成长'];
+  const SCENE_KEYS = ['job','study','contest','campus','other'];
+  const SCENES = {
+    job: {
+      label:'求职 / 实习', noun:'面试', topicLabel:'目标岗位', contextLabel:'公司 / 轮次',
+      defaultTopic:'产品运营', defaultAudience:'第一次参加面试的学生',
+      topicPlaceholder:'例：产品运营', contextPlaceholder:'例：京东 · 一面',
+      experiencePlaceholder:'例：刚面完京东产品运营一面，想记录准备过程和真实感受',
+      materialHint:'被问的问题 / 你的回答 / 结果或感受',
+      materialPlaceholder:'例：一面被问到活动复盘、数据分析和 AI 工具使用。活动复盘我讲了怎么定目标、怎么拉数据，最后效果一般；结果还在等二面通知。',
+      audiencePlaceholder:'例：第一次参加运营面试的学生',
+      followQuestion:{ label:'被问到的问题', placeholder:'例：被问到活动复盘、数据分析和 AI 工具使用' },
+      followAnswer:{ label:'你的回答或做法', placeholder:'例：我讲了怎么定目标、怎么拉数据，也说了没答好的地方' },
+      followResult:{ label:'结果或感受', placeholder:'例：还在等二面通知，整体有点紧张' }
+    },
+    study: {
+      label:'考研 / 保研', noun:'夏令营 / 复试', topicLabel:'方向 / 专业', contextLabel:'学校 / 阶段',
+      defaultTopic:'新闻传播保研', defaultAudience:'准备保研夏令营的学弟学妹',
+      topicPlaceholder:'例：新闻传播保研', contextPlaceholder:'例：本校 · 夏令营',
+      experiencePlaceholder:'例：刚参加完夏令营，想复盘准备过程和真实感受',
+      materialHint:'被问的问题 / 你的准备与回答 / 结果或感受',
+      materialPlaceholder:'例：夏令营面试被问了科研经历、为什么选这个方向；我讲了课程论文和实习；结果拿到优秀营员，但过程很紧张。',
+      audiencePlaceholder:'例：准备保研夏令营的学弟学妹',
+      followQuestion:{ label:'被问到的问题', placeholder:'例：科研经历、为什么选这个方向' },
+      followAnswer:{ label:'你的准备或回答', placeholder:'例：我讲了课程论文和实习里做过的内容' },
+      followResult:{ label:'结果或感受', placeholder:'例：拿到优秀营员，但面试时很紧张' }
+    },
+    contest: {
+      label:'竞赛 / 科研 / 项目', noun:'竞赛 / 项目', topicLabel:'竞赛 / 项目名称', contextLabel:'角色 / 阶段',
+      defaultTopic:'市场调查大赛', defaultAudience:'第一次参加竞赛的学弟学妹',
+      topicPlaceholder:'例：全国大学生市场调查大赛', contextPlaceholder:'例：队长 · 校赛',
+      experiencePlaceholder:'例：第一次做市场调查大赛，想复盘从选题到答辩的过程',
+      materialHint:'关键任务 / 你的分工 / 结果或感受',
+      materialPlaceholder:'例：我们做的是校园咖啡消费调查，我负责问卷设计和数据分析；中间样本不够，又重新补了一次问卷；最后拿了校赛二等奖。',
+      audiencePlaceholder:'例：第一次参加竞赛的学弟学妹',
+      followQuestion:{ label:'关键任务或问题', placeholder:'例：问卷设计、样本不够、答辩被追问' },
+      followAnswer:{ label:'你的做法或分工', placeholder:'例：我负责问卷设计和数据分析，样本不够时补发了一轮' },
+      followResult:{ label:'结果或感受', placeholder:'例：校赛二等奖，答辩时有点紧张' }
+    },
+    campus: {
+      label:'社团 / 学生工作', noun:'社团 / 学生工作', topicLabel:'社团 / 组织', contextLabel:'角色 / 事件',
+      defaultTopic:'校学生会外联部', defaultAudience:'想竞选社团负责人的同学',
+      topicPlaceholder:'例：校学生会外联部', contextPlaceholder:'例：部长 · 招新',
+      experiencePlaceholder:'例：做了一年外联部长，想记录招新和拉赞助的经历',
+      materialHint:'关键事件 / 你的做法 / 结果或感受',
+      materialPlaceholder:'例：去年我负责招新和一场校园活动，招新时报名人数不够，我们改了摊位位置和宣传文案；活动当天临时下雨，又调整了场地；最后招到 40 多人，活动也顺利完成。',
+      audiencePlaceholder:'例：想竞选社团负责人的同学',
+      followQuestion:{ label:'关键事件或问题', placeholder:'例：招新报名不够、活动临时下雨' },
+      followAnswer:{ label:'你的做法或角色', placeholder:'例：我调整了摊位位置和宣传文案，也重新协调了场地' },
+      followResult:{ label:'结果或感受', placeholder:'例：招到 40 多人，活动顺利完成' }
+    },
+    other: {
+      label:'其他校园经历', noun:'校园经历', topicLabel:'经历主题', contextLabel:'时间 / 场景',
+      defaultTopic:'暑期支教', defaultAudience:'想参加支教或志愿服务的大学生',
+      topicPlaceholder:'例：一次支教 / 交换 / 志愿服务', contextPlaceholder:'例：大二暑假 · 乡村支教',
+      experiencePlaceholder:'例：想分享一次校园之外的实践经历和真实感受',
+      materialHint:'关键细节 / 你的做法 / 结果或感受',
+      materialPlaceholder:'例：我参加了暑期支教，负责给小学生上阅读课；最开始课堂纪律很差，我调整了分组和奖励方式；最后孩子们愿意主动举手了。',
+      audiencePlaceholder:'例：想参加支教或志愿服务的大学生',
+      followQuestion:{ label:'关键细节或问题', placeholder:'例：课堂纪律差、怎么调整分组' },
+      followAnswer:{ label:'你的做法', placeholder:'例：我把学生分组，并加了小奖励' },
+      followResult:{ label:'结果或感受', placeholder:'例：孩子愿意主动举手了，我也更有耐心了' }
+    }
+  };
   const TYPE_LABEL = { search:'搜索型', save:'收藏型', comment:'评论型' };
   const TYPE_WHY = {
-    search:'承接“怎么准备 / 怎么回答”的主动搜索，适合写真实经验。',
+    search:'承接“怎么准备 / 怎么做”的主动搜索，适合写真实经验。',
     save:'清单感强、信息密度高，目标读者更愿意收藏备用。',
     comment:'门槛低、有讨论感，适合用提问带评论。'
   };
+  const KEYWORDS = ['活动复盘','数据分析','AI工具','用户增长','竞品分析','内容运营','社群运营','项目复盘','需求分析','简历修改','群面','笔试','自我介绍','反问环节','跨专业','零实习','实习经历','沟通协作','保研','夏令营','预推免','绩点','科研','课程论文','论文','竞赛','市场调查','问卷设计','答辩','社团','学生会','招新','志愿服务','支教','团队协作','时间管理','组织活动','项目','奖学金','校园大使','统筹'];
   const RISK_RULES = [
     { category:'绝对化用语', suggestion:'改成个人体验或对比描述，例如“我更喜欢”“目前用下来更顺手”。', words:['最好','最佳','最强','最低价','最便宜','最有效','最安全','最专业','第一品牌','全网第一','销量第一','绝对','100%','百分百','顶级','史上最','永久','保证','零风险','无副作用','根治','治愈'] },
     { category:'导流 / 营销', suggestion:'删掉站外导流和硬广词，改成“需要的话我可以整理清单”。', words:['加微信','私信我','点链接','左下角','点击下单','立即下单','购买链接','优惠券','限时','免费领','找我买','带货','抽奖','关注我'] },
@@ -575,24 +650,33 @@ const Core = (function(){
   function clean(v, max){ return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, max || 200); }
   function normalizeInput(raw){
     const s = raw || {};
+    const scene = SCENE_KEYS.indexOf(s.scene) >= 0 ? s.scene : 'job';
+    const meta = SCENES[scene];
     const style = STYLE_LABELS[s.style] ? s.style : 'sincere';
     return {
-      account: clean(s.account, 40) || '大三实习求职记录',
-      job: clean(s.job, 20) || '产品运营',
-      company: clean(s.company, 24),
-      experience: clean(s.experience, 60),
+      scene: scene,
+      account: clean(s.account, 40) || (scene === 'job' ? '大三实习求职记录' : '大学生校园经历记录'),
+      job: clean(s.job, 40) || meta.defaultTopic,
+      company: clean(s.company, 30),
+      experience: clean(s.experience, 80),
       material: clean(s.material, 700),
-      audience: clean(s.audience, 30),
+      audience: clean(s.audience, 30) || meta.defaultAudience,
       style: style,
       goal: GOAL_OPTIONS.indexOf(s.goal) >= 0 ? s.goal : GOAL_OPTIONS[0]
     };
   }
   function splitOrgRound(company){
-    const c = clean(company, 24);
-    if (!c) return { org:'目标公司', round:'' };
+    const c = clean(company, 30);
+    if (!c) return { org:'', round:'' };
     const parts = c.split(/[·•|｜\/\-—]/).map(x => x.trim()).filter(Boolean);
     if (parts.length >= 2) return { org: parts[0], round: parts.slice(1).join(' ') };
     return { org: c, round:'' };
+  }
+  function eventPhrase(input){
+    const sp = splitOrgRound(input.company);
+    if (input.scene === 'job') return (sp.org || '目标公司') + input.job + (sp.round || '一面');
+    if (input.scene === 'study') return input.job + (sp.org ? ' · ' + sp.org : '') + (sp.round ? ' · ' + sp.round : '');
+    return input.job + (input.company ? ' · ' + input.company : '');
   }
   function extractFacts(raw){
     const input = normalizeInput(raw);
@@ -602,33 +686,36 @@ const Core = (function(){
       if (sentences.indexOf(s) < 0) sentences.push(s);
     });
     let keywords = KEYWORDS.filter(k => all.indexOf(k) >= 0);
-    if (!keywords.length) keywords = ['项目经历'];
+    if (!keywords.length) keywords = ['校园经历'];
     const material = input.material;
-    const hasQuestion = /被问|问我|问题|问：|Q[:：]|自我介绍|为什么|怎么|如何|能不能|说说|复盘|介绍/.test(material);
-    const hasAnswer = /我答|回答|我说|做法|我先|负责|用了|做了|思路|步骤|框架|拆解|讲了|说了/.test(material);
-    const hasResult = /结果|最后|通过|没过|offer|二面|三面|感谢信|等通知|感受|收获|反思|学到|不足|遗憾|紧张|焦虑/.test(material);
+    const hasQuestion = /被问|问我|问|Q[:：]|自我介绍|为什么|怎么|如何|能不能|说说|复盘|介绍|被追问|考核|答辩|关键|任务|不够|临时|突发|下雨|困难|卡住|冲突|出错/.test(material);
+    const hasAnswer = /我答|回答|我说|做法|我先|负责|用了|做了|思路|步骤|框架|拆解|讲了|说了|组织|策划|协调|完成|准备|设计|调整|分工|带队|写|改|处理|补发/.test(material);
+    const hasResult = /结果|最后|通过|没过|offer|二面|三面|感谢信|等通知|感受|收获|反思|学到|不足|遗憾|紧张|焦虑|获奖|拿到|拿了|成功|失败|优秀|入营|答辩|完成|招到|顺利|满意|开心|进步|成长|二等奖|一等奖|三等奖|不错/.test(material);
     return { keywords: keywords, sentences: sentences.slice(0, 8), hasQuestion: hasQuestion, hasAnswer: hasAnswer, hasResult: hasResult };
   }
   function analyzeCompleteness(raw){
     const input = normalizeInput(raw);
+    const meta = SCENES[input.scene];
     const facts = extractFacts(raw);
     const s = raw || {};
     const items = [
-      { key:'job', label:'目标岗位', ok: clean(s.job, 20).length > 0 },
+      { key:'job', label:meta.topicLabel, ok: clean(s.job, 40).length > 0 },
       { key:'experience', label:'本次经历', ok: input.experience.length >= 4 },
-      { key:'question', label:'具体被问到的问题', ok: facts.hasQuestion },
-      { key:'answer', label:'你的回答或做法', ok: facts.hasAnswer },
-      { key:'result', label:'结果或感受', ok: facts.hasResult }
+      { key:'question', label:meta.followQuestion.label, ok: facts.hasQuestion },
+      { key:'answer', label:meta.followAnswer.label, ok: facts.hasAnswer },
+      { key:'result', label:meta.followResult.label, ok: facts.hasResult }
     ];
     const missing = items.filter(it => !it.ok && it.key !== 'job' && it.key !== 'experience').map(it => it.key);
-    return { input: input, facts: facts, items: items, missing: missing, complete: missing.length === 0 };
+    return { input: input, meta: meta, facts: facts, items: items, missing: missing, complete: missing.length === 0 };
   }
   function mergeFollowup(raw, followup){
     const s = Object.assign({}, raw || {});
+    const input = normalizeInput(s);
+    const isJob = input.scene === 'job';
     const f = followup || {};
     const lines = [];
-    if (clean(f.question, 200)) lines.push('被问到：' + clean(f.question, 200));
-    if (clean(f.answer, 200)) lines.push('我的回答：' + clean(f.answer, 200));
+    if (clean(f.question, 200)) lines.push((isJob ? '被问到：' : '关键细节：') + clean(f.question, 200));
+    if (clean(f.answer, 200)) lines.push((isJob ? '我的回答：' : '我的做法：') + clean(f.answer, 200));
     if (clean(f.result, 160)) lines.push('结果/感受：' + clean(f.result, 160));
     if (lines.length){
       const base = clean(s.material, 600);
@@ -636,30 +723,95 @@ const Core = (function(){
     }
     return s;
   }
+  function makeTitles(input, facts){
+    const role = input.job;
+    const sp = splitOrgRound(input.company);
+    const org = sp.org || '目标公司';
+    const round = sp.round;
+    const rnd = round || (input.scene === 'job' ? '一面' : (input.scene === 'study' ? '夏令营' : ''));
+    const ctx = input.company || '';
+    const k1 = facts.keywords[0] || '校园经历';
+    const scene = input.scene;
+    if (scene === 'job'){
+      return [
+        org + role + rnd + '复盘：被问到「' + k1 + '」，我是怎么答的',
+        '第一次面' + role + '：' + rnd + '被追问的 3 个问题和回答思路',
+        role + '面试准备清单：从「' + k1 + '」到反问环节',
+        '零实习怎么面' + role + '？我的' + rnd + '真实体验',
+        org + role + rnd + '面经：问题清单 + 回答框架',
+        '把一次面试整理成复盘：' + role + rnd + '的 5 个要点',
+        role + '面试避坑清单：我在' + rnd + '被问住的 3 个地方',
+        '面' + role + '被问「' + k1 + '」，如果是你会怎么答？',
+        rnd + '等结果时最焦虑什么？聊聊我的真实感受',
+        '第一次面' + role + '，哪些问题看着简单其实最难答？'
+      ];
+    }
+    if (scene === 'study'){
+      return [
+        role + rnd + '复盘：关于「' + k1 + '」，我的真实准备',
+        '第一次参加' + role + rnd + '：被追问的 3 个细节和回答思路',
+        role + '准备清单：从「' + k1 + '」到面试结束',
+        '零基础怎么准备' + role + '？我的' + rnd + '真实体验',
+        role + rnd + '复盘：关键节点 + 踩坑清单',
+        '把一次' + (round || '升学') + '经历整理成复盘：' + role + '的 5 个要点',
+        role + '避坑清单：我在' + rnd + '踩过的 3 个坑',
+        role + '面试被问「' + k1 + '」，如果是你会怎么答？',
+        '等' + rnd + '结果时最焦虑什么？聊聊我的真实感受',
+        '第一次参加' + role + rnd + '，哪些细节看着简单其实最难？'
+      ];
+    }
+    if (scene === 'contest'){
+      return [
+        role + '复盘：关于「' + k1 + '」，我们是怎么做的',
+        '第一次做' + role + '：从「' + k1 + '」到答辩的 3 个关键细节',
+        role + '经验清单：从「' + k1 + '」到' + (ctx || '项目收尾'),
+        '零基础怎么参加' + role + '？我的真实体验',
+        role + '复盘：关键节点 + 踩坑清单',
+        '把一次' + role + '整理成复盘：5 个要点',
+        role + '避坑清单：我踩过的 3 个坑',
+        '做' + role + '时遇到「' + k1 + '」，如果是你会怎么做？',
+        '等' + role + '结果时最焦虑什么？聊聊我的真实感受',
+        '第一次参加' + role + '，哪些细节看着简单其实最难？'
+      ];
+    }
+    if (scene === 'campus'){
+      return [
+        role + '经历复盘：关于「' + k1 + '」，我的真实做法',
+        '在' + role + (ctx ? '（' + ctx + '）' : '') + '：最值得记录的 3 个细节',
+        role + '经验清单：从「' + k1 + '」到活动落地',
+        '第一次加入' + role + '？我的真实体验',
+        role + '复盘：关键节点 + 踩坑清单',
+        '把一段' + role + '经历整理成复盘：5 个要点',
+        role + '避坑清单：我踩过的 3 个坑',
+        '做' + role + '时遇到「' + k1 + '」，如果是你会怎么处理？',
+        '社团 / 学生工作最累的是什么？聊聊我的真实感受',
+        '第一次做' + role + '，哪些细节看着简单其实最难？'
+      ];
+    }
+    return [
+      '校园经历复盘：关于「' + k1 + '」，我的真实经历',
+      '在' + role + (ctx ? ' · ' + ctx : '') + '：最值得记录的 3 个细节',
+      role + '经验清单：从「' + k1 + '」到收尾',
+      '第一次尝试' + role + '？我的真实体验',
+      role + '复盘：关键节点 + 踩坑清单',
+      '把一次' + role + '经历整理成复盘：5 个要点',
+      role + '避坑清单：我踩过的 3 个坑',
+      role + '里关于「' + k1 + '」，如果是你会怎么做？',
+      '等结果时最焦虑什么？聊聊我的真实感受',
+      '第一次尝试' + role + '，哪些细节看着简单其实最难？'
+    ];
+  }
   function generateTopicsV2(raw){
     const input = normalizeInput(raw);
     const facts = extractFacts(raw);
-    const k1 = facts.keywords[0] || '项目经历';
-    const role = input.job;
-    const org = splitOrgRound(input.company).org;
-    const rnd = splitOrgRound(input.company).round || '一面';
-    const audience = input.audience || ('第一次面' + role + '的学生');
-    const expLabel = input.experience ? input.experience.slice(0, 26) : (role + '面试经历');
-    const pool = [
-      { type:'search', seed:k1, title: org + role + rnd + '复盘：被问到「' + k1 + '」，我是怎么答的' },
-      { type:'search', seed:k1, title: '第一次面' + role + '：' + rnd + '被追问的 3 个问题和回答思路' },
-      { type:'search', seed:k1, title: role + '面试准备清单：从「' + k1 + '」到反问环节' },
-      { type:'search', seed:'零实习', title: '零实习怎么面' + role + '？我的' + rnd + '真实体验' },
-      { type:'save', seed:k1, title: org + role + rnd + '面经：问题清单 + 回答框架' },
-      { type:'save', seed:'面试复盘', title: '把一次面试整理成复盘：' + role + rnd + '的 5 个要点' },
-      { type:'save', seed:'面试避坑', title: role + '面试避坑清单：我在' + rnd + '被问住的 3 个地方' },
-      { type:'comment', seed:k1, title: '面' + role + '被问「' + k1 + '」，如果是你会怎么答？' },
-      { type:'comment', seed:'等结果', title: rnd + '等结果时最焦虑什么？聊聊我的真实感受' },
-      { type:'comment', seed:'第一次面试', title: '第一次面' + role + '，哪些问题看着简单其实最难答？' }
-    ];
-    const topics = pool.map((t, i) => ({
-      id:'t' + (i + 1), index:i, type:t.type, typeLabel:TYPE_LABEL[t.type], seed:t.seed, title:t.title.slice(0, 46),
-      why: TYPE_WHY[t.type] + ' 你提到「' + facts.keywords.slice(0, 2).join('、') + '」，可直接用你的真实素材支撑；目标读者：' + audience + '。',
+    const meta = SCENES[input.scene];
+    const kws = facts.keywords.slice(0, 2).join('、') || '校园经历';
+    const expLabel = input.experience ? input.experience.slice(0, 26) : (input.job + meta.noun + '经历');
+    const titles = makeTitles(input, facts);
+    const types = ['search','search','search','search','save','save','save','comment','comment','comment'];
+    const topics = titles.map((title, i) => ({
+      id:'t' + (i + 1), index:i, type:types[i], typeLabel:TYPE_LABEL[types[i]], seed:'', title:title.slice(0, 46),
+      why: TYPE_WHY[types[i]] + ' 你提到「' + kws + '」，可直接用你的真实素材支撑；目标读者：' + input.audience + '。',
       noteSignal: i === 0 ? '最贴近你这次的经历' : ''
     }));
     return {
@@ -670,59 +822,71 @@ const Core = (function(){
   function toneLine(input){
     if (input.style === 'list') return '下面按要点拆开，方便直接收藏。';
     if (input.style === 'fresh') return '趁脑子还没把这场的细节清空，赶紧记下来。';
-    if (input.style === 'calm') return '把这次面试的过程和得失记录下来，供之后复盘。';
+    if (input.style === 'calm') return '把这段经历的过程和得失记录下来，供之后复盘。';
     return '趁记忆还在，把过程和真实感受记下来。';
   }
   function generateOpeningV2(raw, topic, variant){
     const input = normalizeInput(raw);
     const facts = extractFacts(raw);
-    const k1 = facts.keywords[0] || '项目经历';
-    const role = input.job;
-    const org = splitOrgRound(input.company).org;
-    const rnd = splitOrgRound(input.company).round || '一面';
-    const audience = input.audience || ('第一次面' + role + '的学生');
+    const k1 = facts.keywords[0] || '校园经历';
+    const ev = eventPhrase(input);
+    const audience = input.audience;
     const v = Math.max(0, Number(variant) || 0);
     const sets = [
       [
-        '刚结束' + org + role + rnd + '，' + toneLine(input),
+        '刚结束' + ev + '，' + toneLine(input),
         '一开始我也怕自己经历不够亮眼，后来发现把真实做过的事情讲清楚，比堆术语更有用。',
-        '这篇写给' + audience + '，问题、回答思路和我踩过的坑都放在下面了。'
+        '这篇写给' + audience + '，关键细节、我的做法和我踩过的坑都放在下面了。'
       ],
       [
-        '先给结论：' + role + rnd + '里最值得复盘的是「' + k1 + '」，' + toneLine(input),
-        '我没有把每个问题都答得完美，但把能想起来的细节和卡壳的地方都记下来了。',
-        '如果你也是' + audience + '，可以把这篇当成面试前的问题清单。'
+        '先给结论：' + ev + '里最值得复盘的是「' + k1 + '」，' + toneLine(input),
+        '我没有把每个细节都处理得完美，但把能想起来的细节和卡壳的地方都记下来了。',
+        '如果你也是' + audience + '，可以把这篇当成一份经验清单。'
       ],
       [
-        '面完' + org + role + rnd + '最大的感受是：' + toneLine(input),
-        '有些问题看着简单，真被追问到第二层才发现自己没想清楚。',
-        '这篇不讲大道理，只记录我这次被问到「' + k1 + '」时的真实反应和复盘。'
+        '做完' + ev + '最大的感受是：' + toneLine(input),
+        '有些事情看着简单，真被追问到第二层才发现自己没想清楚。',
+        '这篇不讲大道理，只记录我这次遇到「' + k1 + '」时的真实反应和复盘。'
       ]
     ];
     return sets[v % sets.length].slice();
   }
   function generateBodyV2(raw, topic, variant){
     const input = normalizeInput(raw);
+    const meta = SCENES[input.scene];
     const facts = extractFacts(raw);
     const kws = facts.keywords.slice(0, 3);
-    const k1 = kws[0] || '项目经历';
-    const role = input.job;
-    const org = splitOrgRound(input.company).org;
-    const rnd = splitOrgRound(input.company).round || '一面';
-    const audience = input.audience || ('第一次面' + role + '的学生');
+    const k1 = kws[0] || '校园经历';
+    const isJob = input.scene === 'job';
+    const sp = splitOrgRound(input.company);
+    const org = sp.org || '目标公司';
+    const rnd = sp.round || (isJob ? '一面' : '');
     const v = Math.max(0, Number(variant) || 0);
-    const tips = [
+    const jobTips = [
       '不要把没准备过说成没做过，先把真实做过的一小块讲透。',
       '回答前先过一遍「背景—任务—行动—结果—反思」，不用背整篇稿。',
       '被追问时先停一秒，确认问题再答，比急着堆词更加分。',
       '结果不理想也可以写，真实感受比“成功经验”更容易引起共鸣。',
       '每段只讲一件事，长句拆短，面试官更容易跟上你的逻辑。'
     ];
+    const campusTips = [
+      '先交代背景和目标，再写自己具体做了什么，最后补结果或反思。',
+      '不要把所有事情都写成“成功经验”，真实遇到的困难和调整更可信。',
+      '每段只讲一件事，长句拆短，读者更容易跟上。',
+      '数字和细节只写真实记得的部分，不确定就不要编具体数字。',
+      '结尾留一个具体问题，方便有相似经历的人在评论区交流。'
+    ];
+    const tips = isJob ? jobTips : campusTips;
     const rotated = [];
     for (let i = 0; i < 3; i++) rotated.push(tips[(i + v) % tips.length]);
     const lines = [];
-    lines.push('【面试背景】');
-    lines.push('· 目标岗位：' + org + ' ' + role + (rnd ? '（' + rnd + '）' : ''));
+    lines.push(isJob ? '【面试背景】' : '【经历背景】');
+    if (isJob){
+      lines.push('· 目标岗位：' + org + ' ' + input.job + (rnd ? '（' + rnd + '）' : ''));
+    } else {
+      lines.push('· ' + meta.topicLabel + '：' + input.job);
+      lines.push('· ' + meta.contextLabel + '：' + (input.company || '（未填写）'));
+    }
     lines.push('· 本次经历：' + (input.experience || '（还没有填写本次经历）'));
     lines.push('· 表达偏好：' + STYLE_LABELS[input.style] + '｜创作目标：' + input.goal);
     lines.push('');
@@ -730,53 +894,83 @@ const Core = (function(){
     if (facts.sentences.length){
       facts.sentences.forEach(s => lines.push('· ' + s));
     } else {
-      lines.push('· 目前素材较少，建议补充具体问题、你的回答和结果/感受。');
+      lines.push('· 目前素材较少，建议补充具体细节、你的做法和结果/感受。');
     }
     lines.push('');
-    lines.push('【高频问题与回答思路】');
+    lines.push(isJob ? '【高频问题与回答思路】' : '【关键细节与我的做法】');
     kws.forEach((kw, i) => {
-      lines.push('Q' + (i + 1) + '：面试官问到「' + kw + '」');
       const related = facts.sentences.find(s => s.indexOf(kw) >= 0);
-      lines.push('回答思路：先交代背景和目标，再说自己具体做了什么，最后补结果或反思。' + (related ? ' 我当时提到的内容是：' + related : ' 可以把“做了什么”换成你真实做过的一步。'));
+      if (isJob){
+        lines.push('Q' + (i + 1) + '：面试官问到「' + kw + '」');
+        lines.push('回答思路：先交代背景和目标，再说自己具体做了什么，最后补结果或反思。' + (related ? ' 我当时提到的内容是：' + related : ' 可以把“做了什么”换成你真实做过的一步。'));
+      } else {
+        lines.push('细节' + (i + 1) + '：关于「' + kw + '」');
+        lines.push('可以这样写：先交代背景和目标，再说自己具体做了什么，最后补结果或反思。' + (related ? ' 我当时提到的内容是：' + related : ' 可以把“做了什么”换成你真实做过的一步。'));
+      }
     });
     lines.push('');
     lines.push('【复盘与避坑】');
     rotated.forEach(t => lines.push('· ' + t));
     lines.push('');
-    lines.push('【给' + audience + '的建议】');
-    lines.push('· 面试前把「' + k1 + '」相关经历写成 3 条事实：做了什么、怎么做的、结果或反思。');
-    lines.push('· 准备 1 个反问问题：这个岗位入职后前三个月最核心的目标是什么？');
+    lines.push('【给' + input.audience + '的建议】');
+    if (isJob){
+      lines.push('· 面试前把「' + k1 + '」相关经历写成 3 条事实：做了什么、怎么做的、结果或反思。');
+      lines.push('· 准备 1 个反问问题：这个岗位入职后前三个月最核心的目标是什么？');
+    } else {
+      lines.push('· 下次做类似事情前，把「' + k1 + '」相关经历写成 3 条事实：做了什么、怎么做的、结果或反思。');
+      lines.push('· 准备 1 个具体问题，方便和评论区有相似经历的人交流。');
+    }
     lines.push('');
     lines.push('【互动】');
-    lines.push('你面' + role + '时被问到「' + k1 + '」会怎么答？评论区聊聊，我整理下一篇回答模板。');
+    if (isJob) lines.push('你面' + input.job + '时被问到「' + k1 + '」会怎么答？评论区聊聊，我整理下一篇回答模板。');
+    else lines.push('你在类似经历里遇到「' + k1 + '」会怎么做？评论区聊聊，我整理下一篇经验清单。');
     return lines.join('\n');
   }
   function generatePackV2(raw, topic, variant){
     const input = normalizeInput(raw);
     const facts = extractFacts(raw);
-    const k1 = facts.keywords[0] || '项目经历';
+    const k1 = facts.keywords[0] || '校园经历';
     const role = input.job;
-    const org = splitOrgRound(input.company).org;
-    const rnd = splitOrgRound(input.company).round || '一面';
+    const sp = splitOrgRound(input.company);
+    const org = sp.org || '目标公司';
+    const rnd = sp.round || (input.scene === 'job' ? '一面' : (input.scene === 'study' ? '夏令营' : ''));
     const v = Math.max(0, Number(variant) || 0);
-    const baseTitles = [
-      topic.title,
-      role + rnd + '复盘｜关于「' + k1 + '」，我的真实回答思路',
-      '别只说“多准备”：' + role + rnd + '的 4 个真实细节'
-    ];
+    let alt2, alt3, covers, tagBase;
+    if (input.scene === 'job'){
+      alt2 = role + rnd + '复盘｜关于「' + k1 + '」，我的真实回答思路';
+      alt3 = '别只说“多准备”：' + role + rnd + '的 4 个真实细节';
+      covers = [role + rnd + '\n真实复盘', '被问\n' + k1, '先收藏\n面试复盘'];
+      tagBase = ['#' + role + '面试', '#面试复盘', '#面经分享', '#大学生求职', '#实习生面试', '#求职干货'];
+      if (org && org !== '目标公司') tagBase.splice(1, 0, '#' + org + '面试');
+    } else if (input.scene === 'study'){
+      alt2 = role + rnd + '复盘｜关于「' + k1 + '」，我的真实准备思路';
+      alt3 = '别只说“多准备”：' + role + rnd + '的 4 个真实细节';
+      covers = [role + '\n升学复盘', '被问\n' + k1, '先收藏\n夏令营复盘'];
+      tagBase = ['#保研', '#夏令营', '#保研经验', '#考研', '#大学生成长', '#经验分享'];
+    } else if (input.scene === 'contest'){
+      alt2 = role + '复盘｜关于「' + k1 + '」，我们是怎么做的';
+      alt3 = '别只说“多参加”：' + role + '的 4 个真实细节';
+      covers = [role + '\n项目复盘', '关键\n' + k1, '先收藏\n竞赛复盘'];
+      tagBase = ['#竞赛', '#科研', '#项目复盘', '#大学生竞赛', '#经验分享', '#团队协作'];
+    } else if (input.scene === 'campus'){
+      alt2 = role + '复盘｜关于「' + k1 + '」，我的真实做法';
+      alt3 = '别只说“多参与”：' + role + '的 4 个真实细节';
+      covers = [role + '\n经历复盘', '关于\n' + k1, '先收藏\n校园经历'];
+      tagBase = ['#社团', '#学生工作', '#校园经历', '#大学生活', '#复盘', '#经验分享'];
+    } else {
+      alt2 = role + '复盘｜关于「' + k1 + '」，我的真实经历';
+      alt3 = '别只说“多尝试”：' + role + '的 4 个真实细节';
+      covers = [role + '\n经历复盘', '关于\n' + k1, '先收藏\n真实经历'];
+      tagBase = ['#校园经历', '#大学生', '#经验分享', '#成长记录', '#复盘', '#真实经历'];
+    }
+    const baseTitles = [topic.title, alt2, alt3];
     const titles = [];
     for (let i = 0; i < 3; i++) titles.push(baseTitles[(i + v) % baseTitles.length]);
     for (let i = 0; i < titles.length; i++) for (let j = i + 1; j < titles.length; j++){
       if (titles[i] === titles[j]) titles[j] = titles[j] + '（亲测版）';
     }
-    const covers = [
-      role + rnd + '\n真实复盘',
-      '被问\n' + k1,
-      '先收藏\n面试复盘'
-    ];
     const tags = [];
-    ['#' + role + '面试', '#面试复盘', '#面经分享', '#大学生求职', '#实习生面试', '#求职干货'].forEach(t => { if (tags.indexOf(t) < 0) tags.push(t); });
-    if (org && org !== '目标公司') tags.splice(1, 0, '#' + org + '面试');
+    tagBase.forEach(t => { if (tags.indexOf(t) < 0) tags.push(t); });
     return {
       topic: topic, variant: v, titles: titles, covers: covers,
       opening: generateOpeningV2(raw, topic, v),
@@ -820,6 +1014,7 @@ const Core = (function(){
   }
   return {
     STYLE_LABELS: STYLE_LABELS, GOAL_OPTIONS: GOAL_OPTIONS, TYPE_LABEL: TYPE_LABEL,
+    SCENES: SCENES, SCENE_KEYS: SCENE_KEYS,
     normalizeInput: normalizeInput, extractFacts: extractFacts, analyzeCompleteness: analyzeCompleteness,
     mergeFollowup: mergeFollowup, generateTopicsV2: generateTopicsV2, generatePackV2: generatePackV2,
     generateOpeningV2: generateOpeningV2, generateBodyV2: generateBodyV2, rewriteLocalV2: rewriteLocalV2,
@@ -834,22 +1029,46 @@ const Core = (function(){
   };
   const PRESETS = {
     ops: {
-      account:'大三实习求职记录', job:'产品运营', company:'京东 · 一面',
+      scene:'job', account:'大三实习求职记录', job:'产品运营', company:'京东 · 一面',
       experience:'刚面完京东产品运营一面，想记录准备过程和真实感受',
       material:'一面被问到活动复盘、数据分析和 AI 工具使用。活动复盘我讲了怎么定目标、怎么拉数据，最后效果一般；数据分析我讲了怎么用表格看留存；AI 工具我说了平时用 AI 整理竞品信息。面试官追问得挺细，我有点紧张，结果还在等二面通知。',
-      audience:'第一次参加运营面试的学生', style:'sincere', goal:'分享面试准备经验'
+      audience:'第一次参加运营面试的学生', style:'sincere', goal:'分享经验干货'
     },
     mkt: {
-      account:'市场实习踩坑记录', job:'市场实习生', company:'小红书 · 一面',
+      scene:'job', account:'市场实习踩坑记录', job:'市场实习生', company:'小红书 · 一面',
       experience:'第一次面市场实习，复盘一下被问到的问题和我的真实回答',
       material:'面试官问我怎么做一次校园活动复盘。我说先看报名人数和到场率，再拆渠道；但我没提前准备具体数据，答得有点慌。面试官还问为什么想做市场，我讲了之前在社团做宣传的经历。最后没进二面，收获是以后要提前把数据记下来。',
       audience:'想投市场实习的大学生', style:'list', goal:'给学弟学妹避坑'
     },
     data: {
-      account:'统计学求职记录', job:'数据分析师', company:'美团 · 一面',
+      scene:'job', account:'统计学求职记录', job:'数据分析师', company:'美团 · 一面',
       experience:'美团数据分析师一面，被 SQL 和业务指标追问了',
       material:'一面问了 SQL 窗口函数、怎么定义留存指标、如果转化率下降怎么排查。SQL 我写出来了但解释得不够清楚；指标题我先说拆渠道再看新老用户，面试官追问了一个具体场景我有点卡住。结果第二天收到二面邀请，整体比想象中顺利。',
-      audience:'准备数据分析面试的应届生', style:'calm', goal:'复盘这次面试'
+      audience:'准备数据分析面试的应届生', style:'calm', goal:'复盘这段经历'
+    },
+    study: {
+      scene:'study', account:'保研经验记录', job:'新闻传播保研', company:'本校 · 夏令营',
+      experience:'刚参加完本校夏令营，想复盘准备过程和真实感受',
+      material:'夏令营面试被问了科研经历、为什么选这个方向；我讲了课程论文和实习里做过的内容；结果拿到优秀营员，但过程很紧张。',
+      audience:'准备保研夏令营的学弟学妹', style:'list', goal:'分享经验干货'
+    },
+    contest: {
+      scene:'contest', account:'大学生竞赛复盘', job:'全国大学生市场调查大赛', company:'队长 · 校赛',
+      experience:'第一次做市场调查大赛，想复盘从选题到答辩的过程',
+      material:'我们做的是校园咖啡消费调查，我负责问卷设计和数据分析；中间样本不够，又重新补了一次问卷；最后拿了校赛二等奖，答辩时有点紧张。',
+      audience:'第一次参加竞赛的学弟学妹', style:'fresh', goal:'复盘这段经历'
+    },
+    campus: {
+      scene:'campus', account:'大学社团记录', job:'校学生会外联部', company:'部长 · 招新',
+      experience:'做了一年外联部长，想记录招新和拉赞助的经历',
+      material:'去年我负责招新和一场校园活动，招新时报名人数不够，我们改了摊位位置和宣传文案；活动当天临时下雨，又调整了场地；最后招到 40 多人，活动也顺利完成。',
+      audience:'想竞选社团负责人的同学', style:'sincere', goal:'记录自己的成长'
+    },
+    other: {
+      scene:'other', account:'大学生实践记录', job:'暑期支教', company:'大二暑假 · 乡村支教',
+      experience:'想分享一次暑期支教的经历和真实感受',
+      material:'我参加了暑期支教，负责给小学生上阅读课；最开始课堂纪律很差，我调整了分组和奖励方式；最后孩子们愿意主动举手了，我也更有耐心了。',
+      audience:'想参加支教或志愿服务的大学生', style:'sincere', goal:'记录自己的成长'
     }
   };
   const state = {
@@ -892,16 +1111,30 @@ const Core = (function(){
   }
 
   /* ---- form ---- */
+  function applySceneMeta(scene){
+    const meta = Core.SCENES[scene] || Core.SCENES.job;
+    $('jobLabel').textContent = meta.topicLabel;
+    $('companyLabel').textContent = meta.contextLabel;
+    $('job').placeholder = meta.topicPlaceholder;
+    $('company').placeholder = meta.contextPlaceholder;
+    $('experience').placeholder = meta.experiencePlaceholder;
+    $('materialHint').textContent = meta.materialHint;
+    $('material').placeholder = meta.materialPlaceholder;
+    $('audience').placeholder = meta.audiencePlaceholder;
+  }
   function readForm(){
     const styleBtn = document.querySelector('#styleSeg button.on');
     return {
-      account:$('account').value, job:$('job').value, company:$('company').value,
+      scene:$('scene').value, account:$('account').value, job:$('job').value, company:$('company').value,
       experience:$('experience').value, material:$('material').value, audience:$('audience').value,
       style:styleBtn ? styleBtn.dataset.style : 'sincere', goal:$('goal').value
     };
   }
   function fillForm(data){
     const d = data || {};
+    const scene = Core.SCENE_KEYS.indexOf(d.scene) >= 0 ? d.scene : 'job';
+    $('scene').value = scene;
+    applySceneMeta(scene);
     $('account').value = d.account || '';
     $('job').value = d.job || '';
     $('company').value = d.company || '';
@@ -969,8 +1202,9 @@ const Core = (function(){
   function handleCheck(){
     showFormError('');
     const raw = readForm();
-    if (!raw.job.trim()){ showFormError('先填写目标岗位，例：产品运营'); $('job').focus(); return; }
-    if (!raw.experience.trim()){ showFormError('先用一句话写下本次经历，例：刚面完京东产品运营一面'); $('experience').focus(); return; }
+    const meta = Core.SCENES[raw.scene] || Core.SCENES.job;
+    if (!raw.job.trim()){ showFormError('先填写' + meta.topicLabel + '，例：' + meta.defaultTopic); $('job').focus(); return; }
+    if (!raw.experience.trim()){ showFormError('先用一句话写下本次经历，例：' + meta.experiencePlaceholder.replace('例：','')); $('experience').focus(); return; }
     state.pendingRaw = raw;
     const analysis = Core.analyzeCompleteness(raw);
     if (analysis.missing.length){ showFollowup(analysis); return; }
@@ -979,12 +1213,10 @@ const Core = (function(){
   }
   function showFollowup(analysis){
     state.followup = analysis;
-    const labels = { question:'具体被问到的问题', answer:'你的回答或做法', result:'结果或感受' };
-    const prompts = {
-      question:'例：被问到活动复盘、数据分析和 AI 工具使用',
-      answer:'例：我讲了怎么定目标、怎么拉数据，也说了没答好的地方',
-      result:'例：还在等二面通知，整体有点紧张'
-    };
+    const scene = (state.pendingRaw && state.pendingRaw.scene) || (analysis.input && analysis.input.scene) || 'job';
+    const meta = Core.SCENES[scene] || Core.SCENES.job;
+    const labels = { question:meta.followQuestion.label, answer:meta.followAnswer.label, result:meta.followResult.label };
+    const prompts = { question:meta.followQuestion.placeholder, answer:meta.followAnswer.placeholder, result:meta.followResult.placeholder };
     $('checklist').innerHTML = analysis.items.map(it => '<span class="check-item ' + (it.ok ? 'check-ok' : 'check-miss') + '">' + (it.ok ? '✓ ' : '待补 ') + it.label + '</span>').join('');
     const missing = analysis.missing.slice();
     $('followupSub').textContent = '还差 ' + missing.length + ' 个细节。补充后会追加到你的真实素材里，也可以跳过直接看选题。';
@@ -1010,15 +1242,16 @@ const Core = (function(){
     runTopics(merged);
   }
   function handleSkipFollowup(){
-    state.topicsWarn = '你跳过了“具体问题 / 回答 / 结果感受”的补充：初稿可能会偏空泛，发布前建议再补一两句真实细节。';
+    state.topicsWarn = '你跳过了“关键细节 / 你的做法 / 结果感受”的补充：初稿可能会偏空泛，发布前建议再补一两句真实细节。';
     runTopics(state.pendingRaw);
   }
 
   /* ---- topics ---- */
   function renderTopics(){
     const data = state.topicsResult;
-    $('topicsHeading').textContent = '为「' + data.input.job + '」推荐的 10 个切入点';
-    $('topicsMeta').textContent = '账号定位：' + data.input.account + ' · 表达偏好：' + Core.STYLE_LABELS[data.input.style] + ' · 目标：' + data.input.goal;
+    const meta = Core.SCENES[data.input.scene] || Core.SCENES.job;
+    $('topicsHeading').textContent = '围绕「' + data.input.job + '」推荐的 10 个切入点';
+    $('topicsMeta').textContent = '场景：' + meta.label + ' · 账号定位：' + data.input.account + ' · 表达偏好：' + Core.STYLE_LABELS[data.input.style] + ' · 目标：' + data.input.goal;
     $('insightBar').textContent = data.insight;
     const warn = $('topicsWarnBar');
     if (state.topicsWarn){ warn.textContent = state.topicsWarn; warn.classList.remove('hidden'); } else { warn.classList.add('hidden'); }
@@ -1117,7 +1350,8 @@ const Core = (function(){
   function renderEditor(fromDraft){
     const p = state.pack; if (!p) return;
     $('editorTopic').textContent = p.topic.title;
-    $('editorSub').textContent = '切入点类型：' + p.topic.typeLabel + ' · 岗位：' + state.topicsResult.input.job + ' · 表达偏好：' + Core.STYLE_LABELS[state.topicsResult.input.style] + ' · 第 ' + (p.variant + 1) + ' 版';
+    const meta = Core.SCENES[state.topicsResult.input.scene] || Core.SCENES.job;
+    $('editorSub').textContent = '场景：' + meta.label + ' · 切入点类型：' + p.topic.typeLabel + ' · ' + meta.topicLabel + '：' + state.topicsResult.input.job + ' · 表达偏好：' + Core.STYLE_LABELS[state.topicsResult.input.style] + ' · 第 ' + (p.variant + 1) + ' 版';
     $('titleOptions').innerHTML = p.titles.map((t, i) => (
       '<button class="title-option' + (i === state.titleIdx ? ' on' : '') + '" data-title-idx="' + i + '"><span class="radio">✓</span><span class="t-text">' + escapeHtml(t) + '</span></button>'
     )).join('');
@@ -1139,7 +1373,8 @@ const Core = (function(){
   function updatePreview(){
     if (!state.pack) return;
     $('previewCoverText').textContent = state.pack.covers[state.coverIdx];
-    $('previewCoverTag').textContent = state.topicsResult.input.job + ' · ' + state.pack.topic.typeLabel;
+    const meta = Core.SCENES[state.topicsResult.input.scene] || Core.SCENES.job;
+    $('previewCoverTag').textContent = meta.label + ' · ' + state.pack.topic.typeLabel;
     $('previewTitle').textContent = currentTitle();
     $('previewBody').textContent = state.opening + '\n\n' + state.body + '\n\n' + state.pack.tags.join(' ');
     const text = currentTitle() + '\n' + state.opening + '\n' + state.body;
@@ -1206,6 +1441,7 @@ const Core = (function(){
     const rec = {
       id:Date.now() + '-' + Math.floor(Math.random() * 1000), time:new Date().toLocaleString('zh-CN', {hour12:false}),
       decision:code, label:feedbackLabel(code), reason:$('feedbackReason').value || '',
+      scene:state.topicsResult.input.scene, sceneLabel:(Core.SCENES[state.topicsResult.input.scene] || Core.SCENES.job).label,
       job:state.topicsResult.input.job, company:state.topicsResult.input.company || '',
       topic:state.selectedTopic.title, topicType:state.selectedTopic.typeLabel, title:currentTitle(),
       wordCount:(state.opening + state.body).replace(/\s/g,'').length
@@ -1248,7 +1484,7 @@ const Core = (function(){
     const list = state.feedback.slice().reverse();
     if (!list.length){ $('historyBox').innerHTML = '<div class="empty-history">还没有本地记录。生成初稿后点击“采用这篇 / 暂不采用 / 修改后再看”，这里就会出现记录。</div>'; return; }
     $('historyBox').innerHTML = '<table class="history-table"><thead><tr><th>时间</th><th>反馈</th><th>岗位 / 选题 / 标题</th><th>原因</th></tr></thead><tbody>' +
-      list.map(f => '<tr><td>' + escapeHtml(f.time) + '</td><td><b>' + escapeHtml(f.label) + '</b></td><td>' + escapeHtml(f.job) + ' · ' + escapeHtml(f.topicType || '') + '<br>' + escapeHtml(f.topic) + '<br><span style="color:#9b8c82">' + escapeHtml(f.title) + '</span></td><td>' + escapeHtml(f.reason || '—') + '</td></tr>').join('') + '</tbody></table>';
+      list.map(f => '<tr><td>' + escapeHtml(f.time) + '</td><td><b>' + escapeHtml(f.label) + '</b></td><td>' + escapeHtml(f.sceneLabel || '') + ' · ' + escapeHtml(f.job) + ' · ' + escapeHtml(f.topicType || '') + '<br>' + escapeHtml(f.topic) + '<br><span style="color:#9b8c82">' + escapeHtml(f.title) + '</span></td><td>' + escapeHtml(f.reason || '—') + '</td></tr>').join('') + '</tbody></table>';
   }
   function renderModelModal(){
     document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === state.model.mode));
@@ -1281,6 +1517,11 @@ const Core = (function(){
   ['account','job','company','experience','material','audience','goal'].forEach(id => {
     $(id).addEventListener('input', () => { showFormError(''); saveDraftState(); });
     $(id).addEventListener('change', () => saveDraftState());
+  });
+  $('scene').addEventListener('change', () => {
+    applySceneMeta($('scene').value);
+    showFormError('');
+    saveDraftState();
   });
   $('checkBtn').addEventListener('click', handleCheck);
   $('backToFormBtn').addEventListener('click', () => switchView('empty'));
@@ -1340,6 +1581,7 @@ const Core = (function(){
   }
 
   updateModelPill();
+  applySceneMeta($('scene').value);
   restoreDraft();
 })();
 </script>

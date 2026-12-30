@@ -1,12 +1,12 @@
 {
   "mode": "template",
-  "generatedAt": "2026-12-30T06:38:32.122Z",
+  "generatedAt": "2026-12-30T06:56:22.826Z",
   "tasksTotal": 24,
   "generated": 24,
   "failed": 0,
   "structurePass": 24,
   "avgMaterialCoverage": 1,
-  "avgLatencyMs": 0,
+  "avgLatencyMs": 1,
   "p50LatencyMs": 0,
   "note": "仅客观检查结构与素材词覆盖；相关性/真实性/个性化/可用性/表达质量需人工评分，见 eval/QUALITY_EVAL.md。"
 }
